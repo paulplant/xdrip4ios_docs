@@ -1,6 +1,6 @@
 # Direct to Watch
 
-Direct to Watch allows a supported Dexcom transmitter to send glucose readings directly to Apple Watch when the paired iPhone is not nearby.
+Use Direct to Watch when you want a supported Dexcom transmitter to send glucose readings to Apple Watch while the paired iPhone is not nearby. Set it up and test it while both devices are available, before relying on it away from the iPhone.
 
 This is different from the normal xDrip4iOS Watch app and complications. Those displays normally receive their data from the iPhone. Direct to Watch adds a separate Bluetooth connection between the CGM and Apple Watch.
 
@@ -32,6 +32,8 @@ Standard G6 transmitters have only the medical-device and mobile-app slots. If t
 
 ## Add the Watch connection
 
+First check that the iPhone is in Master mode, its direct Dexcom device is providing readings, and the sensor is active. Choose a Watch Bluetooth slot that is not used by a pump, receiver, or another app.
+
 1. On the iPhone, open **Devices** and select the active Dexcom device.
 2. Select **Direct to Watch**.
 3. Select an available Bluetooth slot.
@@ -39,35 +41,35 @@ Standard G6 transmitters have only the medical-device and mobile-app slots. If t
 5. Open xDrip4iOS on Apple Watch.
 6. Scroll to **Direct to Watch** and accept the Bluetooth pairing request if it appears.
 
-Allow up to five minutes for the first connection/pairing. Sensor start, stop, and calibration controls remain on the iPhone.
+Allow up to five minutes for the first connection and pairing. On the Watch, confirm that Direct to Watch shows the selected slot and a connection status. Wait for a new reading, and check its time before testing away from the iPhone. Sensor start, stop, and calibration controls remain on the iPhone.
 
 ## Using Direct to Watch
 
 The **Direct to Watch** screen on Apple Watch shows the CGM type, Bluetooth slot, connection status, and readings waiting to synchronise with the iPhone.
 
-The Watch stores readings that it collects. When it can communicate with the iPhone again, it sends those readings back to xDrip4iOS. The app handles readings collected by both devices without creating duplicate glucose history.
+The Watch stores readings that it collects. When it can communicate with the iPhone again, it sends those readings back to xDrip4iOS. This does not mean the transmitter can retrieve readings it never sent to either device. The app handles readings collected by both devices without creating duplicate glucose history.
 
-Select **Collected Readings** to review the readings stored on the Watch.
+Select **Collected Readings** on the Watch to review its readings. Compare their times with the latest reading on the iPhone after the devices reconnect.
 
 !!! tip
     Set up Direct to Watch and allow it to make its first connection before you need it. You can then use **Pause Collection** on the Watch or the iPhone device screen to temporarily deactivate the feature. Triple-tap a glucose view in the Watch app to pause or resume collection quickly.
 
-    Resume collection when you are away from your iPhone and want the Watch to collect readings directly. This avoids the additional Watch battery use while collection is paused.
+    Resume collection when you are away from your iPhone and want the Watch to collect readings directly. Pausing avoids the additional Watch battery use when direct collection is not needed.
 
 !!! note
     Watch collection can be less reliable while the iPhone is also collecting readings. This is due to the way the transmitter manages its Bluetooth connections. Once you move away from the iPhone, Watch collection will usually become more reliable.
 
-    To test this without leaving the iPhone behind, open **Direct to Watch** on the iPhone, select **Testing and Logs**, and enable **Pause iPhone collection**. Disable it again when you finish testing.
+    To test this without leaving the iPhone behind, open **Direct to Watch** on the iPhone, select **Testing and Logs**, and enable **Pause iPhone collection**. Wait for a new Watch reading and check its time. Disable the test switch when you finish so the iPhone resumes collecting.
 
 ## Watch alerts
 
-Direct to Watch provides independent switches for:
+On the Watch, choose which direct-collection alerts you want. Direct to Watch provides independent switches for:
 
 - **Urgent Low**
 - **Low**
 - **Missed Readings**.
 
-The glucose thresholds follow the active iPhone alarm schedules. Watch glucose alerts are used only while Watch collection is running and the Watch has not communicated with the iPhone for more than 60 seconds. The Missed Readings alert is shown when the Watch has not received a reading for more than 20 minutes.
+The glucose thresholds follow the active iPhone alarm schedules. Watch glucose alerts are used only while Watch collection is running and the Watch has not communicated with the iPhone for more than 60 seconds. The Missed Readings alert is shown when the Watch has not received a reading for more than 20 minutes. Test the alerts you need before relying on them.
 
 These settings do not replace the normal iPhone alarms. Check both devices after changing an alarm schedule.
 
@@ -87,4 +89,4 @@ Open **Direct to Watch** on Apple Watch and check its status. Confirm that:
 - the xDrip4iOS Watch app is installed
 - Watch collection is not paused.
 
-Use **Reset connection** on Apple Watch if the saved pairing must be cleared and created again. On the iPhone, **Testing and Logs** can request Watch logs and share the received log for support.
+If the status is connected but the latest reading is old, wait for the next expected transmitter reading and check its time again. Use **Reset connection** on Apple Watch only if the saved pairing must be cleared and created again. On the iPhone, **Testing and Logs** can request Watch logs and share the received log for support.

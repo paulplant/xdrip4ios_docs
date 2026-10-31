@@ -1,6 +1,6 @@
 # Home Screen
 
-Open **Settings > General > Home Screen** to configure the main chart and other Home options.
+Use **Home Screen** settings to choose what appears on Home and how the main chart looks. Open **Settings > General > Home Screen**, change one control, then return to Home to check the result. These controls change the display; they do not start or stop a sensor or delete stored treatments.
 
 ## Home Layout
 
@@ -22,6 +22,8 @@ Open **Settings > General > Home Screen** to configure the main chart and other 
 
 **Sensor Noise** adds shaded noise bands when this information is available. The bands show how stable the sensor signal was. They do not show glucose accuracy.
 
+To review noise over a longer period, open [Sensor Noise History](sensor.md#sensor-noise). The Home switch only controls the chart bands.
+
 ## Therapy
 
 **Therapy** is the main display switch for treatments, basal data, IOB, COB, pump information, and AID status on Home and the landscape chart. It does not delete treatments or stop IOB and COB calculations.
@@ -30,8 +32,10 @@ Open **Settings > General > Home Screen** to configure the main chart and other 
 
 **Basal Position** selects **Top** or **Bottom** for temporary basal, scheduled basal, and automatic basal data. Basal injection markers stay with the other treatment markers.
 
+If local IOB or COB does not look as expected, review the [Treatment Settings](treatmentSettings.md) used for the estimate. These Home controls affect visibility, not the source calculation.
+
 ## Screen Lock
 
-Select **Screen Lock** to configure the Clock Mode clock and screen dimming. See [Screen Lock](screenLock.md).
+Select **Screen Lock** to configure the Clock Mode clock and screen dimming. Follow [Screen Lock](screenLock.md) for how to enable it and what changes while it is active.
 
 See [Home](home.md) for chart gestures, landscape view, and the other Home sections.

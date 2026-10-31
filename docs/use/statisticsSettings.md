@@ -1,6 +1,6 @@
 # Statistics
 
-Open **Settings > General > Statistics** to configure the compact statistics on Home.
+Use **Statistics** settings to choose the estimates and compact summary shown on Home. Open **Settings > General > Statistics**, make a selection, then check the Home panel or Statistics tab for the result.
 
 **Statistics** shows or hides the Home statistics panel.
 
@@ -12,6 +12,6 @@ Open **Settings > General > Statistics** to configure the compact statistics on 
 
 Clinical PDF reports always use GMI. Changing **Glucose Estimate** to Estimated HbA1c does not change the report calculation. The GMI unit choice still applies when a report is generated.
 
-The Home period menu includes today, 1 day, 7 days, 30 days, and 90 days. Statistics are only as complete as the stored readings.
+Use the Home period menu to choose today, 1 day, 7 days, 30 days, or 90 days. If the estimate or percentage seems incomplete, check whether glucose readings are stored for the whole selected period. Changing the period or estimate does not alter stored readings.
 
 Open the **Statistics** tab for detailed CGM statistics, trend charts, daily summaries, and PDF report generation. See [Statistics](statistics.md).

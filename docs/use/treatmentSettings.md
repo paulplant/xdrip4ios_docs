@@ -1,8 +1,8 @@
 # Treatments
 
-Open **Settings > General > Treatments** to choose how xDrip4iOS estimates insulin on board and carbohydrates on board from recorded treatments.
+Use **Treatment Settings** to choose how xDrip4iOS estimates insulin on board (IOB) and carbohydrates on board (COB) from recorded treatments. Open **Settings > General > Treatments** and review the available insulin and carbohydrate controls. Then check the values on Home.
 
-These estimates are used only when the selected treatment source does not already provide the value.
+These estimates are used only when the selected treatment source does not already provide the value. If a control says **Automatic**, the connected source owns that calculation and you cannot replace it here.
 
 ## Insulin Type
 
@@ -12,11 +12,11 @@ Select the rapid-acting insulin that best matches the bolus treatments recorded 
 - `Fiasp`
 - `Lyumjev`.
 
-The selected model estimates how much bolus insulin remains active. Basal insulin and basal injections are not included in this IOB estimate.
+The selected model estimates how much bolus insulin remains active. Changing it does not change recorded doses. Basal insulin and basal injections are not included in this IOB estimate.
 
 ## Carb Duration
 
-Select how long recorded carbohydrates should remain active. The available choices are 2 to 8 hours.
+Select how long recorded carbohydrates should remain active in the local estimate. The available choices are 2 to 8 hours.
 
 - 2 or 3 hours uses a faster absorption estimate.
 - 4 to 6 hours uses a normal absorption estimate.

@@ -38,26 +38,29 @@ Compatible heartbeat and display devices can show a battery level. The row is hi
 
 ## Signal Strength
 
-Select **Signal Strength** on a device screen to check the Bluetooth reception measured by the iPhone. The value is shown in dBm with a scale from weak to strong.
+Use **Signal Strength** when a device disconnects or readings arrive late. It shows the Bluetooth signal received by the iPhone, not the accuracy of the glucose reading.
 
-Devices that stay connected show a live chart for the last two minutes. New measurements are added about once per second while the screen is open and the device is connected.
+1. Open **Devices** and select the device.
+2. Select **Signal Strength**.
+3. Move the iPhone or device, then compare the value. A less negative dBm value indicates a stronger signal.
 
-Dexcom devices connect only briefly for each reading. Their screen shows the latest measurement and its age instead of a continuous chart.
+Devices that stay connected show a live chart for the last two minutes. It updates about once per second while this screen is open and the device is connected. Dexcom devices connect only briefly for each reading, so their screen shows the most recent measurement and its age instead of a continuous chart.
 
-Use this screen when checking the effect of distance, body position, a case, or nearby interference. Signal strength can help explain a Bluetooth problem, but it does not show whether a glucose value is accurate.
+Try changing distance, body position, or a case to see whether reception improves. An old measurement is not a live signal. Signal strength can help explain a connection problem, but a strong signal does not prove that a glucose value is accurate.
 
 ## Battery History
 
-Supported devices save genuine battery readings and provide a **Battery History** chart.
+Use **Battery History** to see how a supported device's reported battery value has changed. It is a record of values received from the device, not a prediction of remaining life.
 
-- For Dexcom G6 and G7-family devices, select **Voltage B**.
-- For a compatible heartbeat, MiaoMiao, Bubble, or M5Stack device, select its battery value when the row shows a disclosure arrow.
+1. Open **Devices** and select the device.
+2. For Dexcom G6 and G7-family devices, select **Voltage B**. For a compatible heartbeat, MiaoMiao, Bubble, or M5Stack device, select its battery value when the row shows an arrow.
+3. Choose an available time range to inspect the trend. The range can include 3, 7, or 12 days and the recorded device lifetime.
 
-The available range depends on how long battery readings have been stored. It can include 3, 7, or 12 days and the recorded device lifetime. Gaps show periods when no battery value was received.
+The chart shows only genuine values received from the device. Gaps mean that no battery value was received during that period; they do not by themselves mean the device was off or its battery was empty.
 
-For a newly added device, the chart can show **No battery history** until the next genuine battery reading arrives. A battery symbol is a quick status indicator. Open the chart to review the change over time.
+For a newly added device, **No battery history** can remain until the next battery reading arrives. The battery symbol is a quick status indicator; use the chart to review changes over time.
 
-When a saved device is no longer active, its battery history ends at the last genuine battery reading. The inactive status and red date labels distinguish stored history from a live battery value.
+When a saved device is inactive, the chart ends at its last genuine reading. The inactive status and red date labels distinguish stored history from a live value. Do not interpret the last value as the current battery level.
 
 ## Connection status and wait time
 
@@ -76,7 +79,13 @@ The connection timer was proposed by Dana Lewis and adapted for xDrip4iOS.
 
 ## Percentage of readings received
 
-For a compatible CGM, select the device in the **Devices** tab and open **Read Success**. It shows the percentage and number of expected readings received during the last 24 hours. The hourly chart shows when the gaps occurred. Use it to distinguish an occasional gap from a repeated connection problem. The expected number is based on the normal reading interval observed for that transmitter.
+Use **Read Success** to find when a compatible CGM missed expected readings during the last 24 hours.
+
+1. Open **Devices** and select the CGM.
+2. Select **Read Success**.
+3. Compare the received and expected counts, then look at the hourly chart to see whether gaps are occasional or repeated.
+
+The expected count uses the normal reading interval observed for that transmitter. A low percentage identifies missing readings, but it does not explain their cause or assess the accuracy of readings that did arrive. Check the device's connection status and [Signal Strength](#signal-strength) when investigating a connection problem.
 
 ## Delete a device
 

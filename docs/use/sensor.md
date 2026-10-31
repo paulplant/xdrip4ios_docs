@@ -108,9 +108,13 @@ The available choices depend on the connected transmitter. A **Calibrate** butto
 
 ## Sensor Noise
 
-When enough readings are available for an active direct sensor, the **Sensor Noise** section shows the status for the last 30 minutes, the last 4 hours, and the last 12 hours. The possible states are **Collecting data**, **Low**, **Elevated**, **Very High**, and **Extreme**.
+Use **Sensor Noise** to see how smoothly readings from an active direct sensor have changed. It can help you spot periods of unusually variable readings, but it does not measure glucose accuracy.
 
-Select the **Sensor Noise** row to open **Noise History**. It opens at the widest useful range for the current sensor. Depending on the sensor age, the choices can include 1 day, 3 days, 7 days, or the complete sensor session. Lower noise values mean that the readings changed more smoothly. They do not prove that the readings are accurate.
+1. Open **Sensor Management** on Home. When enough readings are available, the **Sensor Noise** section shows the last 30 minutes, 4 hours, and 12 hours.
+2. Select **Sensor Noise** to open **Noise History**.
+3. Choose an available range, such as 1, 3, or 7 days, or the complete sensor session. The available ranges depend on sensor age.
+
+The status can be **Collecting data**, **Low**, **Elevated**, **Very High**, or **Extreme**. History opens at the widest useful range. Lower noise means readings changed more smoothly. **Collecting data** means there is not yet enough information for a status.
 
 **Sensor Sensitivity** changes how early the app classifies the signal as noisy:
 
@@ -118,7 +122,7 @@ Select the **Sensor Noise** row to open **Noise History**. It opens at the wides
 - **Normal** uses the standard limits.
 - **Permissive** allows more variation before warning.
 
-Changing the sensitivity does not change stored glucose or noise values. If a reading is doubtful or does not match symptoms, check it with an approved blood glucose meter.
+Changing sensitivity changes when the app classifies readings as noisy; it does not change stored glucose or noise values. If a reading is doubtful or does not match symptoms, check it with an approved blood glucose meter.
 
 ## Sensor health warnings
 
