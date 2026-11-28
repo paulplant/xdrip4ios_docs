@@ -20,18 +20,6 @@ Notification permission is required for reading notifications and xDrip4iOS aler
 
 The screenshot shows the current simulator settings. Notifications are off in this example. This is not a recommended setting for everyone.
 
-## Background App Refresh
-
-Enable **Settings > General > Background App Refresh** for xDrip4iOS. iOS decides when normal background work can run, so follower downloads are not guaranteed to occur at an exact interval.
-
-Under **Settings > Data Source**, **Keep-alive** offers Disabled, Normal, Aggressive, Continuous, and Heartbeat.
-
-See [Follower background updates](../connect/follower.md#background-updates) for where to find these choices and what each one does.
-
-Start with Normal. If background readings are not reliable enough, try Aggressive. Continuous plays silent audio continuously while the app is in the background. It has the highest battery use and should only be used in extreme cases when Normal and Aggressive do not work well enough. Heartbeat requires a separately configured heartbeat device.
-
-iOS makes the final decision about whether the app can remain active in the background. No Keep-alive option can guarantee that every update or alarm will arrive on time.
-
 ## NFC
 
 Libre 2, Libre 2 Plus, Libre 3, and Libre 3 Plus direct connection requires an NFC scan during setup. Hold the top of the iPhone close to the sensor and keep it still until the scan finishes.

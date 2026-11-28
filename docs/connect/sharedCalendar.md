@@ -39,7 +39,7 @@ Start with **Normal**. Try **Aggressive** if Normal does not work reliably enoug
 
 iOS and the selected calendar account decide when calendar changes are delivered, so an exact update time cannot be guaranteed.
 
-Do not force-quit the app. Keep Background App Refresh enabled and allow internet access for calendar syncing.
+Do not force-quit the app. Allow internet access for calendar syncing.
 
 ## Status and recent history
 

@@ -5,11 +5,10 @@ Use this page when the Home tab updates but alarms, Follower downloads, widgets,
 ## iOS checks
 
 1. Enable xDrip4iOS under **Settings > Notifications**.
-2. Enable **Background App Refresh** for xDrip4iOS.
-3. Do not force-quit xDrip4iOS.
-4. Check Low Power Mode.
-5. Check Focus mode, mute switch, volume, and the current audio route.
-6. Open xDrip4iOS and confirm that the source reading itself is current.
+2. Do not force-quit xDrip4iOS.
+3. Check Low Power Mode.
+4. Check Focus mode, mute switch, volume, and the current audio route.
+5. Open xDrip4iOS and confirm that the source reading itself is current.
 
 If Home is also stale, solve the reading connection first. Background and alarm settings cannot make an old source reading current. See [No readings or disconnections](connectionProblems.md).
 

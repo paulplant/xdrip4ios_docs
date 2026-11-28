@@ -29,7 +29,7 @@ Open **Settings > Data Source > Keep-alive**. Start with **Normal**. Use **Aggre
 
 **Heartbeat** requires a separate Bluetooth heartbeat device. The heartbeat does not provide glucose. It helps xDrip4iOS check the online source when the Bluetooth device communicates.
 
-Also enable Background App Refresh and do not force close xDrip4iOS. No keep-alive method can guarantee an exact update time because iOS controls background operation.
+Do not force-quit xDrip4iOS. iOS controls when background work can run, so update times can vary with any keep-alive method.
 
 ## Nightscout
 
