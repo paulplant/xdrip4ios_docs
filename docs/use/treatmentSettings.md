@@ -4,6 +4,8 @@ Use **Treatment Settings** to choose how xDrip4iOS estimates insulin on board (I
 
 These estimates are used only when the selected treatment source does not already provide the value. If a control says **Automatic**, the connected source owns that calculation and you cannot replace it here.
 
+![Treatment settings for local IOB and COB estimates](../img/screenshots/ios/treatment-settings.png)
+
 ## Insulin Type
 
 Select the rapid-acting insulin that best matches the bolus treatments recorded in xDrip4iOS:
@@ -37,6 +39,8 @@ Select **None** to show every treatment label. The treatments remain stored when
 ## Treatment Scale
 
 **Treatment Scale** changes the relative size of insulin and carbohydrate markers on the chart.
+
+![Treatment Scale and the small-dose marker explanation](../img/screenshots/ios/treatment-settings-scale.png)
 
 - **Standard** uses the normal marker scale.
 - **Small Doses** makes differences between smaller treatments easier to see.

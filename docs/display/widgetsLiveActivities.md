@@ -14,7 +14,16 @@ The project provides small, medium, and large system widgets plus circular and r
 
 ## Live Activity
 
-Open **Settings > Alerts and Notifications > Notifications** and enable **Live Activity**. Under **Style**, select Minimal, Normal, or Large. The presentation can include the Lock Screen, Dynamic Island, and StandBy layouts supported by the device.
+To show glucose in a Live Activity:
+
+1. Open **Settings > Alerts and Notifications > Notifications** and enable **Live Activity**.
+2. Under **Style**, select Minimal, Normal, or Large.
+3. Check the layout preview, then return to Home and wait for a new reading.
+4. Check the reading time on the Lock Screen, Dynamic Island, or StandBy display supported by the device.
+
+![Live Activity switch, style selection, and layout preview in Notifications settings](../img/screenshots/ios/notification-settings-live-activity.png)
+
+The preview shows the layout, not proof that iOS has started or refreshed a Live Activity.
 
 Disabling the Live Activity keeps the selected style for the next time it is enabled. **Quick Show/Hide** on Home provides another Live Activity switch without changing the style.
 
@@ -22,9 +31,12 @@ When a Live Activity is enabled, the settings screen shows a preview of the sele
 
 Live Activities are available in Master mode. In Follower mode, they require **Heartbeat** under **Settings > Data Source > Keep-alive** and a connected heartbeat device.
 
-The preview shows how the selected layout is arranged. It does not start a Live Activity or confirm that iOS is currently updating one.
+!!! tip
+    If the Live Activity shows an old reading, compare its timestamp with **Home** first. Reopen xDrip4iOS if iOS has ended the activity. Changing the style does not create a new glucose reading.
 
 xDrip4iOS sends new readings to an active Live Activity when the app receives them, including during background updates. iOS controls when the update becomes visible and how long the Live Activity remains active. Reopen xDrip4iOS if iOS ends an activity or the displayed value becomes stale.
+
+Opening xDrip4iOS gives it a chance to renew a Live Activity that is nearing its limit. From 7.3.0, the current activity stays active and continues to get updates if iOS declines to start its replacement.
 
 Supported detailed Live Activity layouts can show a coloured sensor noise indicator when this information is available.
 
@@ -48,6 +60,8 @@ On iOS 26 or later, a **CarPlay** section appears below the Live Activity settin
 - **Basic** uses the available space for a larger glucose value, trend arrow, and change. It does not show a chart.
 
 The preview below the setting updates when the style is changed. It does not start a Live Activity or confirm that CarPlay is currently displaying one.
+
+![CarPlay style selection and preview in Notifications settings](../img/screenshots/ios/notification-settings-carplay.png)
 
 Apple uses this same compact Live Activity layout for CarPlay and the Apple Watch Smart Stack. Changing the CarPlay style can therefore change both displays.
 

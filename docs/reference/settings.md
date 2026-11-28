@@ -2,16 +2,16 @@
 
 The settings shown by xDrip4iOS depend on Master or Follower mode, enabled services, and device capabilities.
 
+Use this page to identify a control. For instructions, follow [First-time setup](../getting-started/firstSetup.md), [General settings](../use/general.md), [Alerts and Notifications](../use/alertsAndNotifications.md), or [Sharing and Services](../use/sharingAndServices.md). A setting can be hidden when its source or hardware is unavailable.
+
 ## Data Source
 
-| Setting | Purpose |
-| --- | --- |
-| Master or Follower | Selects direct CGM or online download mode |
-| Pump & Treatments | Selects Automatic, Nightscout, CareLink, or None when those choices are available |
-| Keep-alive | Selects Disabled, Normal, Aggressive, Continuous, or Heartbeat |
-| Upload to Nightscout | Sends Master or eligible Follower readings to the configured site |
-| Data Source | Selects Nightscout, Dexcom Share, Shared Calendar, CareLink, LibreLinkUp, LibreLinkUp Russia, or Medtrum EasyView |
-| Status | Opens the settings and connection information for the selected follower service |
+- **Master or Follower:** Selects direct CGM or online download mode.
+- **Pump & Treatments:** Selects Automatic, Nightscout, CareLink, or None when those choices are available.
+- **Keep-alive:** Selects Disabled, Normal, Aggressive, Continuous, or Heartbeat.
+- **Upload to Nightscout:** Sends Master or eligible Follower readings to the configured site.
+- **Data Source:** Selects Nightscout, Dexcom Share, Shared Calendar, CareLink, LibreLinkUp, LibreLinkUp Russia, or Medtrum EasyView.
+- **Status:** Opens the settings and connection information for the selected follower service.
 
 ### Follower service screens
 
@@ -131,7 +131,8 @@ The CarPlay **Style** choices are **Chart** and **Basic**. **Chart** is the defa
 
 - Write to Apple Health
 - Contact Image content and contrast
-- OS-AID share type and delay schedule
+- OS-AID share type
+- **Share Smoothed Reading** from 7.3.0 when **Smooth Latest Reading** is enabled
 - warnings for smoothed data shared with OS-AID
 - OS-AID sharing disabled for the direct Medtrum Nano Pump source
 - warned opt-in sharing for Medtrum EasyView follower readings

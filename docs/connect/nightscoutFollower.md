@@ -4,9 +4,21 @@ Nightscout follower mode downloads glucose entries from a Nightscout site.
 
 ## Configure
 
-Under **Settings > Data Source**, select **Follower**, then select `Nightscout` from **Data Source**. Configure the complete URL and authentication under **Settings > Sharing and Services > Nightscout**. The URL must include `https://`.
+1. Under **Settings > Data Source**, select **Follower** and choose `Nightscout`.
+2. Under **Settings > Sharing and Services > Nightscout**, enter the complete site URL, including `https://`, and the required authentication.
 
-Return to **Settings > Data Source** and select **Status**. The Nightscout screen shows the connection and server availability. Confirm that **Home** downloads a current reading.
+![Nightscout site and authentication settings](../img/screenshots/ios/nightscout-settings.png)
+
+*Enter the site URL and authentication in the **Settings** section. This example has no site URL or credentials saved.*
+
+3. Return to **Settings > Data Source** and select **Status**.
+4. Check the connection and server status, then return to **Home** and check the reading time.
+
+![Nightscout follower status before a site is configured](../img/screenshots/ios/nightscout-follower-status.png)
+
+*This simulator example shows **Not Configured** because no site URL has been entered. With a configured site, use the connection and service status here to diagnose access. A reachable service does not guarantee that recent glucose entries are available.*
+
+A successful connection only confirms that the site can be reached. If Home is stale, check when the original uploader last sent a reading to Nightscout.
 
 Use **Alias** in the Profile section when a name should identify the person being followed.
 

@@ -8,6 +8,10 @@ The newest information appears first. Entries are grouped by day and the screen 
 
 Use the field at the top of the screen to search the visible entries. Enter a word or phrase and press **Search**. Clear the field to show the complete list again.
 
+![Activity Log filtered to show app starts](../img/screenshots/ios/activity-log-filtered.png)
+
+The question-mark button opens this guide. The copy and share buttons remain in the top toolbar while the list is filtered.
+
 ## What the log can explain
 
 The Activity Log can include:

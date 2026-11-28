@@ -10,11 +10,19 @@ The Devices tab manages CGM, Follower Heartbeat, and M5Stack devices.
 
 The screen groups saved devices by category and shows their type, connection state, and ID or name.
 
+![Devices tab before a Bluetooth device is added](../img/screenshots/ios/devices-empty.png)
+
+*The empty list is normal before the first device is configured. Select the plus button to begin.*
+
 ## Add a device
 
 Select the add button, select a category, and then select the device family. xDrip4iOS then shows the setup fields and actions for that device.
 
 The **CGM** category lists the direct CGM families supported by xDrip4iOS. Before scanning for Libre 2, Dexcom, or Medtrum Nano Pump, the app shows the connection requirement for that system. Read and complete it before selecting **Scan**.
+
+![Add Device categories in xDrip4iOS](../img/screenshots/ios/device-type-chooser.png)
+
+*Choose CGM for a direct glucose sensor. The CGM list is separate from M5Stack and Follower Heartbeat devices.*
 
 ## Device information
 
@@ -46,6 +54,10 @@ Use **Signal Strength** when a device disconnects or readings arrive late. It sh
 
 Devices that stay connected show a live chart for the last two minutes. It updates about once per second while this screen is open and the device is connected. Dexcom devices connect only briefly for each reading, so their screen shows the most recent measurement and its age instead of a continuous chart.
 
+![Signal Strength for a DexcomSC device, showing a recent reading of -72 dBm](../img/screenshots/ios/signal-strength-dexcom.jpg)
+
+*This DexcomSC example shows a single recent measurement and how long ago it arrived. Other continuously connected devices can show a live chart instead.*
+
 Try changing distance, body position, or a case to see whether reception improves. An old measurement is not a live signal. Signal strength can help explain a connection problem, but a strong signal does not prove that a glucose value is accurate.
 
 ## Battery History
@@ -56,9 +68,13 @@ Use **Battery History** to see how a supported device's reported battery value h
 2. For Dexcom G6 and G7-family devices, select **Voltage B**. For a compatible heartbeat, MiaoMiao, Bubble, or M5Stack device, select its battery value when the row shows an arrow.
 3. Choose an available time range to inspect the trend. The range can include 3, 7, or 12 days and the recorded device lifetime.
 
-The chart shows only genuine values received from the device. Gaps mean that no battery value was received during that period; they do not by themselves mean the device was off or its battery was empty.
+![Battery History for an Anubis G6, with the 12-day range selected](../img/screenshots/ios/battery-history-populated.jpg)
 
-For a newly added device, **No battery history** can remain until the next battery reading arrives. The battery symbol is a quick status indicator; use the chart to review changes over time.
+*This example shows the reported voltage history for one Anubis G6. The selected range and voltage are device-specific. They are not a remaining-life estimate.*
+
+The chart shows values received from the device. A gap means that no battery value was recorded during that period. It does not prove that the device was off or its battery was empty.
+
+For a newly added device, **No battery history** can remain until the next battery reading arrives. The battery symbol shows the current status. Use the chart to review changes over time.
 
 When a saved device is inactive, the chart ends at its last genuine reading. The inactive status and red date labels distinguish stored history from a live value. Do not interpret the last value as the current battery level.
 

@@ -2,6 +2,10 @@
 
 Select **Quick Show/Hide** in the toolbar at the top of **Home** to change common display options without opening Settings.
 
+![Quick Show/Hide chart and general controls](../img/screenshots/ios/quick-show-hide-controls.png)
+
+The screenshot shows one simulator setup. Available controls can differ with the selected data source and enabled features. These switches change display preferences, not stored readings or treatments.
+
 ## Chart
 
 - **Time Range** selects a 3, 5, 8, 12, or 24-hour chart range.
@@ -15,8 +19,8 @@ Select **Quick Show/Hide** in the toolbar at the top of **Home** to change commo
 - **Speak Glucose** enables or disables spoken glucose readings.
 - **Large Snooze Screen** uses a larger snooze picker when an active alarm opens the screen automatically.
 
-These are the same saved choices used by the related Settings screens. A change made here remains active after Quick Show/Hide is closed.
+These are the same saved choices used by the related Settings screens. Changes apply and save as soon as you select a control. There is no separate Save button.
+
+To change an option, open **Quick Show/Hide**, select the control, then tap the close button in the top-left corner to return to **Home** and check the result. If a control is missing, check the selected data source and whether that feature is available. The list is not identical for every setup.
 
 Changing **Time Range** also changes the chart range in **Settings > General > Home Screen**. Pinching the chart changes the same setting.
-
-The list depends on the current data source and enabled features. These choices change what xDrip4iOS displays. They do not delete stored readings or treatments.

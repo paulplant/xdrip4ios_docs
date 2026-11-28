@@ -2,6 +2,10 @@
 
 The **General** section contains the glucose unit and the main display and calculation settings.
 
+![General settings in the Settings tab](../img/screenshots/ios/settings-overview.png)
+
+*The **General** section begins below **Data Source**. Select a row such as **Home Screen** or **Glucose Ranges** to open its settings.*
+
 ## Blood Glucose Units
 
 Select `mg/dL` or `mmol/L` before entering glucose ranges, alarm values, calibrations, or blood glucose treatments.

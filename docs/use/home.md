@@ -2,6 +2,12 @@
 
 The Home tab shows the current glucose reading, charts, statistics, sensor information, and connection information.
 
+Start with the reading time, not just the large number. If it is older than expected, check the data source or device status before interpreting the chart.
+
+![Home before a CGM data source is connected](../img/screenshots/ios/home-no-cgm.png)
+
+*An empty chart and the no-source warning mean that no CGM or follower source is configured yet.*
+
 ## Current glucose
 
 The large value is the latest glucose reading shown by xDrip4iOS. The surrounding information can include:
@@ -20,22 +26,40 @@ Always check the reading age. A plausible value can still be unsafe to use when 
 
 The main chart shows recent readings and can also show treatments, calibrations, original readings, glucose-range lines, sensor noise, basal data, IOB, and COB when enabled.
 
+To review an earlier period and return to now:
+
 - Drag horizontally to view earlier data.
 - Double-tap the chart to return to the current time.
 - Spread two fingers on the chart to zoom in to a shorter period.
 - Pinch the chart inward to zoom out to a longer period.
-- Select **Time Range** under **Quick Show/Hide > Chart** to choose the range directly.
+- Select **Time Range** under [Quick Show/Hide](quickShowHide.md) > Chart to choose the range directly.
 - When the chart is moved into the past, the large value changes to the latest reading visible at the chart's end time. The value is shown as historical, not current.
 
 The main chart periods are 3, 5, 8, 12, and 24 hours. A short message shows the selected period after a successful pinch.
 
+!!! tip
+    If the large glucose value looks older than the latest reading, check whether you moved the chart into the past. Double-tap the main chart to return to now.
+
 [Clock Mode](screenLock.md) returns the chart to the current time and temporarily selects a range for its layout. It does not replace the saved chart period.
 
-The mini chart provides a 1, 2, 3, or 7-day overview. Drag the highlighted time window to move the main chart through the stored history. Select the mini-chart period to choose a range, or double-tap the mini chart to move to the next period.
+The mini chart provides a 1, 2, 3, or 7-day overview. Drag the highlighted time window to move the main chart through stored history. Double-tap the mini chart to cycle through the available periods.
 
-Open **Settings > General > Home Screen** and enable **IOB/COB Curves** to add available IOB and COB curves. The values can come from a connected AID source or can be estimated from recorded treatments. **Basal Position** selects whether pump basal data appears at the top or bottom of the chart. Basal injection markers remain with the treatment markers.
+Open [Settings > General > Home Screen](homeScreen.md) and enable **IOB/COB Curves** to add available IOB and COB curves. The values can come from a connected AID source or can be estimated from recorded treatments. **Basal Position** selects whether pump basal data appears at the top or bottom of the chart. Basal injection markers remain with the treatment markers.
 
 The **Therapy** switch controls all therapy content on Home and the landscape chart. This includes treatment markers, basal data, IOB and COB curves, pump information, and AID status. **Therapy Summary** separately controls the pump panel and therapy status area on Home.
+
+![Home with Therapy enabled, showing therapy details alongside glucose](../img/screenshots/ios/home-therapy-enabled.jpg)
+
+*With Therapy enabled, available treatment and insulin or carbohydrate context appears with the glucose chart.*
+
+![Home with Therapy disabled, showing glucose without therapy details](../img/screenshots/ios/home-therapy-disabled.jpg)
+
+*With Therapy disabled, the glucose reading, glucose history, and statistics remain visible while therapy details are hidden.*
+
+!!! note "Example data"
+    These screenshots show one user's readings and therapy history. The values are examples, not glucose targets or dosing guidance.
+
+To change this setting, open **Settings > General > Home Screen** or use **Quick Show/Hide**. Turning Therapy off changes what the charts display. It does not delete treatment records or stop the underlying calculations. Some details only appear when the connected data source provides them and the related display options are enabled.
 
 ## Statistics
 
@@ -43,7 +67,7 @@ When enabled, the statistics area shows low, in-range, and high percentages, ave
 
 Statistics require enough valid readings. They are informational and depend on the glucose ranges configured in **Settings**.
 
-Open **Statistics** for more detailed statistics, longer periods, trend charts, daily summaries, and PDF report generation.
+Open [Statistics](statistics.md) for more detailed statistics, longer periods, trend charts, daily summaries, and PDF report generation.
 
 ## Landscape chart
 
@@ -63,7 +87,7 @@ In landscape, select the expand button on the main chart to open a larger Ambula
 
 The progress line near the bottom of the **Home** screen shows the estimated position in the active sensor lifetime when this information is available. Open **Settings > General > Home Screen > Sensor Lifetime** and select **Elapsed** or **Remaining**.
 
-The section below the progress line shows the connected transmitter or follower source and indicates whether the connection has a problem. When sensor noise information is available, a coloured dot beside the data source shows its current status. Double-tap this section to open the related device or **Data Source** settings.
+The section below the progress line shows the connected transmitter or follower source and indicates whether the connection has a problem. When sensor noise information is available, a coloured noise indicator beside the data source shows its current status. Double-tap this section to open the related device or **Data Source** settings.
 
 A warning can appear near the top of **Home** when xDrip4iOS detects prolonged sensor noise, an unchanged sensor signal, a temporary sensor issue, a sensor failure, or a transmitter failure. Select the warning to open the relevant Sensor or device screen. Select the close button after the warning has been reviewed.
 
@@ -75,7 +99,7 @@ The Home toolbar provides access to:
 
 - [Snooze](snooze.md)
 - [Glucose Readings](glucoseReadings.md)
-- [Sensor Management](sensor.md)
+- [Sensor](sensor.md)
 - [Glucose Adjustments](glucoseAdjustments.md)
 - [Quick Show/Hide](quickShowHide.md)
 - [Screen Lock](screenLock.md).

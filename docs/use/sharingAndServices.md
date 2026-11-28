@@ -4,6 +4,10 @@ The **Sharing and Services** section contains connections that send glucose info
 
 These services are separate from the current data source. A follower source brings readings into xDrip4iOS. A sharing service sends the readings that xDrip4iOS already has to another destination.
 
+![Sharing and Services options in Settings](../img/screenshots/ios/sharing-services-overview.png)
+
+*Open a row to configure that service. **Disabled** beside Speak Glucose means it is off in this simulator. The list can change with your data source and enabled features.*
+
 ## Choose a service
 
 - [Nightscout](../services/nightscout.md) sends glucose to a Nightscout site and can also provide treatment and AID information.
@@ -20,6 +24,9 @@ These services are separate from the current data source. A follower source brin
 Confirm that **Home** shows a current glucose value and timestamp before enabling another destination. Then check the service status, destination account, site, calendar, or device.
 
 Each service has its own update timing. A current value on **Home** does not guarantee that another service has already received it. Check the timestamp at the destination when it is available.
+
+!!! tip
+    Configure one destination at a time. After enabling it, wait for a new reading and confirm the destination's timestamp before adding another service. This makes failed uploads and duplicate paths easier to identify.
 
 Only enable the services you use. Glucose values, account names, calendar events, contact images, and AID information can be visible to other people or apps depending on the destination permissions.
 

@@ -2,6 +2,8 @@
 
 Start with the problem that you can see. Do not delete the app or Bluetooth device before checking the connection and recording the error.
 
+First compare the latest reading time on **Home** with the time at the sensor's original app or online source, if one exists. This tells you whether the problem starts before xDrip4iOS, inside its connection, or only in a widget or Watch display.
+
 ## No current reading
 
 Use [No readings or disconnections](connectionProblems.md) for direct Bluetooth sources and general stale-reading checks.

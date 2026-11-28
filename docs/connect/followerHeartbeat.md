@@ -4,21 +4,47 @@ A heartbeat device can help Follower mode check for new readings while xDrip4iOS
 
 Bluetooth activity from the selected device gives xDrip4iOS an opportunity to wake and check the configured follower source. The glucose still comes from Nightscout, Dexcom Share, Shared Calendar, CareLink, LibreLinkUp, or Medtrum EasyView.
 
-## Available choices
+## Choose a heartbeat device
 
-- `Libre/Generic` uses the Bluetooth activity from a Libre device or another compatible device.
-- `Dexcom G7/ONE+/Stelo` uses the Bluetooth activity from that sensor family.
-- `OmniPod` uses Bluetooth activity from a compatible OmniPod.
+Open **Devices**, select **+**, then choose **Follower Heartbeat**. Select the family that matches the device you want to use.
 
-## Configure
+![Choose a Follower Heartbeat device family](../img/screenshots/ios/follower-heartbeat-family-choices.png)
 
-Configure Follower mode and its glucose source first. In **Devices**, add a **Follower Heartbeat** device and select its family. Enter an identifier when requested and connect the device. Then select `Heartbeat` from **Keep-alive** under **Settings > Data Source**.
+*The chooser lists the supported heartbeat families. None of these choices changes the follower service that supplies glucose.*
+
+- **Libre/Generic** uses Bluetooth activity from a Libre device or another compatible device.
+- **Dexcom G7/ONE+/Stelo** uses Bluetooth activity from that sensor family.
+- **OmniPod** uses Bluetooth activity from a compatible pod.
+
+## Set it up
+
+1. Configure Follower mode and confirm that **Home** receives current readings while xDrip4iOS is open.
+2. Add the matching **Follower Heartbeat** family from **Devices > +**.
+3. Follow the prompt for that family. For **Libre/Generic** and **Dexcom G7/ONE+/Stelo**, enter the device name shown in **iPhone Settings > Bluetooth**. See the family-specific notes below before connecting.
+4. Wait for the device to connect, then check its status in **Devices**.
+5. Open **Settings > Data Source > Keep-alive** and select **Heartbeat**.
+6. After xDrip4iOS has been in the background, check the reading time on **Home**.
 
 The follower source remains the selected online service or shared calendar. If that source is unavailable, the heartbeat cannot create a glucose reading.
 
+!!! info
+    The heartbeat is a background opportunity, not a second glucose source. A connected heartbeat does not prove that the online source has a fresh reading or that iOS will wake the app at an exact time.
+
 ### Libre or Generic
 
-Before adding this heartbeat, force-close the app that normally controls the Bluetooth device. Find the device name under the iPhone Bluetooth settings and enter that name in xDrip4iOS. After the heartbeat connects, reopen the controlling app if it is still needed.
+Before adding this heartbeat, force-close the app that normally controls the Bluetooth device, such as LibreLink. This gives xDrip4iOS a chance to connect to the device.
+
+When prompted, enter the device name shown in **iPhone Settings > Bluetooth**. The gray `000000000000` text in the field is a placeholder. It is not a device name or a value to copy.
+
+![Enter the Bluetooth device name for a Libre/Generic heartbeat](../img/screenshots/ios/follower-heartbeat-device-name.png)
+
+*Force-close the controlling app first. Enter the actual Bluetooth name from iPhone Settings, then select **OK**. The example prompt is not connected to a real sensor.*
+
+![Libre/Generic heartbeat before scanning or connecting](../img/screenshots/ios/follower-heartbeat-libre-generic.png)
+
+*A newly added device shows **Not Scanning** until you start the scan. The blank Bluetooth name and **Waiting...** signal status mean this simulator has not connected to a device.*
+
+After xDrip4iOS connects, reopen the controlling app if you still need it. Some devices may not allow both apps to connect at the same time.
 
 Compatible devices can show their battery level on the device information screen. The battery row appears only when the device provides a supported value. Select the value to open **Battery History**.
 
@@ -33,7 +59,7 @@ Use **Single** unless heartbeat activity is unreliable with the device. A change
 
 ### Dexcom G7, ONE+, or Stelo
 
-Enter the Bluetooth name shown under the iPhone Bluetooth settings. The official Dexcom app must still be configured correctly for the sensor. The heartbeat connection does not replace that app or turn the sensor into a direct xDrip4iOS data source.
+Enter the Bluetooth name shown under **iPhone Settings > Bluetooth** when prompted. The official Dexcom app must still be configured correctly for the sensor. The heartbeat connection does not replace that app or turn the sensor into a direct xDrip4iOS data source.
 
 ### OmniPod
 

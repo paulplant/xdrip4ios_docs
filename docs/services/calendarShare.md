@@ -14,6 +14,8 @@ Do not use a calendar that contains personal appointments.
 
 ## Share readings from the source iPhone
 
+![Calendar Share before it is enabled or a shared calendar is selected](../img/screenshots/ios/calendar-share-disabled.png)
+
 1. Open **Settings > Sharing and Services > Calendar Share**.
 2. Enable **Calendar Share** and allow Full Calendar access.
 3. Select **Calendar To Use** and choose the shared calendar.

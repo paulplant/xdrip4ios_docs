@@ -2,6 +2,8 @@
 
 Use **Statistics** settings to choose the estimates and compact summary shown on Home. Open **Settings > General > Statistics**, make a selection, then check the Home panel or Statistics tab for the result.
 
+![Statistics settings with the Home summary enabled](../img/screenshots/ios/statistics-settings.png)
+
 **Statistics** shows or hides the Home statistics panel.
 
 **Time In Range** selects the range calculation used by the Home panel. The detailed Statistics tab and PDF reports use standard clinical ranges.

@@ -11,13 +11,22 @@ Use this page when the Home tab updates but alarms, Follower downloads, widgets,
 5. Check Focus mode, mute switch, volume, and the current audio route.
 6. Open xDrip4iOS and confirm that the source reading itself is current.
 
+If Home is also stale, solve the reading connection first. Background and alarm settings cannot make an old source reading current. See [No readings or disconnections](connectionProblems.md).
+
 ## Alarm checks
 
 Confirm that the alarm is enabled for the current time, its threshold was crossed, and its Alarm Type has a valid sound. Use both volume tests under **Settings > Alerts and Notifications > Alarms**.
 
+!!! tip
+    A successful sound preview checks audio playback now. It does not prove that iOS will deliver a later background notification. Check notification permission and test under the conditions where the alarm matters to you.
+
 ## Follower background updates
 
-The Normal and Aggressive **Keep-alive** options under **Settings > Data Source** try to keep follower updates running in the background. Start with Normal and use Aggressive only when Normal is not reliable enough.
+The Normal and Aggressive **Keep-alive** options under **Settings > Data Source** try to keep follower updates running in the background. Start with Normal and use Aggressive only when Normal is not reliable enough. See [Follower background updates](../connect/follower.md#background-updates) for the available choices.
+
+![Keep-alive options in Follower mode](../img/screenshots/ios/follower-keep-alive-options.png)
+
+The example shows **Normal** selected. Your service and selection can differ.
 
 Continuous plays silent audio continuously while the app is in the background. It has the highest battery use and should only be used in extreme cases when Normal and Aggressive do not work well enough. It cannot guarantee that iOS will keep the app active.
 

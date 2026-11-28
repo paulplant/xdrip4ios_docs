@@ -101,7 +101,15 @@ Review screenshots and logs before posting them publicly. Remove personal or acc
 
 An **Issue Report** is a separate developer tool. Use it only when an xDrip4iOS developer asks for one. You do not need to send one before asking for help.
 
-When requested, open **Settings > Advanced Settings**, enable **Show**, then select **Issue Report**. Enable **Include Debug Level** only when requested and select **Send Issue Report** after reproducing the problem.
+1. Open **Settings > Advanced Settings** and enable **Show Advanced**. If requested, enable **Use Debug Level** there.
+2. Reproduce the problem, then select **Share Issue Report**.
+3. To include requested Direct to Watch logs, open xDrip4iOS on the paired Watch, then enable **Include Watch Logs** on the iPhone and confirm. You can request logs while Watch collection is paused.
+4. Wait for the request to finish. If it times out, keep the Watch app open and try enabling **Include Watch Logs** again.
+5. Select **Send by Email** or **Share Report** as requested. Both prepare the same attachments. Use **Share Report** to save the report to Files or share it through another app.
+
+![Advanced settings showing the Share Issue Report option](../img/screenshots/ios/advanced-settings-options.png)
+
+*The **Share Issue Report** row opens the developer reporting screen. Leave **Use Debug Level** off unless a developer asks you to enable it.*
 
 An Issue Report can contain device identifiers, service responses, and health information. Check the destination and attached files before sending. Do not post unreviewed trace files publicly. Copying or sharing the Activity Log does not attach these developer trace files.
 

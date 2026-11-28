@@ -4,17 +4,25 @@ Select the Snooze button in the toolbar at the top of **Home** to silence eligib
 
 The screen lists each enabled alarm and shows whether it is currently snoozed.
 
+*Snooze is a temporary delay only. Check the glucose value and reading age before using it.*
+
 ## Snooze one alarm
 
-Enable the switch beside an alarm, choose the required time, and select **Snooze**. The row then shows when that snooze will end.
+Enable the switch beside an alarm. In **Select Snooze Time**, choose a duration and select **OK**. The row then shows when that snooze will end.
+
+![Select a snooze duration for one alarm](../img/screenshots/ios/snooze-duration-picker.png)
 
 The available durations are 10, 15, 30, or 45 minutes, 1, 2, 4, 6, 8, 10, or 12 hours, and 1, 2, or 7 days.
+
+Select **Cancel** to close the picker without snoozing the alarm. The alarm remains active until you choose a duration and select **OK**.
 
 Disable the switch to cancel the snooze before it expires. Snoozing one alarm does not silence the other enabled alarms.
 
 ## Snooze all alarms
 
 Enable **Snooze All Alarms**, choose the required time, and confirm it. The screen shows the remaining time while all eligible alarms are snoozed.
+
+If you select **Cancel** in the duration picker, Snooze All stays off.
 
 Disable **Snooze All Alarms** to allow the alarms to sound again. If an urgent alarm needs attention, the Snooze screen shows this clearly instead of treating it as a normal inactive alarm.
 

@@ -2,6 +2,10 @@
 
 The data source determines where xDrip4iOS obtains glucose readings.
 
+![Master and Follower choices in Settings](../img/screenshots/ios/master-follower-choice.png)
+
+Choose the mode that matches where this iPhone gets its readings. The screenshot shows **Master** selected. Select **Follower** when readings come from another app or online service.
+
 ## Use Master mode when
 
 - this device should connect directly to a supported Dexcom, Libre, or Medtrum device
@@ -24,7 +28,13 @@ Follower mode needs internet access. Select a **Keep-alive** option to help xDri
 
 Under **Settings > Data Source**, select **Follower**. Select the required service from **Data Source**, then select **Status** to open its settings.
 
-![Follower options in the Data Source section](../img/screenshots/source/settingsDataSourceFollower.png)
+![Follower mode settings with Nightscout selected](../img/screenshots/ios/follower-mode-settings.png)
+
+*The simulator has Follower selected, Nightscout chosen as the source, and Status set to Not Configured. Your service and status will differ.*
+
+![Follower services available in Data Source settings](../img/screenshots/ios/follower-service-choices.png)
+
+The simulator shows **Nightscout** selected but not configured. Choose the service that already receives the sensor user's readings, then use **Status** to enter its account or site details.
 
 The main screen also contains **Pump & Treatments**. Leave this set to **Automatic** unless you need to prevent online pump and treatment imports or select a different configured service.
 

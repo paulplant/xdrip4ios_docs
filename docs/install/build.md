@@ -14,7 +14,7 @@ The Xcode workspace contains the main iPhone and iPad app, widgets and Live Acti
 
 ## Get the source
 
-Clone the official repository and open `xdrip.xcworkspace` in Xcode. Pull updates only after preserving your local configuration and reviewing source changes.
+Clone the official repository and open `xdrip.xcworkspace` in Xcode. Confirm that Xcode has loaded the workspace and its package dependencies before changing signing. Pull updates only after preserving your local configuration and reviewing source changes.
 
 ## Create the override configuration
 
@@ -41,6 +41,8 @@ This hides **OS-AID Share** and disables its outgoing data. It does not change a
 5. Connect and trust the iPhone or iPad.
 6. Select that device as the run destination.
 7. Build and run.
+
+After the app opens, complete [First-time setup](../getting-started/firstSetup.md) and check that **Home** receives a current reading. If an extension or Watch app does not install, check its signing team, bundle identifier, and App Group separately from the main app.
 
 With a free account, iOS can require frequent re-signing. A paid account has different certificate and provisioning periods.
 

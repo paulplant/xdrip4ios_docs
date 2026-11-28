@@ -11,7 +11,14 @@ The attached transmitter does not make every Libre regional variant compatible. 
 
 ## Connect
 
-Charge the transmitter and attach it to the active Libre sensor. In **Devices**, add the matching CGM family and select **Connect**. Keep the iPhone close until the first complete reading arrives.
+1. Charge the transmitter and attach it to the active Libre sensor.
+2. In **Devices**, select **+ > CGM** and choose `MiaoMiao` or `Bubble/Mini/Nano`.
+3. On the device screen, select **Scan** and keep the iPhone close for more than one reading cycle if needed.
+4. Check the time of the first complete reading on **Home**.
+
+![MiaoMiao device screen before scanning](../img/screenshots/ios/miaomiao-scan.png)
+
+The device is **Not Scanning** until you select **Scan**. **Waiting...** means no Bluetooth reading has arrived yet. Bubble-family devices use the same scan control.
 
 The app can detect the attached sensor and its age. A transmitter can take more than one reading cycle to send all required sensor data.
 

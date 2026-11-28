@@ -2,6 +2,16 @@
 
 xDrip4iOS separates alarms from iOS notification display options.
 
+To set up an alarm, first choose its **Alarm Type** (sound, vibration, and snooze behaviour), then add or edit the alarm that uses it. Test the result on the iPhone at a safe time.
+
+![The Alarms settings page with alarm types, alarm schedule, health warnings, and volume tests](../img/screenshots/ios/alarm-settings.png)
+
+*Alarm behavior and notification appearance are separate settings. A notification preview does not prove that a future background alarm will be delivered.*
+
+![Notifications settings with the Live Activity preview enabled](../img/screenshots/ios/notification-settings-live-activity.png)
+
+*The preview uses sample values to show the layout. It is not a live glucose reading.*
+
 ## Alarm Types
 
 An Alarm Type defines how an alarm behaves, including its sound and repetition. Create or edit Alarm Types before assigning them to scheduled alarms.
@@ -19,9 +29,14 @@ An Alarm Type contains:
 
 The editor groups these choices under **Sound** and **Snooze**. Select **Preview Alert** to play or pause the current sound and vibration choices. Selecting a sound in the picker also plays a short preview.
 
-**Repeat Sound** is available when **Override Mute** is enabled and an xDrip4iOS sound is selected. Vibration also repeats when **Vibrate** is enabled. Missed Reading, sensor expiry, and sensor or transmitter failure alerts play once even when their Alarm Type has Repeat Sound enabled.
+![The default Alarm Type editor with sound, vibration, mute, and snooze controls](../img/screenshots/ios/alarm-type-default.png)
+
+The **Repeat Sound** control remains visible for an enabled Alarm Type, but repetition only works when **Override Mute** is enabled and an xDrip4iOS sound is selected. While sound is repeating, vibration also repeats if **Vibrate** is enabled. Missed Reading, sensor expiry, and sensor or transmitter failure alerts play once even when their Alarm Type has Repeat Sound enabled.
 
 An Alarm Type cannot be deleted while an alarm still uses it. Disable it or assign a different type to those alarms first.
+
+!!! tip
+    Use **Preview Alert** before saving a new Alarm Type. This checks the selected sound and vibration on the current iPhone, but it does not test whether iOS will deliver a future alarm in the background.
 
 **Override Mute** still depends on iOS allowing the app and audio session to run. Test it on the device instead of assuming that it will always override every system state.
 
@@ -48,6 +63,15 @@ Alarms can cover:
 
 Each alarm has a start time, trigger value or rate where applicable, and Alarm Type. Add more than one alarm when different times of day need different behaviour. Disable an alarm instead of deleting it when you may need it later.
 
+1. Open **Settings > Alerts and Notifications > Alarms**.
+2. Select the alarm you want to configure, or add another scheduled entry where supported.
+3. Set its time and threshold or rate, then choose an Alarm Type.
+4. Save the changes and check the schedule shown in the alarm list.
+
+![The default glucose alarm schedule](../img/screenshots/ios/alarm-schedule.png)
+
+Use the control labels shown for that alarm. Event-based alarms have fewer fields and do not use a daily schedule.
+
 The first alarm in a scheduled group begins at midnight. Add another alarm to change the threshold or Alarm Type later in the day. Each added alarm applies from its start time until the next alarm in that group begins.
 
 Some alarms are event-based and do not use a daily schedule. They have one all-day entry and show only the controls that apply to that event.
@@ -62,7 +86,7 @@ The low iPhone battery alarm is not shown while the iPhone is charging.
 
 **Expected Sensor Expiry** sends a reminder when the expected expiry time is reached.
 
-Both reminders are disabled by default. They work only when the current data source provides an expected sensor expiry. Assign an Alarm Type to each reminder and enable it when required. A sensor change or a changed expiry time updates the scheduled reminder.
+Both reminders are disabled by default. They work only when the current data source provides an expected sensor expiry. Assign an Alarm Type to each reminder and enable it when required. A sensor change, changed expiry time, or change to **Hours before expiry** updates the schedule. For example, extending **Maximum Sensor Days** for Anubis can schedule another reminder if the new reminder time is still ahead, even after the earlier reminder was sent.
 
 Dexcom G6 and G7-family devices use separate battery assessments. The alarm editor identifies the active setting as **Battery Low (G6)** or **Battery Low (G7)**. Changing one does not replace the saved threshold for the other family.
 
@@ -106,13 +130,21 @@ Disabling the Live Activity keeps the selected style. The same enable switch is 
 
 When a Live Activity is enabled on iOS 26 or later, the **CarPlay** section provides **Chart** and **Basic** styles. **Chart** includes the recent glucose chart. **Basic** shows a larger glucose value without the chart. The selected style can also affect the Apple Watch Smart Stack because Apple uses the same compact Live Activity layout for both displays.
 
+![The CarPlay chart style preview in Notifications settings](../img/screenshots/ios/notification-settings-carplay.png)
+
+*This preview also uses sample glucose, IOB, and COB values.*
+
 Press and hold an eligible xDrip4iOS notification to open its expanded view. Glucose and relevant sensor alerts can show the current glucose, trend, delta, units, and a short chart. Other alerts use a text-only expanded view.
 
 The notification interval limits routine glucose notifications. It does not change the CGM reading interval or the schedule of configured alarms.
 
 ## If an alarm is not heard
 
-Check the alarm, Alarm Type, app notification permission, iPhone volume, mute switch, Focus mode, connected audio devices, and reading age. See [Alarms and background operation](../troubleshoot/background.md).
+Check the alarm, Alarm Type, [iOS notification permission](../getting-started/permissions.md#notifications), iPhone volume, mute switch, Focus mode, connected audio devices, and reading age. See [Alarms and background operation](../troubleshoot/background.md).
+
+![iOS Notifications permission for xDrip4iO5, with Allow Notifications off](../img/screenshots/ios/ios-notifications-permission.png)
+
+This iOS permission is separate from the alarm and notification settings inside xDrip4iOS.
 
 !!! warning
     xDrip4iOS cannot guarantee that an alarm will sound. iOS settings, a force-quit app, Bluetooth, internet access, and device power can delay or prevent alarms. Keep the safety methods recommended for your CGM system.

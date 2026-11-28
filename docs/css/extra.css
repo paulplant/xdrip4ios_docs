@@ -22,6 +22,12 @@ img[src*="img/screenshots/"] {
     width: 100%;
 }
 
+/* Give landscape iPad captures enough room for chart labels and side panels. */
+img[src*="img/screenshots/ios/ipad-"],
+img[src*="img/screenshots/ios/home-therapy-"] {
+    max-width: 720px;
+}
+
 /* Detail crops may be wider than a complete phone screen. */
 img[src*="img/screenshots/detail/"] {
     max-width: 720px;

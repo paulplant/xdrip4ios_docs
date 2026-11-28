@@ -15,20 +15,33 @@ Follow the release instructions in the selected firmware repository. Confirm the
 
 ## Add the display
 
-Turn on the flashed device. In **Devices**, add an **M5Stack** device and select `M5Stack` or `M5StickC`. Select **Connect** and wait for the display to show the current xDrip4iOS reading.
+1. Turn on the flashed device and confirm that **Home** has a current reading.
+2. In **Devices**, select **+ > M5Stack** and choose `M5Stack` or `M5StickC` to match your hardware.
+
+![Choose the M5Stack or M5StickC model](../img/screenshots/ios/m5stack-type-choices.png)
+
+3. On the new device screen, select **Scan** and keep the iPhone near the display until xDrip4iOS finds it.
+
+![New M5Stack device before scanning](../img/screenshots/ios/m5stack-device-scan.png)
+
+If the device screen then shows **Connect**, select it to start sending glucose. Wait for the display to show a reading, then compare its time and value with **Home** before changing its appearance settings.
 
 ## Configure the display
 
 Open **Settings > Sharing and Services > M5Stack**. Available settings include:
 
-- text colour
-- a Bluetooth password.
+![M5Stack settings for text color and Bluetooth password](../img/screenshots/ios/m5stack-settings.png)
+
+- **Text Color** changes the color used for text on the display.
+- **Password** stores the Bluetooth password required by the firmware, if it uses one.
 
 In the **Devices** tab, select the configured device to find its display controls. Depending on the model, these can include background colour, rotation, brightness, and other device-specific options.
 
 M5Stack can also show its battery level and provides a **Power Off** action. M5StickC has the common display controls but does not show every M5Stack-specific option.
 
 Select the M5Stack battery value to open **Battery History** after the first genuine battery reading has been stored. Select **Signal Strength** to check the live Bluetooth connection.
+
+The chart plots battery values recorded by the device. A gap means no value was recorded at that time. It does not by itself prove that the device disconnected or that its battery drained steadily.
 
 Treat the Bluetooth password as a secret. Do not include it in screenshots or issue reports.
 

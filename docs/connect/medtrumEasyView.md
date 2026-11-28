@@ -12,9 +12,16 @@ The Medtrum system must upload a current reading to EasyView before xDrip4iOS ca
 
 ## Configure
 
-Under **Settings > Data Source**, select **Follower**, then select `Medtrum EasyView` from **Data Source**. Select **Status** to open the Medtrum EasyView settings.
+1. Under **Settings > Data Source**, select **Follower**, then `Medtrum EasyView`.
+2. Select **Status**, enter the account email address and password in **Account**, then select **Log In**.
+3. Check **Connection** for the login state. In **Profile**, select the correct patient if a caregiver account has more than one connection.
+4. Return to **Home** and check the glucose timestamp.
 
-Enter the account email address and password in **Account**, then select **Log In**. The **Connection** section shows the login state. The optional alias, account type, and patient selection appear in **Profile**. Select the correct patient if the caregiver account has more than one connection. Confirm that **Home** shows a current reading.
+![Blank Medtrum EasyView follower settings](../img/screenshots/ios/medtrum-easyview-setup.png)
+
+*This simulator has no account details. A caregiver account may show a patient selector after login. A personal account does not need one.*
+
+If the account is connected but the reading is old, first confirm that EasyView itself has a current reading for the selected patient. The optional alias only changes the name shown in xDrip4iOS.
 
 If the account contains only one patient connection, xDrip4iOS can select it automatically. A personal account does not require a caregiver selection.
 

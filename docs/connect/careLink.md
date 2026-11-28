@@ -11,17 +11,21 @@ CareLink follower mode receives glucose readings from a supported CareLink accou
 
 ## Configure
 
-Under **Settings > Data Source**, select **Follower**, then select `CareLink` from **Data Source**. Select **Status** to open the CareLink settings.
+1. Under **Settings > Data Source**, select **Follower**, then `CareLink`.
+2. Select **Status**. In **Account**, choose the correct region.
+3. Select **Log In** and sign in on Medtronic's page. Complete any additional steps requested by Medtronic.
+4. If the account can see more than one patient, select the required person in **Profile**.
+5. Return to **Home** and check that the glucose timestamp is current.
 
-In the **Account** section, select the correct region. The username and password fields are optional. If entered, they only pre-fill Medtronic's login page.
+![CareLink account setup in xDrip4iOS](../img/screenshots/ios/carelink-account-setup.png)
 
-Select **Log In** and sign in on Medtronic's page. Complete any additional steps requested by Medtronic. If the account can see more than one patient, select the required person in the **Profile** section.
+*The simulator shows a blank account screen with **Outside US** selected. Choose the region for the account you use. No credentials are included in this example.*
+
+The username and password fields in xDrip4iOS are optional. If entered, they only pre-fill Medtronic's login page.
 
 xDrip4iOS keeps the CareLink session active and renews it when possible. Medtronic can still require another login later.
 
 The screen shows the connection state and any available account, patient, sensor, pump, and recent activity information. A pump section appears only when CareLink reports that a pump is present. Sensor-only accounts are supported and do not show a false disconnected pump state.
-
-Return to **Home** and confirm that the reading time is current.
 
 Use **Refresh** at the top of the CareLink screen to request a new check. Use **Log Out** when the account must be disconnected from xDrip4iOS.
 

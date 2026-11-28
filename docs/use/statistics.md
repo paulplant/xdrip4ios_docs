@@ -4,11 +4,19 @@ The **Statistics** tab turns stored glucose readings into a longer-term overview
 
 Statistics are based on readings stored on this device. Missing readings, deleted history, a recent installation, or an interrupted follower connection can make the results less complete.
 
+![Statistics tab when there is not enough stored CGM history](../img/screenshots/ios/statistics-no-data.png)
+
+*If this message appears after setup, first allow readings to collect. It is not an error in the Statistics tab.*
+
 On wider iPad windows, related statistics and trend charts can appear beside each other. The selected period, calculations, and report contents are the same as on iPhone.
 
 ## Choose a period
 
 Select the period at the top of the screen. The available choices are 7, 30, 60, 90, 180, and 365 days.
+
+Use the **Summary** and **Trends** selector below the period to change views. On iPhone, you can also swipe horizontally between them.
+
+To investigate a pattern, choose a period with enough stored readings, review **Summary**, then open **Trends** to see whether the pattern repeats at a similar time of day. Use the report only after checking that its period and data capture match the question you want to discuss.
 
 A period is only available when enough readings are stored for a useful result. This prevents a small amount of data from being presented as a complete view of the selected period.
 
@@ -21,9 +29,7 @@ These ranges can be different from the personal glucose ranges configured for th
 
 ## Summary
 
-**Summary** gives a quick view of glucose results for the selected period.
-
-![The Statistics summary for a 30 day period](../img/screenshots/source/statisticsSummary.png)
+**Summary** gives a quick view of glucose results for the selected period. The Statistics tab and PDF reports use standard clinical ranges. These can differ from your personal Home-screen ranges.
 
 - **Time in Range** shows the percentage of readings below, within, and above the standard range.
 - **Time in Tight Range** uses the narrower upper limit of 140 mg/dL or 7.8 mmol/L.
@@ -33,6 +39,9 @@ These ranges can be different from the personal glucose ranges configured for th
 - **Data Capture** shows how much of the expected CGM history is available. The calculation expects one reading every five minutes.
 
 The target markers beside CV and Data Capture provide a simple reference. They do not replace personal targets agreed with a healthcare professional.
+
+!!! info
+    **Data Capture** helps you judge how complete the period is. A low value means that missing readings may distort the apparent pattern even when the calculated percentages look precise.
 
 ## Trends
 
@@ -64,13 +73,11 @@ Choose:
 - **Language**
 - **Password to Open**, if the PDF needs protection.
 
-![The report options before generating a report](../img/screenshots/source/generateReportOptions.png)
+The available period and fields depend on stored data and app version.
 
 Select **Generate Report** to create the PDF. The report uses the GMI unit selected when generation starts. Review the preview, then use the share button to save, print, or send it.
 
 PDF reports always use GMI. Selecting Estimated HbA1c for the Home and Statistics displays does not change the report calculation.
-
-![A generated report ready to review and share](../img/screenshots/source/reportPreview.png)
 
 Patient name, patient ID, report period, paper size, and language are stored locally for the next report. The PDF password is only used for the report being generated and is not stored.
 

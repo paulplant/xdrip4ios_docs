@@ -2,15 +2,31 @@
 
 Follower mode receives glucose readings from an online source instead of a directly connected CGM.
 
+The sensor or source app sends readings to the selected service first. xDrip4iOS downloads them from that service. A connected service can still return an old reading, so check the timestamp on **Home**.
+
 ## Configure follower mode
 
-Under **Settings > Data Source**, select **Follower**. Select the required service from **Data Source**, then select **Status** to open its settings. Enter the required account, site, or shared calendar details. Return to **Home** and wait for a current reading.
+![Select Follower in the Data Source settings](../img/screenshots/ios/master-follower-choice.png)
+
+The simulator screenshot shows **Master** selected. Select **Follower** only when this iPhone should download readings from an online service instead of connecting directly to a CGM.
+
+1. Open **Settings > Data Source** and select **Follower**.
+2. Select the service that already receives or shares the sensor user's readings.
+3. Select **Status** and enter the account, site, or shared calendar details requested by that service.
+4. Check the service's connection status, then return to **Home** and check the reading time.
+
+![Follower services available in Data Source settings](../img/screenshots/ios/follower-service-choices.png)
+
+The simulator shows **Nightscout** selected. Choose the service that already receives the sensor user's readings. The service must be configured before xDrip4iOS can download current values.
+
+A connected service can still contain an old reading. If Home does not update, check the original source before changing the background update setting.
 
 Changing to Follower mode stops the current direct sensor in xDrip4iOS and removes its CGM device. Confirm the change only when you intend to stop the direct connection on this device.
 
-## Available follower sources
+!!! important
+    Do not switch a phone that is actively collecting directly from a sensor just to inspect a follower service. The mode change affects its current CGM setup.
 
-![The available follower data sources](../img/screenshots/source/followerDataSources.png)
+## Available follower sources
 
 - [Nightscout](nightscoutFollower.md)
 - [LibreLinkUp and LibreLinkUp Russia](libreLinkUp.md)
@@ -28,6 +44,10 @@ The optional **Alias** is available in the Profile section for Nightscout, Dexco
 ## Background updates
 
 Under **Settings > Data Source**, use **Keep-alive** to select how xDrip4iOS should try to update readings while it is in the background:
+
+![Keep-alive options in Follower mode](../img/screenshots/ios/follower-keep-alive-options.png)
+
+The simulator shows **Normal** selected and Nightscout not configured. Your selected service and Keep-alive value can differ.
 
 - **Disabled** uses no additional method to request background updates.
 - **Normal** performs standard background update work.

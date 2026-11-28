@@ -12,6 +12,8 @@ Select the US service only for an account hosted in the United States. Accounts 
 
 ## Configure upload
 
+![Dexcom Share upload is off before setup, with no account details entered](../img/screenshots/ios/dexcom-share-disabled.png)
+
 Open **Settings > Sharing and Services > Dexcom Share**. Enable **Dexcom Share Upload**, then complete these sections:
 
 - **Account** contains the account name and password.
@@ -30,6 +32,10 @@ After enabling upload, wait for a new reading. Confirm that **Last successful up
 Enable **Use Upload Schedule** when readings should be uploaded only during selected times. Open **Schedule** and define the active periods.
 
 Outside the schedule, xDrip4iOS continues to receive and store readings locally but does not upload them to Dexcom Share.
+
+## Upload from Apple Watch
+
+From 7.3.0, Apple Watch can also upload the readings it collects through Direct to Watch. Configure and test Dexcom Share on the iPhone first. Apple Watch uses the same upload schedule. See [Direct to Watch cloud upload](../display/directToWatch.md#upload-watch-readings-to-cloud-services).
 
 ## Follower conflict
 

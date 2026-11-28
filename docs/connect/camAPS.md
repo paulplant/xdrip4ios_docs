@@ -2,12 +2,9 @@
 
 xDrip4iOS can work alongside CamAPS when CamAPS uses a supported Dexcom sensor. It cannot receive readings directly from a Libre 2 or Libre 3 sensor that is being used by CamAPS.
 
-| Sensor used by CamAPS | Can xDrip4iOS receive the same readings? | Connection in xDrip4iOS |
-| --- | --- | --- |
-| Dexcom G6 | Yes | Add `Dexcom G6/ONE` in **Coexistence Mode** |
-| Dexcom G7 | Yes | Add `Dexcom G7/ONE+/Stelo` in **Coexistence Mode** |
-| Libre 2 or Libre 2 Plus | No | There is no supported direct connection while CamAPS uses the sensor |
-| Libre 3 or Libre 3 Plus | No | The direct sensor connection cannot be shared while CamAPS uses it |
+- **Dexcom G6:** xDrip4iOS can receive the same readings in **Coexistence Mode**. Add **Dexcom G6/ONE**.
+- **Dexcom G7:** xDrip4iOS can receive the same readings in **Coexistence Mode**. Add **Dexcom G7/ONE+/Stelo**.
+- **Libre 2, Libre 2 Plus, Libre 3, or Libre 3 Plus:** xDrip4iOS cannot receive readings directly while CamAPS uses the sensor connection.
 
 CamAPS support for each sensor can depend on the country and the version of CamAPS. The connection rules above apply when the named sensor is supported by your CamAPS system. Check the [CamAPS compatibility information](https://camdiab.com/faq) for current availability.
 
@@ -30,6 +27,10 @@ This difference is caused by the way each sensor connects to the iPhone. It is n
 5. Enter the transmitter ID and connect.
 6. Keep CamAPS running in the background.
 
+![Dexcom G6 connection mode choices](../img/screenshots/ios/dexcom-g6-connection-mode.png)
+
+*Select **Coexistence Mode** because CamAPS controls the transmitter connection.*
+
 CamAPS remains responsible for the Dexcom connection. Start, stop, and manage the sensor in CamAPS. **Bluetooth Channel** is not used by xDrip4iOS while **Coexistence Mode** is selected.
 
 !!! important
@@ -50,6 +51,10 @@ See [Dexcom G6 and ONE](dexcomG5G6One.md) for the complete connection guide.
 CamAPS controls the sensor connection. xDrip4iOS reads from that active connection. **Bluetooth Channel** is not shown because CamAPS controls which channel is used.
 
 Do not select **Primary Mode** for this setup. Primary Mode makes xDrip4iOS control the sensor connection and cannot be used while CamAPS controls the same connection.
+
+![xDrip4iOS explanation of Dexcom Coexistence Mode](../img/screenshots/ios/dexcom-connection-coexistence.png)
+
+*This xDrip4iOS screen explains how Coexistence Mode shares the Dexcom connection. It does not replace setup or sensor controls in CamAPS.*
 
 See [Dexcom G7, ONE+, and Stelo](dexcomG7OnePlusStelo.md) for the complete connection guide.
 

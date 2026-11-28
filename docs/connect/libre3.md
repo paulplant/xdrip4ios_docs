@@ -24,9 +24,15 @@ Under **Settings > Data Source**, select **Master**. In **Devices**, select the 
 
 The setup screen provides three choices:
 
+*Choose based on whether the sensor is new or active, and whether you have the original Receiver ID. This experimental feature is not a medical device.*
+
 - **Start a new sensor** if it has never been started.
 - **Connect using Receiver ID** if it is active and you have the original eight-character Receiver ID.
 - **Import from original app** if the active sensor was started by an official Libre app and you do not have that Receiver ID.
+
+![The three Libre 3 setup choices in xDrip4iOS](../img/screenshots/ios/libre3-setup-methods.png)
+
+*Choose the path that matches how the active sensor was started. This simulator screen does not scan a sensor.*
 
 Choose the matching path below. If credentials are unavailable, follow [Libre 3 credentials](#libre-3-credentials) before scanning.
 
@@ -53,6 +59,10 @@ Use this choice for an active sensor when you know the Receiver ID that original
 2. Enter the exact eight-character Receiver ID.
 3. Select **Scan Sensor with NFC** and scan the active sensor.
 
+![Libre 3 setup with Connect using Receiver ID selected](../img/screenshots/ios/libre3-receiver-id.png)
+
+*The grey `a1b2c3d4` text is an example placeholder. Enter the original Receiver ID for your sensor, not the text shown here.*
+
 This changes the sensor connection to xDrip4iOS. It does not restart the wear period or warm-up. After scanning, check the current sensor information and wait for a new reading.
 
 An encrypted xDrip4iOS backup does not contain the information needed to reconnect an active Libre 3 sensor. Keep the Receiver ID separately until the sensor has ended.
@@ -67,6 +77,10 @@ Use this experimental choice when the active sensor was started by an official L
 4. If you do not know the Account ID, select **I don't know my Account ID** and sign in with the same account that started the sensor.
 5. Stop the original app from using the sensor Bluetooth connection.
 6. Select **Scan Sensor with NFC** and scan the active sensor.
+
+![Libre 3 setup with Import from original app selected](../img/screenshots/ios/libre3-original-app-import.png)
+
+*Select the official app that started the sensor and use the same account. The Account ID field is blank until you enter it.*
 
 Use the sensor user's original account. A follower or caregiver account cannot recover the connection details. xDrip4iOS does not save the password entered on the account lookup screen. After scanning, check that the sensor connects and a new reading arrives.
 
@@ -87,7 +101,7 @@ When xDrip4iOS controls the direct Bluetooth connection, the original Libre app 
 
 ## Libre 3 credentials
 
-xDrip4iOS downloads the required credentials automatically before the first NFC scan. Saved sensor connections can continue without repeating this download. These credentials are for sensor setup; the original-app Account ID used for an import is a different item.
+xDrip4iOS downloads the required credentials automatically before the first NFC scan. Saved sensor connections can continue without repeating this download. These credentials are for sensor setup. The original-app Account ID used for an import is separate.
 
 If the setup screen says credentials are unavailable:
 

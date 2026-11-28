@@ -8,6 +8,8 @@ Use these steps after a trusted publisher sends you a TestFlight invitation or p
 4. Select **Install** for xDrip4iOS.
 5. Open xDrip4iOS and complete [First-time setup](../getting-started/firstSetup.md).
 
+After installation, check that the app opens and shows the expected publisher's build in TestFlight. Then confirm a current reading on **Home** after configuring the data source.
+
 ## Build expiry
 
 Apple TestFlight builds expire after the period shown in TestFlight. Install a newer build before the current one expires. The publisher must upload a replacement. xDrip4iOS cannot extend its own TestFlight expiry.

@@ -29,6 +29,7 @@ The current direct-connection choices are:
 - Dexcom G6 and ONE
 - Dexcom G7, ONE+, and Stelo
 - FreeStyle Libre 2 and Libre 2 Plus sensors from the European market
+- compatible Libre 3 and Libre 3 Plus sensors
 - Libre sensors used with a MiaoMiao, Bubble, Nano, or Bubble Mini transmitter
 - Medtrum Nano Pump, which relays readings from the Medtrum TouchCare Nano CGM. The EasyPatch app must remain running in the background and receiving readings
 

@@ -2,11 +2,15 @@
 
 The Treatments tab displays locally stored treatments and supported treatment entries downloaded from Nightscout or CareLink.
 
+![Treatments tab with its date and treatment-type filters](../img/screenshots/ios/treatments-empty.png)
+
+*An empty list means there are no visible treatments for the selected date and filter. It does not indicate a glucose connection problem.*
+
 ## Browse treatments
 
 Use the date selector to choose a day. Use the filter to show the required treatment types. Select a row to view or edit it when editing is allowed.
 
-![The Treatments tab with its date selector and treatment filters](../img/screenshots/source/treatmentsMainEmpty.png)
+If a treatment seems missing, check the selected date and filter before adding it again. This avoids duplicate entries when the treatment is stored but hidden by the current view.
 
 The list can show insulin, carbohydrates, exercise, blood glucose checks, basal entries, basal injections, site changes, sensor starts, pump battery changes, and notes. CareLink automatic basal deliveries can also appear when CareLink is the selected treatment source. You can add insulin, carbohydrates, exercise, a blood glucose check, a basal injection, or a note from xDrip4iOS.
 
@@ -22,19 +26,29 @@ On wider iPad windows, the date and filter controls appear beside the treatment 
 2. Select the treatment type.
 3. Confirm the date and time.
 4. Enter the value when the selected type requires one.
-5. Add an optional note.
+5. Review **Entered By**. For a **Note** entry, enter the note text.
 6. Select **Save**.
+
+![Choose the type of treatment to add](../img/screenshots/ios/treatment-types.png)
 
 Use the unit shown beside the value. Insulin and carbohydrate entries do not use the glucose unit.
 
 - **Insulin** records an insulin amount in units.
 - **Carbohydrates** records an amount in grams.
 - **Exercise** records a duration in minutes.
-- **Blood Glucose Check** records a meter value in the selected glucose unit.
-- **Basal (Injection)** records a long-acting basal insulin injection in whole units. Enter the insulin type, such as Tresiba. The previous basal amount and insulin type are filled in when you add the next basal injection. Check both values before saving.
+- **Blood Glucose Check** records a meter value in the selected glucose unit. From 7.3.0, the app rejects an entry outside the app's accepted glucose range.
+- **Basal (Injection)** records a long-acting basal insulin injection in 0.5 U steps up to 150 U. The smallest accepted amount is 0.5 U. Enter the insulin type, such as Tresiba. The previous basal amount and insulin type are filled in when you add the next basal injection. Check both values before saving.
 - **Note** records text without requiring a numeric value.
 
-The date and time can be changed before saving. The optional note remains attached to that treatment.
+![Blood Glucose Check entry form with date, time, glucose value, and entered-by fields](../img/screenshots/ios/blood-glucose-check-form-synthetic.png)
+
+*This simulator example uses a synthetic value of 120 mg/dL. Enter the value from your meter and the time you took the check. Do not copy the example value.*
+
+If you use [Glucose Adjustments](glucoseAdjustments.md), recent BG checks appear as reference points in its preview.
+
+![Bolus form with the dose and date fields](../img/screenshots/ios/treatment-bolus-form.png)
+
+![Carbohydrate form with the amount and date fields](../img/screenshots/ios/treatment-carbs-form.png)
 
 ## Edit or delete a treatment
 

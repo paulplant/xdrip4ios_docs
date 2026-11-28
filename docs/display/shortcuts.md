@@ -10,7 +10,7 @@ If the latest stored reading is more than seven minutes old, the response includ
 
 ## Use the Shortcuts app
 
-Find xDrip4iOS actions in Apple's Shortcuts app. The available actions include:
+To add an action, open Apple's **Shortcuts** app, create or edit a shortcut, search for `xDrip4iOS`, and select the action you want. Run it once and check the response or the changed setting in xDrip4iOS. The available actions include:
 
 - **What's my glucose level**
 - **Enable Speak Readings**
@@ -23,9 +23,16 @@ These separate enable and disable actions are suitable for personal automations 
 
 You can use **Restart Live Activity** in a personal automation when iOS regularly ends a Live Activity. Frequent automation does not override iOS background or ActivityKit limits.
 
+!!! info
+    A shortcut uses the latest reading stored by xDrip4iOS. It does not make the CGM or follower service produce a fresh reading. Check the age included in the response.
+
 ## App-icon quick action
 
-Press and hold the xDrip4iOS icon on the Home Screen. The menu offers **Speak Readings** when speech is off and **Stop Speaking Readings** when speech is on.
+Press and hold the xDrip4iOS icon on the Home Screen. Tap **Speak readings** to turn speech on. When speech is already on, the menu offers **Stop speaking readings** instead.
+
+![The xDrip4iO5 Home Screen quick-action menu with Speak readings available](../img/screenshots/ios/app-icon-quick-action-speak.png)
+
+This quick action changes the **Speak Glucose** setting. It does not speak the current reading immediately.
 
 ## Privacy and age
 

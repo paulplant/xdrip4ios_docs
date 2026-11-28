@@ -16,12 +16,18 @@ Find the transmitter ID on the transmitter box or in the source app. Do not ente
 
 ## Connect
 
-In **Devices**, add a `Dexcom G6/ONE` CGM. Select the connection mode before entering the six-character transmitter ID.
+Choose the connection mode before entering the six-character transmitter ID:
+
+![Connection mode choices for Dexcom G6/ONE](../img/screenshots/ios/dexcom-g6-connection-mode.png)
+
+Select one mode, then tap **OK**. The example shows both choices before either is selected.
 
 - Select **Primary Mode** when xDrip4iOS should control the transmitter connection. Force-close any other app that connects to the transmitter or remove its Bluetooth permission.
 - Select **Coexistence Mode** when the Dexcom app, CamAPS, or another compatible app controls the connection. Keep that app running in the background and receiving current readings.
 
-Enter the transmitter ID, continue to the device screen, and select **Connect**. Keep the transmitter close for one reading cycle.
+1. In **Devices**, add a `Dexcom G6/ONE` CGM and select the mode above.
+2. Enter the transmitter ID, continue to the device screen, and select **Scan**.
+3. Keep the transmitter close for one reading cycle, then check the reading time on **Home**.
 
 xDrip4iOS identifies the exact product from the transmitter ID when possible.
 
@@ -35,9 +41,11 @@ Do not disconnect or delete the transmitter because it shows **Waiting...**. Che
 
 ## Sensor sessions
 
-Open [Sensor Management](../use/sensor.md) from the toolbar at the top of **Home** to start or stop a sensor when the connected transmitter permits it. A G6-family start can request a sensor code. Enter the code printed for the sensor, scan the label with the camera, or choose a clear photo of the label. See [Scan a Dexcom G6 sensor label](../use/sensor.md#scan-a-dexcom-g6-sensor-label).
+Open [Sensor](../use/sensor.md) from the toolbar at the top of **Home** to start or stop a sensor when the connected transmitter permits it. A G6-family start can request a sensor code. Scan the label with the camera, choose a clear photo of the label, or use the separate manual entry section for the printed code. See [Scan a Dexcom G6 sensor label](../use/sensor.md#scan-a-dexcom-g6-sensor-label).
 
 The scan fills in the four-digit code and can also save the label's lot number and sensor serial number. Check the decoded information before starting the sensor. Label scanning is optional and is not needed for a sensor session that is already running.
+
+From 7.3.0, the app blocks a new sensor start when the native G6-family transmitter has expired. Check **Transmitter Expires** on the device screen. If the transmitter is Anubis, the alert suggests restarting it.
 
 Some transmitters supply factory-calibrated readings and sensor dates. The available calibration controls depend on the transmitter.
 
@@ -66,12 +74,10 @@ Two settings control how xDrip4iOS connects:
 
 These settings are not interchangeable. **Bluetooth Channel** is disabled when **Coexistence Mode** is enabled because the other app controls the connection in that mode.
 
-| Intended setup | Connection Mode | Bluetooth Channel |
-| --- | --- | --- |
-| xDrip4iOS is the only app connected to the transmitter | `Primary Mode` | `Slot 2: Mobile App (Default)` |
-| The Dexcom app or CamAPS controls the connection | `Coexistence Mode` | Not used |
-| xDrip4iOS connects independently while another phone app uses the Mobile App channel | `Primary Mode` | `Slot 1: Receiver or Pump` |
-| An Anubis transmitter uses its extra third channel | `Primary Mode` | `Slot 3: Anubis Extra` |
+- **Only xDrip4iOS connects directly:** Use **Primary Mode** and **Slot 2: Mobile App (Default)**.
+- **The Dexcom app or CamAPS controls the connection:** Use **Coexistence Mode**. Bluetooth Channel is not used.
+- **Another phone app uses the Mobile App channel:** Use **Primary Mode** and **Slot 1: Receiver or Pump** for xDrip4iOS.
+- **Direct to Watch with Anubis:** Set the Watch to **Slot 3: Anubis Extra** in [Direct to Watch](../display/directToWatch.md) and leave the iPhone on a different slot.
 
 ### Primary Mode
 
@@ -103,7 +109,7 @@ The available choices are:
 
 - `Slot 2: Mobile App (Default)` uses the normal phone-app channel. Leave this selected for a normal xDrip4iOS connection.
 - `Slot 1: Receiver or Pump` makes xDrip4iOS use the channel normally reserved for a Dexcom receiver or compatible pump. This leaves the Mobile App channel available for another phone app. Do not select it if a receiver or pump needs that channel. xDrip4iOS can prevent that device from connecting.
-- `Slot 3: Anubis Extra` is available only after xDrip4iOS has identified an Anubis transmitter. It leaves both standard channels available for other devices. Use it only for testing.
+- `Slot 3: Anubis Extra` is available only after xDrip4iOS has identified an Anubis transmitter. Selecting it as the iPhone's Bluetooth Channel is experimental and intended for testing. The separate Direct to Watch setup can assign Slot 3 to the Watch. If you use Direct to Watch, keep the iPhone on a different slot, usually `Slot 2: Mobile App (Default)`. See [Direct to Watch](../display/directToWatch.md).
 
 The two experimental choices display a warning before they are saved. A channel change is used the next time xDrip4iOS connects to the transmitter for a reading. It might not appear to change immediately.
 
@@ -138,6 +144,6 @@ When an Anubis transmitter is detected, xDrip4iOS provides these extra features:
 - **Reset Transmitter** requests a transmitter reset on the next connection.
 - **Last Reset Time** shows the last recorded reset.
 - **Maximum Sensor Days** changes the sensor life reminder shown by xDrip4iOS. It can be set up to 60 days. Enter `0` to return to the default 10 days.
-- **Bluetooth Channel** can offer `Slot 3: Anubis Extra`. This third channel is intended only for testing.
+- **Bluetooth Channel** can offer `Slot 3: Anubis Extra` for experimental testing on the iPhone. For direct Watch collection, configure this slot in the separate [Direct to Watch](../display/directToWatch.md) setup and leave the iPhone on another slot.
 
 **Maximum Sensor Days** is only a visual reminder. It does not extend the sensor, keep a sensor session running, or stop the session when that number of days is reached.

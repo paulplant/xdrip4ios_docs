@@ -228,7 +228,7 @@ For more details, see [TestFlight overview](https://loopkit.github.io/loopdocs/b
 
 ## The alive branch
 
-GitHub can disable scheduled Actions after 60 days without repository activity. The xDrip4iOS workflow creates an `alive` branch and adds an occasional keep-alive commit to it.
+GitHub can disable scheduled Actions after 60 days without repository activity. The xDrip4iOS workflow uses an `alive` branch to check for upstream updates. The step that added periodic keep-alive commits is currently disabled in the workflow. Check the Actions tab if scheduled runs stop.
 
 Do not delete, rename, or modify the `alive` branch. It is not used to build the app.
 
@@ -246,10 +246,10 @@ The default settings are recommended. You can change them by adding repository v
 
 | `SCHEDULED_SYNC` | `SCHEDULED_BUILD` | Automatic behaviour |
 | --- | --- | --- |
-| `true` or not set | `true` or not set | Keep alive, check for updates weekly, and build monthly |
-| `true` or not set | `false` | Keep alive, check weekly, and build only when an update is found |
-| `false` | `true` or not set | Keep alive and build monthly without updating the fork |
-| `false` | `false` | No automatic update, build, or keep-alive activity |
+| `true` or not set | `true` or not set | Check weekly, build when updates are found, and build monthly |
+| `true` or not set | `false` | Check weekly and build when updates are found |
+| `false` | `true` or not set | Build monthly without syncing |
+| `false` | `false` | Build manually |
 
 To add a variable:
 

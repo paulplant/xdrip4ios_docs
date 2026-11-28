@@ -12,11 +12,18 @@ xDrip4iOS does not connect to the sensor in this mode. The sensor user's officia
 
 ## Configure
 
-Under **Settings > Data Source**, select **Follower**, then select `LibreLinkUp` or `LibreLinkUp Russia` from **Data Source**. Select **Status** to open the LibreLinkUp settings.
+1. Under **Settings > Data Source**, select **Follower**, then `LibreLinkUp` or `LibreLinkUp Russia` for the account's service.
+2. Select **Status**, enter the account email address and password in **Account**, then select **Log In**.
+3. Check the login state in **Connection** and the detected region in **Profile**.
+4. Return to **Home** and check the glucose timestamp.
 
-Enter the account email address and password in **Account**, then select **Log In**. The **Connection** section shows the login state. The detected region and optional alias appear in **Profile**. Confirm that **Home** shows a current reading.
+![Blank LibreLinkUp follower settings](../img/screenshots/ios/librelinkup-setup.png)
 
-The alias is a local name used to identify the person being followed. It does not change the LibreLinkUp account.
+*The example has no account details or active sensor data. The region and sensor information appear after the account connects.*
+
+If login succeeds but the reading is old, check that the sensor user's official app has uploaded a current reading to LibreLinkUp. The optional alias in **Profile** is only a local display name.
+
+The alias does not change the LibreLinkUp account.
 
 LibreLinkUp might not provide every sensor detail. When available, the **Sensor** section shows the sensor family, serial number, start date, and the 15-day sensor option. Enable the 15-day option when the connected Plus sensor uses that lifetime.
 

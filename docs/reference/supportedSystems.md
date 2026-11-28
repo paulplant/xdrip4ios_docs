@@ -2,17 +2,17 @@
 
 xDrip4iOS supports the systems listed below. Regional sensor revisions and manufacturer changes can affect compatibility.
 
+Use this page to narrow down the correct setup route. A product name alone cannot confirm that your exact regional sensor or another app's Bluetooth connection will work. Open the linked guide before adding a device.
+
 ## Direct CGM devices
 
-| App choice | Supported family | Important requirement |
-| --- | --- | --- |
-| Dexcom G6/ONE | Dexcom G6, ONE, and compatible Anubis G6 transmitters | A six-character transmitter ID. Use Coexistence Mode or separate Bluetooth channels when another app or device also connects |
-| Dexcom G7/ONE+/Stelo | Dexcom G7, ONE+, and Stelo | Choose Primary Mode for a direct connection or Coexistence Mode when another app controls the connection |
-| Libre 2/2+ EU | European Libre 2 and Libre 2 Plus variants recognised by the app | NFC scan and Bluetooth permission disabled for the Libre app |
-| Libre 3/3 Plus | Compatible Libre 3 and Libre 3 Plus sensors | NFC scan and the Receiver ID used to start the sensor |
-| MiaoMiao | Libre sensors supported by the attached MiaoMiao transmitter | Charged transmitter attached to the sensor |
-| Nano/Bubble/Bubble Mini | Libre sensors supported by the attached transmitter | Charged transmitter attached to the sensor |
-| Medtrum Nano Pump | Medtrum TouchCare Nano CGM relayed by the pump | EasyPatch must remain active in the background and receive readings |
+- [**Dexcom G6/ONE**](../connect/dexcomG5G6One.md): Includes compatible Anubis G6 transmitters. Requires a six-character transmitter ID. Use Coexistence Mode or a separate Bluetooth channel when another app or device also connects.
+- [**Dexcom G7/ONE+/Stelo**](../connect/dexcomG7OnePlusStelo.md): Choose Primary Mode for a direct connection or Coexistence Mode when another app controls the connection.
+- [**Libre 2/2+ EU**](../connect/libre2.md): Supported European Libre 2 and Libre 2 Plus variants. The November 2026 Libre 2 Plus EU 84 revision requires version 7.3.0 or later. Use an NFC scan and keep Bluetooth permission disabled for the Libre app.
+- [**Libre 3/3 Plus**](../connect/libre3.md): Compatible Libre 3 and Libre 3 Plus sensors. Use an NFC scan. Keep the Receiver ID when xDrip4iOS starts the sensor.
+- [**MiaoMiao**](../connect/libreTransmitters.md): Supported Libre sensors with a charged MiaoMiao transmitter attached.
+- [**Nano/Bubble/Bubble Mini**](../connect/libreTransmitters.md): Supported Libre sensors with a charged transmitter attached.
+- [**Medtrum Nano Pump**](../connect/medtrum.md): Medtrum TouchCare Nano CGM relayed by the pump. EasyPatch must remain active in the background and receive readings.
 
 !!! info
     Dexcom G5 remains fully supported internally. It has been removed from the user-facing data source list and general documentation because it is now very obsolete. Existing users can continue to use it.

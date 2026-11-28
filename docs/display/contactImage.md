@@ -4,14 +4,23 @@ Contact Image creates a contact whose image shows the latest glucose value.
 
 ## Configure the image
 
-Open **Settings > Sharing and Services > Contact Image** and enable **Contact Image**. Allow Full Contacts access when iOS asks.
+This is the screen before Contact Image is enabled:
+
+![Contact Image is disabled in Settings.](../img/screenshots/ios/contact-image-disabled.png)
+
+1. Open **Settings > Sharing and Services > Contact Image** and enable **Contact Image**.
+2. Allow Full Contacts access when iOS asks.
+3. Choose the trend and contrast options, then check the preview.
+4. In Contacts, check that the xDrip4iOS contact was created or updated before choosing it for a Watch complication.
+
+The trend, contrast, and preview controls appear after you enable the feature and grant Full Contacts access.
 
 Choose:
 
 - **Show Trend** to include the trend arrow
 - **High Contrast** to use a simpler black and white image.
 
-The preview on the settings screen updates as these options are changed. Use it to check the image before adding the contact to a Watch complication.
+The preview on the settings screen updates as these options are changed. It shows the chosen layout, not proof that the Watch complication has refreshed. Check its displayed reading time where available.
 
 xDrip4iOS creates or updates a contact named xDrip4iOS. Full Contacts access is required. In Follower mode, **Keep-alive** cannot be Disabled.
 

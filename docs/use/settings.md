@@ -2,6 +2,12 @@
 
 The Settings tab configures the data source, display, alerts, sharing services, app information, and advanced behaviour.
 
+If you are setting up the app for the first time, start with **Data Source** and confirm a current reading on Home. Configure alarms and sharing after that. If you already have readings, use the section links below for the setting you want to change.
+
+![Settings overview showing Data Source and General options](../img/screenshots/ios/settings-overview.png)
+
+*Start with the data source mode. The available controls change when you add a compatible device or select Follower mode.*
+
 On iPad, Settings uses a sidebar and detail area. Select a settings category in the sidebar to open it without leaving the main list.
 
 The main sections follow the order shown in the app:

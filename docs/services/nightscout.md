@@ -4,14 +4,19 @@ xDrip4iOS can upload glucose and related data to Nightscout, follow a Nightscout
 
 ## Configure the connection
 
-Open **Settings > Sharing and Services > Nightscout** and enter:
+To prepare the connection, open **Settings > Sharing and Services > Nightscout** and enter:
 
 - the complete site URL
 - the API secret or access token required by the site
 - a port only when the deployment requires a non-default port
 - the follow type appropriate for the server.
 
+![Nightscout settings before an account URL or credentials are entered](../img/screenshots/ios/nightscout-settings.png)
+
 Use **Test Connection** before enabling uploads. This row shows when the last successful connection occurred. Open the site from the settings screen to confirm that the URL is correct.
+
+!!! info
+    **Test Connection** checks access to the site. It does not prove that a glucose reading has been uploaded. After enabling upload, wait for a new reading and check its timestamp on Nightscout.
 
 ## AID Type
 
@@ -29,9 +34,17 @@ The choice is hidden when another service, such as CareLink, is selected for pum
 
 In Master mode, enable **Upload to Nightscout** under **Settings > Data Source** after direct readings work. In Follower mode, enable it only when sending the downloaded readings to a different Nightscout site.
 
+With [Direct to Watch cloud upload](../display/directToWatch.md#upload-watch-readings-to-cloud-services), Apple Watch can attempt to send its own collected readings using the Nightscout configuration from the iPhone. The Watch needs internet access.
+
+When a Master phone applies [Glucose Adjustments](../use/glucoseAdjustments.md#apply-the-changes) to recent history, eligible Nightscout readings can be updated. From 7.3.0, the app keeps pending corrections across app restarts. Check the timestamps and values on your site after the upload completes.
+
 Nightscout settings can also upload sensor start time and use an upload schedule. When sensor-start upload is enabled, xDrip4iOS can upload the start time from a direct sensor or a LibreLinkUp Follower when that service supplies it. **Advanced Settings** can store readings that arrive more often than the normal five-minute interval.
 
-When **Use Upload Schedule** is enabled, open **Schedule** to select when uploads are active. Readings remain stored locally outside those periods.
+![Nightscout upload options for sensor start time and scheduling](../img/screenshots/ios/nightscout-upload-options.png)
+
+When **Enable Schedule** is on, open **Schedule** to select when uploads are active. Readings remain stored locally outside those periods.
+
+![The default upload schedule with uploads on from midnight](../img/screenshots/ios/nightscout-schedule.png)
 
 ## Authentication
 

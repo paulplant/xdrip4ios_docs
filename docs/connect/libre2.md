@@ -2,6 +2,8 @@
 
 Direct Libre Bluetooth support is for the European Libre 2 and Libre 2 Plus variants recognised by the app.
 
+Version 7.3.0 adds support for the newer **Libre 2 Plus EU 84** revision. Use the same NFC setup below.
+
 The NFC scan reads the sensor information needed for the Bluetooth connection. After that scan, xDrip4iOS receives readings directly from the sensor.
 
 ## Before you connect
@@ -18,11 +20,21 @@ Regional Libre products are not interchangeable. A Libre 2 sensor from another m
 
 ## Scan and connect
 
-In **Devices**, add a `Libre 2/2+ EU` CGM and select **Connect**. Hold the top of the iPhone against the sensor until xDrip4iOS confirms the NFC scan. Then wait for the first reading.
+1. In **Devices**, select **+ > CGM > Libre 2/2+ EU**. The new device screen opens.
+2. Select **Scan**.
+3. Hold the top of the iPhone against the sensor until xDrip4iOS confirms the NFC scan.
+4. Keep the phone nearby for the next Bluetooth reading, then check its time on **Home**.
+
+![New Libre 2 device screen before the NFC scan](../img/screenshots/ios/libre2-nfc-scan.png)
+
+The device is still **Not Scanning** until you select **Scan**. **Waiting...** means that no Bluetooth reading has arrived yet.
 
 The NFC scan supplies information needed for the Bluetooth connection. Repeat the scan only when xDrip4iOS reports that it is required or that the previous scan failed.
 
 Keep the iPhone still during the scan. If the scan fails, move the top edge of the iPhone slowly around the sensor and use **Scan Again**. A successful NFC scan can still be followed by a short wait for the next Bluetooth reading.
+
+!!! tip
+    An NFC success message confirms that the scan completed, not that a new Bluetooth glucose reading has arrived. Check the Home timestamp after the normal reading interval.
 
 ## Using a sensor that is already running
 
@@ -46,7 +58,7 @@ Open the sensor in **Devices** to see its serial number and detected start time.
 
 ## Calibration options
 
-Compatible devices can show **Algorithm Type** and **Calibration Type** on their screen in **Devices**. Read [Sensor Management](../use/sensor.md) before changing these options.
+Compatible devices can show **Algorithm Type** and **Calibration Type** on their screen in **Devices**. Read [Sensor](../use/sensor.md) before changing these options.
 
 - **Native Algorithm** uses the sensor calculation supported by xDrip4iOS.
 - **xDrip Algorithm** calculates the displayed glucose in xDrip4iOS and requires calibration.

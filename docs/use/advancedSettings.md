@@ -2,9 +2,13 @@
 
 **Advanced Settings** contains specialised options that are not needed for normal use.
 
-Enable **Show** to reveal the additional options. They hide again automatically after a short period. Their saved values do not change when the rows are hidden.
+Enable **Show Advanced** to reveal the additional options. They hide again automatically after a short period. Their saved values do not change when the rows are hidden.
 
-**Issue Report** opens the developer reporting screen. Enable **Include Debug Level** only when requested, then select **Send Issue Report**. Do not send an Issue Report unless an xDrip4iOS developer asks for one.
+![Advanced options shown in Settings](../img/screenshots/ios/advanced-settings-options.png)
+
+The switch values in this simulator example are not recommended defaults. Change an option only when its purpose is clear.
+
+**Share Issue Report** opens the developer reporting screen. **Use Debug Level** is in Advanced Settings beside **Share Issue Report**. Enable it only when requested. Do not share a report unless an xDrip4iOS developer asks for one.
 
 For normal troubleshooting, use **Settings > Troubleshooting > Activity Log**. It contains clear recent events that can be copied or shared without including the private developer trace files used by an Issue Report.
 
@@ -35,6 +39,6 @@ Most users should leave both settings disabled. More frequent data increases sto
 
 **NSLog** and **OSLog** increase the diagnostic information produced by the app. Enable only the option requested for a problem report, reproduce the problem, then disable it again.
 
-OS-AID sharing has its own page under **Settings > Sharing and Services > OS-AID Share**. Its delay schedule and warned sharing options are explained in [OS-AID Share](../services/osAidShare.md).
+OS-AID sharing has its own page under **Settings > Sharing and Services > OS-AID Share**. Its sharing options and warnings are explained in [OS-AID Share](../services/osAidShare.md).
 
 Change an advanced setting only when you understand its purpose or when a support instruction identifies the exact option. Record the previous value before changing it.

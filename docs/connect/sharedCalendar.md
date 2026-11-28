@@ -25,6 +25,10 @@ See [Calendar Share](../services/calendarShare.md) for the source iPhone setup.
 6. Allow Full Calendar access when requested.
 7. Return to **Home** and wait for a current reading.
 
+![Shared Calendar in the Follower data-source list](../img/screenshots/ios/follower-service-choices.png)
+
+*Choose **Shared Calendar** from this list. Nightscout is selected in the example, but selecting a different service does not change the source iPhone's calendar setup.*
+
 The alias entered on the source iPhone is used to identify the person being followed.
 
 ## Background updates

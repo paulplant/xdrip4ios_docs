@@ -8,8 +8,14 @@ Check whether the problem affects only xDrip4iOS or also the manufacturer's rece
 
 ## Direct Bluetooth checklist
 
+Start by checking whether the CGM is saved in **Devices**. If no device has been added, the tab shows this empty state:
+
+![Devices tab with no Bluetooth device configured](../img/screenshots/ios/devices-empty.png)
+
+If your CGM is already listed, select it and check its connection state. Do not delete a saved device just because readings are late.
+
 1. Confirm that xDrip4iOS is in Master mode.
-2. Check the configured CGM in the **Devices** tab.
+2. Select the CGM and review its status and device type.
 3. Confirm that Bluetooth is enabled and xDrip4iOS has permission.
 4. Keep the iPhone near the transmitter for at least one normal reading interval.
 5. Confirm that the transmitter is not at its connection limit.
@@ -18,6 +24,8 @@ Check whether the problem affects only xDrip4iOS or also the manufacturer's rece
 8. Check transmitter or relay battery when the device reports it.
 9. Select the CGM in the **Devices** tab and open **Read Success**. Review the 24-hour percentage and hourly chart.
 10. Open **Signal Strength** on the device screen and check the reception near the normal iPhone position.
+
+Read Success helps locate missing readings. Signal Strength is a short live sample for a connected device. Dexcom instead reports its last measurement and age between connections.
 
 For a continuously connected device, **Signal Strength** shows a live two-minute chart while the screen is open. For a Dexcom device, it shows the last measurement and its age because the transmitter disconnects between readings.
 
@@ -34,7 +42,7 @@ Open the device in the **Devices** tab and check **Coexistence Mode** and **Blue
 - In **Coexistence Mode**, the Dexcom app or CamAPS controls the connection. That app must remain running in the background and receiving readings. **Bluetooth Channel** is disabled in this mode.
 - In **Primary Mode**, xDrip4iOS controls its own connection. `Slot 2: Mobile App (Default)` is the normal channel. Another app using the same channel can cause missed readings.
 - `Slot 1: Receiver or Pump` can leave the Mobile App channel available for another phone app. It can prevent a Dexcom receiver or compatible pump from connecting.
-- `Slot 3: Anubis Extra` is available only for an identified Anubis transmitter and should be used only for testing.
+- `Slot 3: Anubis Extra` is available only for an identified Anubis transmitter. Selecting it as the iPhone's Bluetooth Channel is experimental and intended for testing. For Direct to Watch, assign Slot 3 to the Watch in its setup and leave the iPhone on a different slot. See [Direct to Watch](../display/directToWatch.md).
 
 If xDrip4iOS is the only app connected directly, select **Primary Mode** and `Slot 2: Mobile App (Default)`. If the Dexcom app or CamAPS controls the connection, select **Coexistence Mode**. Use another channel only when the setup specifically requires it. A channel change is used at the next transmitter connection. See [Dexcom G6 and ONE](../connect/dexcomG5G6One.md).
 

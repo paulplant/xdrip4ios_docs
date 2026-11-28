@@ -12,9 +12,17 @@ The sensor user's official Dexcom app must upload readings to Dexcom Share. xDri
 
 ## Configure
 
-First confirm that sharing works in the official Dexcom system. Under **Settings > Data Source**, select **Follower**, then select `Dexcom Share` from **Data Source**. Select **Status** to open the Dexcom Share settings.
+1. Confirm that sharing works in the official Dexcom system and the follower account can see a current reading.
+2. Under **Settings > Data Source**, select **Follower**, then `Dexcom Share`.
+3. Select **Status**, enter the account name and password in **Account**, and select **Log In**.
+4. Check the login state under **Connection** and the detected region under **Profile**.
+5. Return to **Home** and check the glucose timestamp.
 
-Enter the account name and password in **Account**, then select **Log In**. The **Connection** section shows the login state. The detected service region and optional alias appear in **Profile**. Confirm that **Home** shows a current reading.
+![Blank Dexcom Share follower settings](../img/screenshots/ios/dexcom-share-setup.png)
+
+*This simulator screen has no account details. Add the credentials for an account that can already see the sensor user's readings.*
+
+If login succeeds but Home remains old, check the reading time in the official Dexcom sharing service. xDrip4iOS cannot download a newer reading than the service has received.
 
 Dexcom uses separate Share services for US and non-US accounts. xDrip4iOS detects the region from the account.
 

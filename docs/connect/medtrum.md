@@ -10,7 +10,16 @@ Do not force-close EasyPatch after xDrip4iOS connects. Both apps depend on the c
 
 ## Connect
 
-Confirm that EasyPatch is connected to the pump and receiving readings. Select Master mode. In **Devices**, add a `Medtrum Nano Pump` CGM and select **Connect**. Keep the iPhone near the pump until a glucose reading arrives.
+1. In EasyPatch, confirm that the pump is connected and a current CGM reading is available.
+2. In xDrip4iOS, select Master mode. Open **Devices** and select **+ > CGM > Medtrum Nano Pump**. The device screen opens.
+3. Select **Scan** and keep the iPhone near the pump.
+4. Wait for a reading, then check its time on **Home**.
+
+![Medtrum Nano Pump device screen before scanning](../img/screenshots/ios/medtrum-nano-scan.png)
+
+The device is **Not Scanning** until you select **Scan**. **Waiting...** means no Bluetooth reading has arrived yet.
+
+If xDrip4iOS receives no new reading, check EasyPatch first. The xDrip4iOS connection cannot supply a reading that EasyPatch has not received.
 
 Manual sensor start and stop are not offered for this direct source. Manage the physical sensor session through the Medtrum system.
 

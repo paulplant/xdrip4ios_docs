@@ -6,7 +6,12 @@ xDrip4iOS can share glucose with a compatible open-source automated insulin deli
 
 A custom build can share readings with a compatible AID app when both apps were built for the same App Group. This cannot be changed after the apps are installed.
 
-Open **Settings > Sharing and Services > OS-AID Share** and select the supported share type. The same screen contains **OS-AID Share Delays** when sharing is enabled.
+![OS-AID Share before a supported share type has been selected](../img/screenshots/ios/os-aid-share-disabled.png)
+
+1. Confirm that the custom xDrip4iOS build and the AID app use the required shared App Group.
+2. Confirm that xDrip4iOS has a current reading on **Home**.
+3. Open **Settings > Sharing and Services > OS-AID Share** and select the supported share type.
+4. Check the reading time and source in the AID app.
 
 If **OS-AID Share** is not shown, the installed build was created without this sharing feature.
 
@@ -16,9 +21,11 @@ This extra information is added without changing the established glucose-reading
 
 ## Glucose Adjustments and shared values
 
-OS-AID apps normally expect unsmoothed glucose values because they apply their own calculations. xDrip4iOS therefore shares unsmoothed values by default, even when smoothing is enabled in **Glucose Adjustments**. The value shown in xDrip4iOS can then differ from the value received by the AID app.
+From 7.3.0, **Smooth Previous Readings** applies to chart history. OS-AID Share keeps that historical smoothing out of the shared glucose feed.
 
-**Share Smoothed Data** is available only as a warned option. Leave it disabled unless the instructions for the AID app specifically require smoothed data. xDrip4iOS can turn this option off when the sharing or smoothing settings change, so review any warning shown on the **OS-AID Share** screen.
+By default, the AID app receives the latest value before smoothing. To share the smoothed latest value, enable **Share Smoothed Reading** under **Settings > Sharing and Services > OS-AID Share** and confirm the warning. The AID app may use the value for insulin dosing. The option turns off when you disable **Smooth Latest Reading** or change the sharing target or glucose source.
+
+Version 7.3.0 sends a new reading when it is available to share. The previous OS-AID sharing delay and delay schedule have been removed.
 
 ## Medtrum sources
 
@@ -47,4 +54,4 @@ If older AID history is needed, use **Settings > Data Management > Import Data >
 !!! warning
     Follow the build instructions for the selected AID app. An incorrect App Group stops data sharing. Confirm the glucose value and reading time inside the AID app before relying on the connection.
 
-Do not add a delay or adjust readings unless the AID instructions require it. Keep original readings visible while testing a change. Review every warning shown beside **OS-AID Share** before using the connection.
+Check the original values while testing a change. Review every warning shown beside **OS-AID Share** before using the connection.

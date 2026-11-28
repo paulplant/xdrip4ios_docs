@@ -4,12 +4,16 @@ Follower mode requires a working glucose source, internet access, and background
 
 ## General checks
 
-1. Confirm that xDrip4iOS is in Follower mode.
+1. Under **Settings > Data Source**, confirm that **Master or Follower** is set to **Follower**. See [Choose a data source](../getting-started/dataSource.md) if you are unsure which mode to use.
 2. Confirm the selected **Data Source**.
 3. Check that the source has a current reading. For Shared Calendar, check the source iPhone and the shared calendar.
 4. Under **Settings > Data Source**, select **Status** and review the connection information.
 5. Bring xDrip4iOS to the foreground and wait for a download.
 6. Check credentials without sharing them.
+
+![Follower mode, keep-alive, and selected data source](../img/screenshots/ios/follower-mode-settings.png)
+
+*This example uses Nightscout and has not been configured. Confirm your own mode and data source here. The **Status** value can differ by service.*
 
 The **Home** screen shows two separate pieces of information. The glucose timestamp shows when the reading was created. The data source section at the bottom of the screen shows whether xDrip4iOS can currently reach the selected source. Check both. A successful connection can still return an old reading.
 
@@ -18,6 +22,10 @@ The **Home** screen shows two separate pieces of information. The glucose timest
 This normally means the source and account are working, but iOS is not giving xDrip4iOS enough background time.
 
 Open **Settings > Data Source > Keep-alive**. Start with **Normal**. Use **Aggressive** if Normal is not reliable enough. **Continuous** has the highest battery use and should only be used in extreme cases when Normal and Aggressive do not work well enough.
+
+![Keep-alive choices for Follower mode](../img/screenshots/ios/follower-keep-alive-options.png)
+
+*Start with **Normal**. **Heartbeat** is available when a compatible Bluetooth device has been added.*
 
 **Heartbeat** requires a separate Bluetooth heartbeat device. The heartbeat does not provide glucose. It helps xDrip4iOS check the online source when the Bluetooth device communicates.
 

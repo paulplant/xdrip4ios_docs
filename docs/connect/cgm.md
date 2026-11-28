@@ -10,7 +10,17 @@ Do not add the device from the iOS Bluetooth settings. xDrip4iOS scans and conne
 
 ## Add the device
 
-In **Devices**, select the add button, **CGM**, and the device family. Complete the requested information or NFC scan, then select **Connect**. Wait for the first reading.
+1. Open **Devices** and select the add button.
+2. Select **CGM**, then choose the device family.
+3. Follow that family's setup screen. Enter the requested ID or pairing code, or scan the sensor with NFC where required.
+4. Start the scan or connection using the button shown on the device screen. A new device may show **Scan** before it has been found.
+5. Keep the iPhone near the device for its normal reading interval, then return to **Home** and check the time of the first reading.
+
+![The CGM families available from Devices](../img/screenshots/ios/cgm-types.png)
+
+*The list shown depends on the app version and selected data source mode.*
+
+If a device appears connected but Home still shows an old value, open the device again and check its status before deleting it. The family guides below explain the next checks.
 
 Only one CGM device can be active. If another CGM is present in **Devices**, disconnect or delete it before activating a replacement.
 

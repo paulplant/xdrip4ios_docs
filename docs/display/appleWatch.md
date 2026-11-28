@@ -2,15 +2,16 @@
 
 xDrip4iOS offers several ways to show glucose information on Apple Watch. They do not all update in the same way.
 
-| Option | What it is | How it receives glucose |
-| --- | --- | --- |
-| xDrip4iOS Watch app | The xDrip4iOS app installed on Apple Watch | Requests current data from xDrip4iOS on the paired iPhone |
-| xDrip4iOS complication | A complication supplied by xDrip4iOS | Receives background updates from the iPhone through the xDrip4iOS Watch app |
-| Contact Image complication | Apple's Contacts complication showing an image created by xDrip4iOS | Uses the image of the xDrip4iOS contact stored on the iPhone |
-| Calendar complication | Apple's Calendar complication showing an event created by xDrip4iOS | Uses the latest event in the calendar selected in xDrip4iOS |
-| Direct to Watch | A separate Bluetooth connection for supported Dexcom devices | Receives readings directly from the CGM and later synchronises them with the iPhone |
+- **xDrip4iOS Watch app:** Requests current data from xDrip4iOS on the paired iPhone.
+- **xDrip4iOS complication:** Receives background updates from the iPhone through the xDrip4iOS Watch app.
+- **Contact Image complication:** Uses the image of the xDrip4iOS contact stored on the iPhone.
+- **Calendar complication:** Uses the latest event in the calendar selected in xDrip4iOS.
+- **Direct to Watch:** Uses a separate Bluetooth connection to receive readings from supported Dexcom devices, then syncs them with the iPhone.
 
 The Watch app and xDrip4iOS complications require the xDrip4iOS Watch app to be installed. The Contact Image and Calendar options use standard Apple complications.
+
+!!! tip
+    Start by choosing **where the Watch gets its reading**. The ordinary Watch app and complications depend on the iPhone. [Direct to Watch](directToWatch.md) adds a separate CGM connection for supported Dexcom devices. A displayed value can be old in either case, so compare its timestamp with Home.
 
 On supported systems, Apple Watch can also show the xDrip4iOS Live Activity in the Smart Stack. Apple uses the same compact layout for the Smart Stack and CarPlay. The **CarPlay > Style** choice under **Settings > Alerts and Notifications > Notifications** can therefore change both displays. See [CarPlay style](widgetsLiveActivities.md#carplay-style).
 
@@ -24,11 +25,58 @@ The Watch app has three views:
 - the same chart with the recent Ambulatory Glucose Profile shown in the background
 - a large glucose value with the change, trend, range indicator, and reading age.
 
+When a Direct to Watch connection is configured and available, a fourth page shows its collection status and controls. See [Direct to Watch](directToWatch.md).
+
+The chart and large-number views also show a small Watch symbol when direct collection is configured. It reports Watch collection status, not the connection to the iPhone. Green means the latest reading is current. Orange means connecting, delayed, or suspended. Red means waiting for a reading or overdue. A grey, slashed Watch means collection is paused. Open **Direct to Watch** for the full status.
+
 Swipe between the views. The Ambulatory Glucose Profile view compares the current trace with the usual pattern calculated from recent iPhone history. It becomes available after the Watch receives enough history from the iPhone.
+
+![Apple Watch chart with live glucose history and the shaded Ambulatory Glucose Profile](../img/screenshots/watch/watch-home-agp-live.png)
+
+*This real Watch capture shows a current trace against the stored profile bands. The shaded bands describe the usual pattern from recent history. They are context, not glucose targets. The glucose and therapy values are examples, not treatment advice.*
+
+On either chart view, drag across the chart to change its time window. The choices are 2, 3, 4, 6, 9, and 12 hours. Both chart views use the same selected window.
 
 While the Watch app is open, it repeatedly asks the paired iPhone for current data. Double-tap the glucose information to request another update.
 
 The normal Watch app receives its data from the paired iPhone. The iPhone must receive the reading first unless [Direct to Watch](directToWatch.md) is configured for a supported Dexcom device.
+
+![Apple Watch home screen with a live glucose reading, recent chart, therapy summary, and active Watch collection](../img/screenshots/watch/watch-home-reading-live.png)
+
+*This real Watch capture shows 130 mg/dL, a level trend arrow, a 4 mg/dL change, IOB of 4.2 U, COB of 16 g, and an Anubis G6 sensor. These values are examples, not targets or treatment advice.*
+
+The green Watch symbol beside **Anubis G6** means the Watch's latest reading is current. A slashed grey Watch symbol means collection is paused. The [Direct to Watch page](directToWatch.md) explains the status in more detail.
+
+Check the reading age before relying on the displayed value. **0 mins ago** at the bottom is the age of the glucose reading. The **3m** beside IOB and COB is the time since the last reported therapy activity. The arrow shows the glucose trend, and **-4 mg/dL** is the change from the previous reading. If the reading age keeps increasing, open Home on the iPhone and check its reading time and connection status.
+
+!!! note "Example readings"
+    The glucose and therapy values in this screenshot are examples. They are not targets or treatment advice.
+
+![Apple Watch app with a blank chart and Waiting status, without the yellow warning](../img/screenshots/watch/home-no-data.png)
+
+*A blank chart with **Waiting** does not always mean there is a connection problem. Check the iPhone if the Watch continues to wait or the reading age increases.*
+
+![Apple Watch app with no glucose value, showing Open iOS App and Waiting](../img/screenshots/watch/home-no-data-open-ios-app.png)
+
+*The yellow warning and **Open iOS App** message mean the Watch has no reading to display. Open xDrip4iOS on the iPhone and check that its data source is connected and receiving readings. **Waiting** alone can be normal between updates. This screenshot was captured from the Watch simulator without a CGM source, so it shows the empty-data state rather than a glucose result.*
+
+The Watch can also retain chart history when its latest reading is too old to show as current. In that case, check the reading age and the Home screen on the iPhone.
+
+![Watch chart with generated history and no current glucose value because the latest reading is 12 hours old](../img/screenshots/watch/home-chart-preview-synthetic.png)
+
+*This Xcode SwiftUI preview uses generated chart points, not live sensor data. It shows the stale-reading layout: the glucose value is hidden while the chart remains visible and the age reads **12h ago**. xDrip4iOS hides a Watch glucose value when its reading is more than 20 minutes old.*
+
+### Large-number view
+
+Swipe to the large-number view to see the glucose value, change, trend arrow, range indicator, and reading age without the chart. Double-tap the glucose information to request an update from the iPhone.
+
+![Apple Watch large-number view with a live glucose reading, change, trend, range indicator, and reading age](../img/screenshots/watch/watch-large-number-live.png)
+
+*This real Watch capture shows a glucose reading of 130 mg/dL, its change and trend, and its position on the configured glucose range bar. The green Watch icon means Direct to Watch is active. Values are examples, not targets or treatment advice.*
+
+![Apple Watch large-number view with the glucose hidden because its preview reading is 12 hours old](../img/screenshots/watch/big-number-stale-preview-synthetic.png)
+
+*This Xcode SwiftUI preview uses generated data and is not a current sensor reading. It shows how the large-number view looks when the latest reading is stale. The value is hidden and the age is shown as **12h ago**.*
 
 When sensor information is available, the Watch app uses the **Elapsed** or **Remaining** choice under **Settings > General > Home Screen > Sensor Lifetime** on the iPhone. A coloured dot beside the data source can show the current sensor noise status.
 

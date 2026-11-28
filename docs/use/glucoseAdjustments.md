@@ -3,17 +3,17 @@
 Glucose Adjustments can change or smooth the values shown by xDrip4iOS. The original readings remain stored.
 
 !!! warning "xDrip4iOS values will be different"
-    If xDrip4iOS uses a Dexcom sensor in **Coexistence Mode** or receives readings in **Follower** mode, it receives glucose values from another app or service. Enabling **Adjustment** or **Smoothing** changes the values displayed by xDrip4iOS. The values in xDrip4iOS will then differ from the original data source. This is expected.
+    If xDrip4iOS uses a Dexcom sensor in **Coexistence Mode** or receives readings in **Follower** mode, it receives glucose values from another app or service. Enabling an adjustment or either smoothing option can change the values displayed by xDrip4iOS. The values in xDrip4iOS will then differ from the original data source. This is expected.
 
-    Disable both **Adjustment** and **Smoothing** if xDrip4iOS should display the original values. You can also enable **Original Values** to compare the original and changed values.
+    Disable adjustments and both smoothing options to display the original values. You can also enable **Original Values** to compare the original and changed values.
 
-    **OS-AID Share** sends unsmoothed data unless **Share Smoothed Data** is enabled. See [Glucose Adjustments and shared values](../services/osAidShare.md#glucose-adjustments-and-shared-values).
+    From 7.3.0, **OS-AID Share** sends the latest value before smoothing by default. See [Glucose Adjustments and shared values](../services/osAidShare.md#glucose-adjustments-and-shared-values).
 
-Select **Glucose Adjustments** in the toolbar at the top of **Home**. Choose the number of hours shown in the preview chart before changing the settings.
+Select **Glucose Adjustments** in the toolbar at the top of **Home**. Use **Preview Hours** to choose 5, 8, 12, or 24 hours of readings before changing the settings.
 
-![The adjustment and smoothing options](../img/screenshots/source/glucoseAdjustmentsOptions.png)
+From 7.3.0, expand **Offset & Curve**, **Smooth Previous Readings**, or **Smooth Latest Reading** to see its controls. Version 7.2.1 shows separate **Glucose Adjustment**, **Curve Adjustment**, and **Glucose Smoothing** sections.
 
-## Adjustment
+## Offset and curve
 
 Glucose Adjustment is intended for sensors and follower sources that cannot be calibrated directly.
 
@@ -21,19 +21,19 @@ It is different from sensor calibration. Calibration changes how the sensor or x
 
 If the active sensor already has a suitable calibration process, xDrip4iOS disables Adjustment. This prevents two different correction systems from being applied to the same glucose values.
 
-Adjustment is available for glucose sources where direct calibration is not available. This includes compatible factory-calibrated sensors and follower data sources.
+Adjustment is available for compatible factory-calibrated sensors and follower data sources. Under **Offset & Curve**, set **Mode** to **Offset**, **Curve**, or **Both**. Choose **Off** to disable both adjustments. In 7.2.1, enable **Glucose Adjustment** for Offset and **Curve Adjustment** for Scale and Emphasis.
 
 ### Add BG checks first
 
-Before creating an adjustment, add recent BG checks to the chart. Ideally, use several checks from the previous 4 to 12 hours at different glucose levels:
-
-- a lower glucose value
-- a value within the normal range
-- a higher glucose value
+1. In **Treatments**, select **+ > Blood Glucose Check** and enter a meter result with the time it was taken. See [Add a treatment](treatments.md#add-a-treatment).
+2. Add other real meter checks if you have them. Several recent checks at different glucose levels provide a better comparison than one check.
+3. On **Home**, open **Glucose Adjustments** and set **Preview Hours** to include those checks.
 
 The BG checks appear as reference points in the live preview. Adjust the controls until the adjusted glucose curve follows these reference values as closely as possible.
 
 The app does not calculate Scale or Emphasis automatically from the BG checks. The BG checks provide the real blood glucose values that you use to evaluate the live preview.
+
+The app recommends at least one BG check for Offset and at least two when you change Scale. If a check is outside the preview period, increase **Preview Hours** so it appears in the chart.
 
 !!! warning
     Do not adjust the curve only because its shape looks better. The adjusted curve should be supported by reliable BG checks.
@@ -48,6 +48,8 @@ You can set the Offset in two ways:
 
 - Use the plus and minus buttons to move the value up or down.
 - Select the glucose value shown beside Offset and enter a current BG value. xDrip4iOS calculates the required Offset automatically.
+
+xDrip4iOS warns when the offset is greater than 30 mg/dL in either direction and blocks offsets greater than 50 mg/dL in either direction. In mmol/L, the corresponding amounts are about 1.7 and 2.8 mmol/L. Review any large difference against a BG check taken when glucose is stable.
 
 Offset is usually sufficient when the sensor curve has the correct overall shape but remains consistently above or below the BG checks.
 
@@ -75,7 +77,7 @@ Adjust Scale until the difference between the lower, in-range and higher parts o
 
 ### Emphasis
 
-Emphasis changes which part of the glucose range is affected most by Scale.
+**Shape**, called **Emphasis** in 7.2.1, changes which part of the glucose range is affected most by Scale.
 
 - **Normal** applies Scale around the middle of the glucose range.
 - **Highs** biases the Scale effect towards higher glucose values.
@@ -87,30 +89,35 @@ Emphasis has no effect when Scale is `1.00`.
 
 ### Suggested workflow
 
-1. Select a preview period containing several useful BG checks. Normally, use the previous 4 to 12 hours.
-2. Enable **Adjustment**.
+1. Select a preview period containing several recent BG checks.
+2. Select **Offset** under **Offset & Curve > Mode**.
 3. Set the Offset so the curve is generally aligned with the BG checks.
 4. Compare the lower, in-range and higher parts of the curve.
-5. If the curve is too flat or too exaggerated, adjust Scale.
-6. If the Scale correction is needed mainly at higher or lower values, change Emphasis.
+5. If the curve is too flat or too exaggerated, switch the mode to **Both** and adjust Scale.
+6. If the Scale correction is needed mainly at higher or lower values, change **Shape**.
 7. Continue adjusting Offset and Scale while watching the live preview.
 8. Apply from **Now** first, or apply to the selected historical period when you are satisfied with the preview.
 
 It can take some practice to balance Offset, Scale and Emphasis. The live preview allows you to see the combined result before applying it.
 
-## Smoothing
+## Smooth Previous Readings
 
-Enable **Smoothing**, then select Light, Medium, or Strong. Select an **Algorithm**:
+Open **Smooth Previous Readings** and choose **Off**, **Light**, **Medium**, or **Strong** under **Mode**. In 7.2.1, these controls are under **Glucose Smoothing**, where **Enable** controls smoothing and **Strength** sets its level. Choose an **Algorithm** once smoothing is enabled.
 
-- **Savitzky-Golay** is the default. It smooths short sections while keeping the general shape of peaks and troughs.
+- **Savitzky-Golay** is the default. It smooths short sections while keeping the general shape of peaks and troughs. From 7.3.0, it also reduces isolated spikes before smoothing.
 - **Exponential** calms recent changes with less flattening.
 - **Kalman** produces a steadier curve with more visible filtering.
 - **LOESS** follows ramps and bends with a less rigid curve.
-- **Hampel + Savitzky-Golay** first reduces isolated spikes, then smooths the wider curve.
+
+In 7.2.1, **Hampel + Savitzky-Golay** is a separate algorithm for reducing isolated spikes before smoothing.
 
 Preview the result before applying it.
 
-Smoothing can hide a real rapid change or make the chart appear delayed.
+From 7.3.0, this setting smooths chart history as new readings arrive. Use **Smooth Latest Reading** to control the current value independently.
+
+## Smooth Latest Reading
+
+From 7.3.0, open **Smooth Latest Reading** and select **Light**, **Medium**, or **Strong** under **Mode**. Select **Off** to leave the latest value unsmoothed. This setting uses the last 10 to 20 minutes of readings. It can soften or delay a real change in the displayed glucose. The displayed value is also used for glucose alerts, so smoothing can change when they trigger. See [OS-AID Share](../services/osAidShare.md#glucose-adjustments-and-shared-values) for what an AID app receives.
 
 ## Reading frequency
 
@@ -118,7 +125,7 @@ Some sources provide readings more often than every five minutes. When **Reading
 
 ## Apply the changes
 
-Under **Apply From**, select **Now** or an available period of recent history, then select **Apply**. Applying to a previous period replaces the displayed values for that period. Read any message below the selection because it states whether Nightscout or Dexcom Share data will also be updated.
+Under **Apply From**, select **Now** or an available period of recent history, then select **Apply**. Applying to a previous period recalculates the displayed values for that period. Read any message below the selection because it states whether Nightscout or Dexcom Share data will also be updated.
 
 ## Original readings
 

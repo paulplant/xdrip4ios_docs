@@ -20,13 +20,17 @@ The temporary period does not replace the chart period saved in Settings. The sa
 
 In iPhone portrait and on iPad, touch anywhere on the locked display to leave Clock Mode. On iPhone in landscape, rotate back to portrait and then touch the display. This prevents an accidental touch from closing the landscape display.
 
-The touch-to-unlock area remains active when **Lock Screen Dimming** is Disabled, although it is transparent. Screen Lock also ends when a Home toolbar screen opens, another tab is selected, **Home** is left, or xDrip4iOS moves to the background.
+The touch-to-unlock area remains active when **Dimming** is set to **Disabled**, although it is transparent. Screen Lock also ends when a Home toolbar screen opens, another tab is selected, **Home** is left, or xDrip4iOS moves to the background.
 
 On iPhone in landscape, Clock Mode places the glucose reading and optional clock beside the chart. On iPad, portrait places the glucose reading, chart, and optional clock vertically. iPad landscape places the glucose reading and optional clock beside each other above the chart.
 
 ## Keep the normal Home screen awake
 
 Press and hold the toolbar lock button to keep the screen awake without enabling Clock Mode. The normal Home layout remains visible and interactive. The lock symbol becomes filled and red to distinguish this mode from Clock Mode.
+
+![Home screen with the long-press screen lock active](../img/screenshots/ios/screen-lock-active.png)
+
+The screenshot shows the red lock indicator. This simulator has no CGM source connected, so the glucose area is empty. With a sensor connected, Home continues to show its current glucose information while the display stays awake.
 
 Quickly tap the red lock button to return to normal screen behaviour. This mode also ends when a Home toolbar screen opens, another tab is selected, **Home** is left, or xDrip4iOS moves to the background.
 
@@ -36,8 +40,16 @@ Open **Settings > General > Home Screen** and enable **Chart Rotation** to allow
 
 Then open **Screen Lock**:
 
-- **Lock Screen Clock** adds the clock to Clock Mode.
-- **Lock Screen Dimming** selects Disabled, Dimmed, Dark, or Very Dark.
+- **Clock** adds the clock to Clock Mode.
+- **Dimming** selects Disabled, Dimmed, Dark, or Very Dark.
+
+![Clock and dimming options in Screen Lock settings](../img/screenshots/ios/screen-lock-settings.png)
+
+The simulator has **Clock** enabled and **Dimming** set to **Disabled**. Your saved choices may differ.
+
+![Dimming choices in Screen Lock settings](../img/screenshots/ios/screen-lock-dimming-options.png)
+
+Choosing a dimming level changes the locked Home screen appearance. **Disabled** keeps the screen bright while leaving the touch-to-unlock area active.
 
 Screen Lock prevents the normal automatic display sleep while it is active. Keep the device connected to power during long use to avoid excessive battery drain.
 

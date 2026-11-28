@@ -6,9 +6,15 @@ Use the `Dexcom G7/ONE+/Stelo` CGM choice for the integrated sensor and transmit
 
 The first setup screen asks how xDrip4iOS should connect.
 
+![Dexcom G7 Connection Mode screen before either option is selected](../img/screenshots/ios/dexcom-g7-connection-mode.png)
+
+*Choose one mode before continuing. **OK** stays dimmed until you select either **Primary Mode** or **Coexistence Mode**.*
+
 ### Primary Mode
 
 Use **Primary Mode** when xDrip4iOS should connect directly to the sensor and receive the readings itself.
+
+![Primary Mode connects xDrip4iOS directly to the Dexcom sensor](../img/screenshots/ios/dexcom-connection-primary.png)
 
 Another app or device must not use the same Bluetooth channel. When using the default Mobile App channel, force-close the Dexcom app, CamAPS, or any other app already connected to the sensor before xDrip4iOS makes its first connection. See [Bluetooth Channel](#bluetooth-channel) if another app or device must remain connected on a different channel.
 
@@ -18,6 +24,8 @@ Primary Mode requires the four-digit pairing code from the current applicator. K
 
 Use **Coexistence Mode** when the Dexcom app, CamAPS, or another compatible app controls the sensor connection.
 
+![Coexistence Mode receives the connection shared by another app](../img/screenshots/ios/dexcom-connection-coexistence.png)
+
 The other app must remain running in the background and receiving current readings. Do not force-close it or remove its Bluetooth permission. If that app stops receiving readings, xDrip4iOS will also stop receiving them.
 
 Start and manage the sensor in the other app. A pairing code is not required by xDrip4iOS in Coexistence Mode.
@@ -26,14 +34,24 @@ The selected G7 connection mode is kept for that saved device. To change it, rem
 
 ## Connect in Primary Mode
 
+![Choose how to enter the G7 four-digit pairing code](../img/screenshots/ios/dexcom-g7-sensor-code-options.png)
+
 1. In **Devices**, add a `Dexcom G7/ONE+/Stelo` CGM.
 2. Select **Primary Mode**.
-3. Enter the four-digit pairing code, select **Scan with Camera**, or select **Choose Photo**.
+3. Select **Scan with Camera** or **Choose Photo** to read the label, or select **Manually Enter Code** and enter the four-digit pairing code.
 4. Check the code and any sensor information, then select **Continue**.
-5. Leave the Bluetooth name empty and continue to the device screen.
-6. Select **Scan** and keep the iPhone near the sensor.
+
+![Transmitter ID setup with the Bluetooth name left empty](../img/screenshots/ios/dexcom-g7-transmitter-id.png)
+
+The **DX0000** text shown in this example is a placeholder. Leave the field empty for automatic discovery. Enter a name only if the sensor has appeared in iPhone Bluetooth settings before.
 
 Scanning the current applicator can also read the sensor serial number, manufacture date, and expiry date. Check the information before continuing.
+
+Continue to the device screen. Select **Scan** and keep the iPhone near the sensor.
+
+![Dexcom G7 device screen before the simulator has found a transmitter](../img/screenshots/ios/dexcom-g7-device-not-scanning.png)
+
+*This simulator has no transmitter attached. It shows **Not Scanning** before search and a gray **Waiting...** indicator. On a real setup, select **Scan** and keep the iPhone near the sensor.*
 
 If automatic search does not find the sensor, open the iPhone Bluetooth settings and find its name. Add the device again and enter all or part of that name. The name must begin with `DX` and can contain up to six characters.
 
@@ -62,7 +80,7 @@ Do not disconnect or delete the sensor because it shows **Waiting...**. Check th
 
 xDrip4iOS reads the sensor start time, age, warm-up, and current status from the sensor. Adding a sensor that is already running does not restart it.
 
-Manual start and stop controls are not shown for this family. A new sensor can show **Waiting for Sensor Start** before the session begins, followed by **Warming Up**. The **Sensor Management** screen and the data source section at the bottom of **Home** update when new session information is received.
+Manual start and stop controls are not shown for this family. A new sensor can show **Waiting for Sensor Start** before the session begins, followed by **Warming Up**. The **Sensor** screen and the data source section at the bottom of **Home** update when new session information is received.
 
 In Coexistence Mode, start, replace, and stop the sensor in the app that controls it.
 
@@ -86,7 +104,7 @@ Changing the channel makes xDrip4iOS disconnect and reconnect using the new sele
 
 ## Sensor information
 
-When the current applicator was scanned, **Sensor Management** can show:
+When the current applicator was scanned, **Sensor** can show:
 
 - Sensor Code
 - Sensor Serial Number

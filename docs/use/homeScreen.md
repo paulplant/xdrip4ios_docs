@@ -1,6 +1,8 @@
 # Home Screen
 
-Use **Home Screen** settings to choose what appears on Home and how the main chart looks. Open **Settings > General > Home Screen**, change one control, then return to Home to check the result. These controls change the display; they do not start or stop a sensor or delete stored treatments.
+Use **Home Screen** settings to choose what appears on Home and how the main chart looks. Open **Settings > General > Home Screen**, change one control, then return to Home to check it. These controls change the display. They do not start or stop a sensor or delete treatments.
+
+![Home Screen settings for the main chart and therapy display](../img/screenshots/ios/home-screen-settings.png)
 
 ## Home Layout
 

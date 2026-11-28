@@ -4,6 +4,10 @@ Data Management controls local storage, backups, Nightscout history import, data
 
 Open **Settings** and scroll to the **Data Management** section.
 
+![Backup, import, and data-retention controls in Settings](../img/screenshots/ios/data-management-options.png)
+
+Before moving to another device or deleting history, create a backup and make sure the saved file is accessible outside this iPhone. A completed backup does not confirm that the file can be opened later. Active CGM pairing details may need to be entered again on the new device.
+
 ## Storage Info
 
 **Storage Info** shows how much local storage is used, the number of stored items, and the earliest and latest stored dates. Pull down to refresh the values.
@@ -24,7 +28,16 @@ Saved Bluetooth battery history is included when glucose readings are selected.
 
 Enable **Encrypt Backup** to protect the file with a password. An encrypted backup can also include account details for Nightscout, Dexcom Share, LibreLinkUp, Medtrum EasyView, CareLink, and M5Stack.
 
+![Backup contents before creating or sharing the file](../img/screenshots/ios/create-backup.png)
+
+![Encrypted backup options with the password fields left blank](../img/screenshots/ios/create-encrypted-backup.png)
+
+*These images show the options only. The password fields are blank and no backup file has been created.*
+
 Enter and confirm the password, then select **Create and Share Backup**. Save the `.xdripbackup` file in a location that will still be available if the device is lost or replaced.
+
+!!! tip
+    In Files or your chosen storage app, check that the new `.xdripbackup` file is present and note its date. Keep the password separately from the file.
 
 !!! important
     xDrip4iOS cannot recover a forgotten backup password. Keep it in a safe place. Do not send an unencrypted backup through a service that you do not trust.
@@ -55,6 +68,8 @@ After a restore, open **Home** and check the current data source, glucose unit, 
 
 ## Import Data
 
+![Nightscout import message when no site URL is configured](../img/screenshots/ios/nightscout-import-not-configured.png)
+
 Select **Import Data > Nightscout** to import glucose readings, treatments, and **Device Status** from the Nightscout site configured under **Settings > Sharing and Services > Nightscout**.
 
 **Device Status** contains historical AID information used for Looping status on **Home**, landscape charts, and reports. Select it when this history is required.
@@ -71,11 +86,17 @@ The import period is limited by the current data-retention setting.
 
 **Automatic Housekeeping** removes glucose readings, treatments, AID history, and unused calibrations older than the selected period. It runs at most once per day when the app opens.
 
+![Automatic Housekeeping and the current history-retention period](../img/screenshots/ios/data-retention.png)
+
 Disable it if you want to remove data only through **Data Deletion**.
 
 ### Data Deletion
 
 **Data Deletion** can remove glucose readings, treatments, and Device Status while keeping recent data, using a selected date range, or deleting all selected history.
+
+![Choose a date range and data types before reviewing a deletion](../img/screenshots/ios/data-deletion-choices.png)
+
+*The simulator has no stored readings or treatments, so its counts are zero and Continue is disabled. On a device with data, review the counts and date range before proceeding.*
 
 The app shows the number of items that will be removed before asking for a six-digit confirmation code. Nothing is deleted until the final confirmation.
 
