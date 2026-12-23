@@ -119,6 +119,8 @@ From 7.3.0, this setting smooths chart history as new readings arrive. Use **Smo
 
 From 7.3.0, open **Smooth Latest Reading** and select **Light**, **Medium**, or **Strong** under **Mode**. Select **Off** to leave the latest value unsmoothed. This setting uses the last 10 to 20 minutes of readings. It can soften or delay a real change in the displayed glucose. The displayed value is also used for glucose alerts, so smoothing can change when they trigger. See [OS-AID Share](../services/osAidShare.md#glucose-adjustments-and-shared-values) for what an AID app receives.
 
+The trend arrow, displayed change, and fast-change alarms use the displayed glucose values. Historical smoothing takes the latest reading into account while the separate **Smooth Latest Reading** setting controls its displayed value. The original glucose remains available for comparison.
+
 ## Reading frequency
 
 Some sources provide readings more often than every five minutes. When **Reading Frequency** is shown, enable **5-minute readings** to use one visible reading approximately every five minutes. Nightscout and Apple Health have separate options for storing the extra readings.

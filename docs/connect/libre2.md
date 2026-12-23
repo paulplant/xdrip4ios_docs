@@ -2,17 +2,15 @@
 
 Direct Libre Bluetooth support is for the European Libre 2 and Libre 2 Plus variants recognised by the app.
 
-Version 7.3.0 adds support for the newer **Libre 2 Plus EU 84** revision. Use the same NFC setup below.
+xDrip4iOS can identify supported Gen 1 and Gen 2 Libre 2 and Libre 2 Plus sensors from the NFC scan. Both generations use the same Libre 2 option in **Add CGM**. Keep the iPhone online during first-time setup.
 
 The NFC scan reads the sensor information needed for the Bluetooth connection. After that scan, xDrip4iOS receives readings directly from the sensor.
 
 ## Before you connect
 
-- Select Master mode.
-- Enable Bluetooth and NFC on the iPhone.
-- Start the sensor using the method required for your sensor.
-- Disable Bluetooth permission for the Libre app in the iPhone settings.
-- Keep any sensor-specific instructions supplied by Abbott available.
+- Select **Master** under **Settings > Data Source**.
+- Enable Bluetooth and allow xDrip4iOS to use it.
+- If you started the sensor with the Libre app, disable Bluetooth permission for that app in iPhone Settings before connecting in xDrip4iOS.
 
 Bluetooth permission for the Libre app must remain disabled. Otherwise, it can take over the sensor connection and stop xDrip4iOS from receiving readings.
 
@@ -20,14 +18,12 @@ Regional Libre products are not interchangeable. A Libre 2 sensor from another m
 
 ## Scan and connect
 
-1. In **Devices**, select **+ > CGM > Libre 2/2+ EU**. The new device screen opens.
-2. Select **Scan**.
+1. In **Devices**, select **+ > CGM > Libre 2/2 Plus**.
+2. Choose **Start a new sensor** or **Connect a running sensor**, then select **Scan Sensor with NFC**.
 3. Hold the top of the iPhone against the sensor until xDrip4iOS confirms the NFC scan.
 4. Keep the phone nearby for the next Bluetooth reading, then check its time on **Home**.
 
-![New Libre 2 device screen before the NFC scan](../img/screenshots/ios/libre2-nfc-scan.png)
-
-The device is still **Not Scanning** until you select **Scan**. **Waiting...** means that no Bluetooth reading has arrived yet.
+**Waiting...** means that no Bluetooth reading has arrived yet.
 
 The NFC scan supplies information needed for the Bluetooth connection. Repeat the scan only when xDrip4iOS reports that it is required or that the previous scan failed.
 
@@ -36,11 +32,15 @@ Keep the iPhone still during the scan. If the scan fails, move the top edge of t
 !!! tip
     An NFC success message confirms that the scan completed, not that a new Bluetooth glucose reading has arrived. Check the Home timestamp after the normal reading interval.
 
+A new sensor started through xDrip4iOS has a 60-minute warm-up. If the app reports that the sensor has already started, choose **Connect a running sensor**. Wait for the first reading after warm-up before checking the connection.
+
 ## Using a sensor that is already running
 
 You can connect xDrip4iOS to a supported Libre sensor that has already been started. The NFC scan reads the current sensor information. xDrip4iOS then uses the detected start time and does not restart the sensor or its warm-up.
 
 Keep Bluetooth permission disabled for the Libre app after the scan. The Libre app and xDrip4iOS cannot both control the direct Bluetooth connection.
+
+With a compatible Gen 1 sensor, you can switch collection to Apple Watch after connecting to the iPhone. See [Switch a Libre sensor between iPhone and Watch](../display/directToWatch.md#switch-a-libre-sensor-between-iphone-and-watch).
 
 ## Using CamAPS
 

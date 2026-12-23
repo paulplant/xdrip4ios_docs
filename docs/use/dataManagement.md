@@ -24,9 +24,9 @@ Select **Create Backup**, then choose whether to include:
 
 Stored Nightscout AID history and profiles are included automatically when glucose readings or treatments are selected.
 
-Saved Bluetooth battery history is included when glucose readings are selected.
+Selecting glucose readings also includes sensor sessions, calibration history, sensor noise history, saved Bluetooth battery history, and Watch reading information saved on the iPhone.
 
-Enable **Encrypt Backup** to protect the file with a password. An encrypted backup can also include account details for Nightscout, Dexcom Share, LibreLinkUp, Medtrum EasyView, CareLink, and M5Stack.
+Turn on **Encrypt Backup** to protect the file with a password. To include account details, also turn on **Backup Accounts**. You can back up account details by themselves by clearing the settings, glucose, and treatment selections. **Backup Accounts** covers Nightscout, Dexcom Share, LibreLinkUp, Medtrum EasyView, CareLink, and M5Stack.
 
 ![Backup contents before creating or sharing the file](../img/screenshots/ios/create-backup.png)
 
@@ -53,7 +53,7 @@ Enter the password if the backup is encrypted. Review its date and contents, the
 - **Replace Backup Range** deletes local glucose readings, treatments, and AID history within the backup period before restoring them.
 - **Ignore Data** does not restore historical data.
 
-App settings, alarms, and account details have separate restore controls. Account categories can be selected individually when the encrypted backup contains them.
+App settings, alarms, and account details have separate restore controls. Account categories can be selected individually when the encrypted backup contains them. Settings missing from an older backup keep their current values.
 
 Restoring battery history does not add or activate a Bluetooth device. Device-specific Dexcom G7 pairing codes, Bluetooth Channel choices, and active Libre 3 connection details are not restored. Add the required CGM again and confirm its connection settings after moving to another device. Keep the Receiver ID for an active Libre 3 sensor separately until that sensor has ended.
 
@@ -92,11 +92,7 @@ Disable it if you want to remove data only through **Data Deletion**.
 
 ### Data Deletion
 
-**Data Deletion** can remove glucose readings, treatments, and Device Status while keeping recent data, using a selected date range, or deleting all selected history.
-
-![Choose a date range and data types before reviewing a deletion](../img/screenshots/ios/data-deletion-choices.png)
-
-*The simulator has no stored readings or treatments, so its counts are zero and Continue is disabled. On a device with data, review the counts and date range before proceeding.*
+**Data Deletion** can remove glucose readings, treatments, Device Status, and calibrations. Choose the types of data and the date range. To remove calibration history while keeping the sensor session and its readings, select **Calibrations** alone.
 
 The app shows the number of items that will be removed before asking for a six-digit confirmation code. Nothing is deleted until the final confirmation.
 

@@ -77,7 +77,7 @@ For Dexcom G7, ONE+, Stelo, and Medtrum Nano Pump, xDrip4iOS follows the session
 
 ## When calibration is available
 
-The calibration control appears only when the connected CGM accepts a user calibration. Factory-calibrated systems can hide or disable it.
+The calibration control appears only when the connected CGM accepts a user calibration. xDrip4iOS checks that the entered meter value is within the accepted glucose range before saving. For sensors using single-point calibration, the app requests the initial meter reading when calibration is needed.
 
 To calibrate:
 

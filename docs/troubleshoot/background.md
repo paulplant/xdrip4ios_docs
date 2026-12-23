@@ -31,10 +31,12 @@ Continuous plays silent audio continuously while the app is in the background. I
 
 Heartbeat requires a connected heartbeat device. iOS decides when background work can run, regardless of the selected option.
 
+xDrip4iOS can restart follower keep-alive audio after an interruption in Normal, Aggressive, or Continuous mode. After an interruption, check the latest reading time on **Home**.
+
 ## Widgets, Watch, and Live Activity
 
 Widgets, Apple Watch, and Live Activities update separately from the main app and can show an older value. Open xDrip4iOS first. If the main reading is current, open or re-add the affected item. Compare its reading time with **Home**.
 
-When Direct to Watch is configured, Apple Watch can collect supported Dexcom readings without the iPhone. Open **Direct to Watch** on Apple Watch and check its status before troubleshooting the normal iPhone-to-Watch update path. See [Direct to Watch](../display/directToWatch.md).
+When Direct to Watch is configured and collecting, Apple Watch can receive readings directly from a compatible CGM. Open **Direct to Watch** on Apple Watch and check its status before troubleshooting the normal iPhone-to-Watch update path. See [Direct to Watch](../display/directToWatch.md).
 
 In Follower mode, widgets and xDrip4iOS Watch complications show a warning when **Keep-alive** is **Disabled**. This prevents an old glucose value from looking current. Select Normal, Aggressive, Continuous, or Heartbeat under **Settings > Data Source > Keep-alive** if background display is required.

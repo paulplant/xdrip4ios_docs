@@ -1,0 +1,4 @@
+mkdocs==1.6.1
+beautifulsoup4==4.15.0
+weasyprint==70.0
+pypdf==7.0.0

@@ -50,6 +50,12 @@ If you use [Glucose Adjustments](glucoseAdjustments.md), recent BG checks appear
 
 ![Carbohydrate form with the amount and date fields](../img/screenshots/ios/treatment-carbs-form.png)
 
+## Import from a pen or meter
+
+You can import insulin doses from [NovoPen 6 and NovoPen Echo Plus](../connect/novoPen.md) and glucose checks or ketones from the [CareSens Dual meter](../connect/careSensDual.md).
+
+To enter a blood ketone result manually, select **+ > Ketones** and enter the meter result in mmol/L. Ketone entries are stored locally.
+
 ## Edit or delete a treatment
 
 Select a treatment to open it. Change the available fields and save, or select the delete control. A swipe action can also delete an eligible row.

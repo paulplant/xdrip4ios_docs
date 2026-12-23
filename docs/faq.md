@@ -4,6 +4,8 @@
 
 Yes, for supported Dexcom G6, Anubis, and G7-family devices using **Direct to Watch**. The iPhone and Watch need separate Bluetooth slots, and the setup must be completed on the iPhone first.
 
+You can also [switch compatible Libre sensors between iPhone and Watch](display/directToWatch.md#switch-a-libre-sensor-between-iphone-and-watch). Switch collection to the Watch before leaving the iPhone behind.
+
 Without Direct to Watch, the xDrip4iOS Watch app and complications display data supplied by the paired iPhone. See [Direct to Watch](display/directToWatch.md).
 
 ## Why does TestFlight say that the build will expire?

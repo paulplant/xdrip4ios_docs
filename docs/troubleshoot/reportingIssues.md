@@ -111,6 +111,8 @@ An **Issue Report** is a separate developer tool. Use it only when an xDrip4iOS 
 
 *The **Share Issue Report** row opens the developer reporting screen. Leave **Use Debug Level** off unless a developer asks you to enable it.*
 
+The Issue Report automatically attaches any recent crash diagnostics that iOS has provided to xDrip4iOS. Review them with the other files before sending.
+
 An Issue Report can contain device identifiers, service responses, and health information. Check the destination and attached files before sending. Do not post unreviewed trace files publicly. Copying or sharing the Activity Log does not attach these developer trace files.
 
 ## Keep the conversation moving

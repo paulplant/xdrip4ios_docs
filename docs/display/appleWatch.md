@@ -6,12 +6,12 @@ xDrip4iOS offers several ways to show glucose information on Apple Watch. They d
 - **xDrip4iOS complication:** Receives background updates from the iPhone through the xDrip4iOS Watch app.
 - **Contact Image complication:** Uses the image of the xDrip4iOS contact stored on the iPhone.
 - **Calendar complication:** Uses the latest event in the calendar selected in xDrip4iOS.
-- **Direct to Watch:** Uses a separate Bluetooth connection to receive readings from supported Dexcom devices, then syncs them with the iPhone.
+- **Direct to Watch:** Receives readings over Bluetooth from supported Dexcom devices and compatible Libre sensors. The Watch syncs collected readings with the iPhone.
 
 The Watch app and xDrip4iOS complications require the xDrip4iOS Watch app to be installed. The Contact Image and Calendar options use standard Apple complications.
 
 !!! tip
-    Start by choosing **where the Watch gets its reading**. The ordinary Watch app and complications depend on the iPhone. [Direct to Watch](directToWatch.md) adds a separate CGM connection for supported Dexcom devices. A displayed value can be old in either case, so compare its timestamp with Home.
+    The ordinary Watch app and complications depend on the iPhone. [Direct to Watch](directToWatch.md) lets the Watch collect from a compatible CGM. Check the reading timestamp on the Watch.
 
 On supported systems, Apple Watch can also show the xDrip4iOS Live Activity in the Smart Stack. Apple uses the same compact layout for the Smart Stack and CarPlay. The **CarPlay > Style** choice under **Settings > Alerts and Notifications > Notifications** can therefore change both displays. See [CarPlay style](widgetsLiveActivities.md#carplay-style).
 
@@ -35,11 +35,11 @@ Swipe between the views. The Ambulatory Glucose Profile view compares the curren
 
 *This real Watch capture shows a current trace against the stored profile bands. The shaded bands describe the usual pattern from recent history. They are context, not glucose targets. The glucose and therapy values are examples, not treatment advice.*
 
-On either chart view, drag across the chart to change its time window. The choices are 2, 3, 4, 6, 9, and 12 hours. Both chart views use the same selected window.
+On either chart view, drag horizontally across the chart to change its time window. The choices are 2, 3, 4, 6, 9, and 12 hours. Both chart views use the same selected window.
 
 While the Watch app is open, it repeatedly asks the paired iPhone for current data. Double-tap the glucose information to request another update.
 
-The normal Watch app receives its data from the paired iPhone. The iPhone must receive the reading first unless [Direct to Watch](directToWatch.md) is configured for a supported Dexcom device.
+The normal Watch app receives its data from the paired iPhone. A compatible CGM can send readings to the Watch when [Direct to Watch](directToWatch.md) is configured and collecting.
 
 ![Apple Watch home screen with a live glucose reading, recent chart, therapy summary, and active Watch collection](../img/screenshots/watch/watch-home-reading-live.png)
 
@@ -83,6 +83,8 @@ When sensor information is available, the Watch app uses the **Elapsed** or **Re
 When available, the therapy area shows insulin on board and carbohydrates on board. The values can come from an AID source or can be estimated from treatments recorded on the iPhone.
 
 It can also show the age of the latest activity and the current Loop, CareLink pump, or CareLink SmartGuard state. The state can be active, checking, suspended, disconnected, or old. A CareLink account can provide IOB without reporting a pump. CareLink does not provide a changing COB value, but xDrip4iOS can estimate COB from recorded carbohydrate treatments when the selected treatment source allows it.
+
+The Watch keeps local chart history and can request more history from the iPhone.
 
 ## xDrip4iOS Watch complications
 
@@ -139,7 +141,7 @@ Use a dedicated calendar for xDrip4iOS. This keeps glucose events separate from 
 ## Which option should I use?
 
 - Open the xDrip4iOS Watch app when you want the newest available reading and chart.
-- Use Direct to Watch with a supported Dexcom device when the Watch must collect readings while the iPhone is away.
+- Use Direct to Watch with a compatible CGM when the Watch must collect readings while the iPhone is away.
 - Use an xDrip4iOS complication for the closest connection to the Watch app and a tap that opens xDrip4iOS.
 - Use Contact Image when you prefer Apple's Contacts complication or a watch face that supports it.
 - Use Calendar when you already use a calendar complication and want a configurable text display.

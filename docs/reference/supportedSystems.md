@@ -8,7 +8,7 @@ Use this page to narrow down the correct setup route. A product name alone canno
 
 - [**Dexcom G6/ONE**](../connect/dexcomG5G6One.md): Includes compatible Anubis G6 transmitters. Requires a six-character transmitter ID. Use Coexistence Mode or a separate Bluetooth channel when another app or device also connects.
 - [**Dexcom G7/ONE+/Stelo**](../connect/dexcomG7OnePlusStelo.md): Choose Primary Mode for a direct connection or Coexistence Mode when another app controls the connection.
-- [**Libre 2/2+ EU**](../connect/libre2.md): Supported European Libre 2 and Libre 2 Plus variants. The November 2026 Libre 2 Plus EU 84 revision requires version 7.3.0 or later. Use an NFC scan and keep Bluetooth permission disabled for the Libre app.
+- [**Libre 2/2+ EU**](../connect/libre2.md): Supported European Libre 2 and Libre 2 Plus variants. The November 2026 Libre 2 Plus EU 84 revision requires version 7.3.0 or later. Use an NFC scan and keep Bluetooth permission disabled for the Libre app when it started the sensor. xDrip4iOS supports compatible Gen 2 models and can start a new Libre 2 or Libre 2 Plus sensor.
 - [**Libre 3/3 Plus**](../connect/libre3.md): Compatible Libre 3 and Libre 3 Plus sensors. Use an NFC scan. Keep the Receiver ID when xDrip4iOS starts the sensor.
 - [**MiaoMiao**](../connect/libreTransmitters.md): Supported Libre sensors with a charged MiaoMiao transmitter attached.
 - [**Nano/Bubble/Bubble Mini**](../connect/libreTransmitters.md): Supported Libre sensors with a charged transmitter attached.
@@ -57,6 +57,12 @@ The heartbeat device is optional and separate from the selected follower source.
 ## Direct to Watch
 
 Supported Dexcom G6, Anubis, and G7-family devices can provide readings directly to Apple Watch. The iPhone and Watch must use separate Bluetooth slots. G7-family devices require Primary Mode and the current pairing code. See [Direct to Watch](../display/directToWatch.md).
+
+Direct to Watch also supports [manual switching for compatible Libre sensors](../display/directToWatch.md#switch-a-libre-sensor-between-iphone-and-watch). Check the active sensor screen for **Direct to Watch** before attempting to switch collection.
+
+## Treatment devices
+
+xDrip4iOS supports [NovoPen 6 and NovoPen Echo Plus](../connect/novoPen.md) for insulin dose import and [CareSens Dual](../connect/careSensDual.md) for blood glucose and ketone import.
 
 ## Not available as direct CGM choices
 

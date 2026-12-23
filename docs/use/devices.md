@@ -24,20 +24,21 @@ The **CGM** category lists the direct CGM families supported by xDrip4iOS. Befor
 
 *Choose CGM for a direct glucose sensor. The CGM list is separate from M5Stack and Follower Heartbeat devices.*
 
+**Add CGM** groups compatible choices by device family and shows more detail in each row. The add menu also offers [NovoPen](../connect/novoPen.md) and [Glucose Meters](../connect/careSensDual.md) on supported devices. Use **Hide inactive devices** to filter the device list.
+
 ## Device information
 
-Select a configured device in the **Devices** tab. The page for that device always shows its connection and a connect or disconnect action. It can also include:
+Select a device in the **Devices** tab. The controls depend on the device. A CGM page can include:
 
 - name or alias
 - transmitter ID
 - battery information
 - sensor details
 - Dexcom connection mode and Bluetooth channel
-- Direct to Watch settings for supported Dexcom devices
+- Direct to Watch settings for supported Dexcom devices and compatible Libre sensors
 - Bluetooth signal strength
 - the percentage of expected readings received
 - Libre calibration options
-- device-specific M5Stack controls
 - a delete control.
 
 An unavailable control can indicate that the device is connected, that another CGM is active, that an NFC scan is required, or that the selected family does not support the function.

@@ -208,7 +208,7 @@ Do not edit, rename, or make the Match-Secrets repository public.
 4. Wait for the workflow to build and upload the app.
 5. Open [Apps](https://appstoreconnect.apple.com/apps) in App Store Connect and wait for Apple to process the build.
 
-The first build can take some time. Open the workflow log if it finishes with a red error.
+The first build can take some time. Open the workflow log if it finishes with a red error. The build workflow runs the full iPhone simulator test suite before archiving and stops if any test fails or is skipped.
 
 ## Add TestFlight users
 

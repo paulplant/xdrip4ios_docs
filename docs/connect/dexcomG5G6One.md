@@ -133,7 +133,7 @@ Select **Transmitter Expires** to see the start date, expiry date, and estimated
 
 An Anubis transmitter is a community-modified Dexcom G6 transmitter. It is designed to remain usable for longer and supports functions that are not available on a standard G6 transmitter.
 
-xDrip4iOS recognises an Anubis transmitter automatically. The transmitter screen in **Devices** shows **Anubis** with a green checkmark. Use the normal `Dexcom G6/ONE` CGM choice when connecting it.
+xDrip4iOS recognises an Anubis transmitter automatically in Primary Mode and Coexistence Mode. The transmitter screen in **Devices** shows **Anubis** with a green checkmark. Use the normal `Dexcom G6/ONE` CGM choice when connecting it.
 
 Compatible Anubis transmitters and Dexcom G6 transmitters with an ID beginning with `8` can use [Direct to Watch](../display/directToWatch.md). The iPhone and Watch must use separate Bluetooth slots.
 

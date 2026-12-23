@@ -94,6 +94,8 @@ The sensor provides separate Bluetooth channels for different types of app or de
 - `Slot 1: Receiver or Pump` uses the channel normally assigned to a Dexcom receiver or compatible pump. Do not select it if a receiver or pump needs that channel.
 - `Slot 3: Smart Watch` uses the channel intended for a directly connected smartwatch. Do not select it if a watch needs that channel.
 
+xDrip4iOS can recover available missed readings on the iPhone in Primary and Coexistence Mode. Automatically discovered sensors can also use the verified Bluetooth name when setting up the Watch.
+
 Use [Direct to Watch](../display/directToWatch.md) when xDrip4iOS on Apple Watch should collect readings directly. Direct to Watch requires Primary Mode, the current pairing code, and a different slot from the iPhone. Slot 3 is the recommended Watch slot when it is not already used by another smartwatch.
 
 Leave `Slot 2: Mobile App (Default)` selected for a normal xDrip4iOS setup. Select another channel only when the Mobile App channel must remain available for another app and you know that the selected receiver, pump, or smartwatch channel is free.

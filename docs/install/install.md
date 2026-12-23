@@ -22,7 +22,7 @@ Continue with [Browser build with Fastlane](browserBuild.md).
 
 ## Build from source
 
-Building requires a Mac, a compatible Xcode version, an Apple ID, and the ability to configure unique signing identifiers. A free Apple developer account can install a development build for a limited signing period. A paid Apple Developer Program membership provides longer-lived signing and TestFlight capabilities.
+Building requires a Mac, a compatible Xcode version, an Apple ID, and the ability to configure unique signing identifiers. A free Apple developer account can install the app for a limited signing period. A paid Apple Developer Program membership provides longer-lived signing and TestFlight capabilities.
 
 Continue with [Build from source](build.md).
 

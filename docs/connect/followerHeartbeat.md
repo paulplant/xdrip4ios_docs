@@ -20,7 +20,7 @@ Open **Devices**, select **+**, then choose **Follower Heartbeat**. Select the f
 
 1. Configure Follower mode and confirm that **Home** receives current readings while xDrip4iOS is open.
 2. Add the matching **Follower Heartbeat** family from **Devices > +**.
-3. Follow the prompt for that family. For **Libre/Generic** and **Dexcom G7/ONE+/Stelo**, enter the device name shown in **iPhone Settings > Bluetooth**. See the family-specific notes below before connecting.
+3. Follow the prompt for that family. See the family-specific notes below to select a nearby device or enter its Bluetooth name.
 4. Wait for the device to connect, then check its status in **Devices**.
 5. Open **Settings > Data Source > Keep-alive** and select **Heartbeat**.
 6. After xDrip4iOS has been in the background, check the reading time on **Home**.
@@ -34,15 +34,13 @@ The follower source remains the selected online service or shared calendar. If t
 
 Before adding this heartbeat, force-close the app that normally controls the Bluetooth device, such as LibreLink. This gives xDrip4iOS a chance to connect to the device.
 
-When prompted, enter the device name shown in **iPhone Settings > Bluetooth**. The gray `000000000000` text in the field is a placeholder. It is not a device name or a value to copy.
+Use **Nearby Devices** in **Add Heartbeat**. Libre devices appear first. Select your device and check the name in the confirmation before connecting. If more than one device has the same name, the list shows identifiers to tell them apart. You can also use **Manual Entry**.
 
-![Enter the Bluetooth device name for a Libre/Generic heartbeat](../img/screenshots/ios/follower-heartbeat-device-name.png)
-
-*Force-close the controlling app first. Enter the actual Bluetooth name from iPhone Settings, then select **OK**. The example prompt is not connected to a real sensor.*
+For manual setup, enter the device name shown in **iPhone Settings > Bluetooth** if it is listed there.
 
 ![Libre/Generic heartbeat before scanning or connecting](../img/screenshots/ios/follower-heartbeat-libre-generic.png)
 
-*A newly added device shows **Not Scanning** until you start the scan. The blank Bluetooth name and **Waiting...** signal status mean this simulator has not connected to a device.*
+*This example shows a device added manually before scanning. After adding a device through **Nearby Devices**, check its connection status in **Devices**.*
 
 After xDrip4iOS connects, reopen the controlling app if you still need it. Some devices may not allow both apps to connect at the same time.
 

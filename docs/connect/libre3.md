@@ -99,6 +99,8 @@ xDrip4iOS receives minute readings and can recover available missing readings af
 
 When xDrip4iOS controls the direct Bluetooth connection, the original Libre app no longer receives the sensor. Its alarms and uploads to LibreView or LibreLinkUp will not continue through that app. Configure the required alarms and sharing services in xDrip4iOS.
 
+Connect the sensor on iPhone before [switching collection to Apple Watch](../display/directToWatch.md#switch-a-libre-sensor-between-iphone-and-watch).
+
 ## Libre 3 credentials
 
 xDrip4iOS downloads the required credentials automatically before the first NFC scan. Saved sensor connections can continue without repeating this download. These credentials are for sensor setup. The original-app Account ID used for an import is separate.
@@ -109,7 +111,7 @@ If the setup screen says credentials are unavailable:
 2. Select **Retry download** on the Libre 3 setup screen.
 3. Wait for the download to finish before scanning the sensor.
 
-To review downloaded versions, open **Settings > Advanced Settings > Libre 3 Credentials**. You can download the latest version there or select a saved version. Changing the selected version affects the next NFC setup. It does not change an active sensor. Keep the original Receiver ID if you may need to reconnect that sensor later.
+To review downloaded versions, open **Settings > Advanced Settings > Libre 3 Credentials**. You can download the latest available version or select a saved version. Changing the selected version affects the next NFC setup. It does not change an active sensor. Keep the original Receiver ID if you may need to reconnect that sensor later.
 
 ## CamAPS
 

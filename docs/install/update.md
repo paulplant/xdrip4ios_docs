@@ -59,3 +59,14 @@ Pull the latest source, preserve `xDripConfigOverride.xcconfig`, review changes,
 - [Glucose Readings](../use/glucoseReadings.md#delete-readings) restores multi-select deletion and requests removal of matching Apple Health samples. Chart colours follow the displayed mmol/L values.
 - [Treatments](../use/treatments.md#add-a-treatment) has wider entry fields and checks that meter values are within the accepted range.
 - Sensor health warnings can wrap on [Home](../use/home.md). A revised noise indicator appears on Home, in Noise History, and in detailed Live Activities. The current Live Activity keeps updating if iOS declines to start a replacement.
+
+### Version 7.4.0 (build 4237)
+
+- [Libre 2 and Libre 2 Plus](../connect/libre2.md) setup adds supported Gen 2 sensors, automatic model detection, and the option to start a new sensor from the app.
+- [Direct to Watch](../display/directToWatch.md) lets you switch between iPhone and Watch with compatible Gen 1 Libre 2 and Libre 2 Plus sensors, and with Libre 3 and Libre 3 Plus. The Watch can recover missing readings from the current collection session when the sensor still has them.
+- [Dexcom G7, ONE+, and Stelo](../connect/dexcomG7OnePlusStelo.md) recover available missed readings on the iPhone and use the verified Bluetooth name for Watch discovery. The app can identify Anubis transmitters in Coexistence Mode.
+- [NovoPen](../connect/novoPen.md) scans recorded insulin doses and lets you review them before importing. [CareSens Dual](../connect/careSensDual.md) imports glucose checks and blood ketones over Bluetooth. You can also enter ketones manually in Treatments.
+- [Devices](../use/devices.md) groups CGM choices and can hide inactive devices. [Libre or Generic heartbeat setup](../connect/followerHeartbeat.md#libre-or-generic) can list nearby devices and asks for confirmation before connecting.
+- [Glucose Adjustments](../use/glucoseAdjustments.md) aligns the glucose trend, displayed change, and fast-change alarms with displayed readings. [Calibration](../use/sensor.md#when-calibration-is-available) validates entered values and restores the initial calibration request for single-point calibration.
+- [Data Management](../use/dataManagement.md) includes more sensor and Watch reading history in backups, supports encrypted backups of account details on their own, and can delete calibration history separately.
+- [Issue Reports](../troubleshoot/reportingIssues.md#detailed-issue-reports) include recent crash diagnostics when iOS has supplied them. Follower background audio can restart after an interruption. Home refreshes when you return to the app, and the Watch keeps its chart history locally.

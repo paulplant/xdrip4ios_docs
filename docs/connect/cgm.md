@@ -24,6 +24,8 @@ If a device appears connected but Home still shows an old value, open the device
 
 Only one CGM device can be active. If another CGM is present in **Devices**, disconnect or delete it before activating a replacement.
 
+**Add CGM** groups the options by device family. The Libre 2 entry covers both supported generations. Dexcom model names can appear beneath the family name.
+
 ## Device-specific setup
 
 - [Dexcom G6 and ONE](dexcomG5G6One.md)

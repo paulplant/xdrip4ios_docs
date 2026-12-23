@@ -40,6 +40,8 @@ nav:
           - Medtrum EasyView follower: connect/medtrumEasyView.md
       - Follower Heartbeat devices: connect/followerHeartbeat.md
       - M5Stack and M5StickC: connect/devices.md
+      - NovoPen: connect/novoPen.md
+      - CareSens Dual: connect/careSensDual.md
   - Use the app:
       - Home:
           - Home overview: use/home.md

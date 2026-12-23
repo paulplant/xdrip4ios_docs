@@ -1,0 +1,53 @@
+@page {
+    size: A4;
+    margin: 18mm 18mm 20mm;
+    @top-left { content: "xDrip4iOS User Guide"; color: #637083; font-size: 8pt; }
+    @bottom-right { content: counter(page); color: #637083; font-size: 9pt; }
+}
+@page:first {
+    @top-left { content: none; }
+    @bottom-right { content: none; }
+}
+body { font-family: "Helvetica Neue", "Arial", sans-serif; font-size: 10pt; line-height: 1.48; color: #243144; }
+h1, h2, h3, h4, h5, h6 { line-height: 1.2; color: #133e60; break-after: avoid; }
+h1 { font-size: 27pt; bookmark-level: 1; }
+h2 { font-size: 21pt; margin-top: 0; bookmark-level: 2; }
+.standalone .source-h1 { bookmark-level: 1; }
+h3 { font-size: 14pt; margin-top: 7mm; bookmark-level: 3; }
+h4 { font-size: 11pt; bookmark-level: none; }
+h5, h6 { font-size: 10pt; bookmark-level: none; }
+p, li { orphans: 3; widows: 3; }
+a { color: #006a9f; text-decoration: none; overflow-wrap: anywhere; }
+article { break-before: page; }
+.chapter { break-before: page; margin-bottom: 12mm; }
+.chapter + article { break-before: auto; }
+.cover { height: 242mm; box-sizing: border-box; padding: 45mm 5mm 0; break-after: page; }
+.eyebrow { color: #00799b; font-size: 19pt; font-weight: bold; letter-spacing: 1pt; }
+.cover h1 { font-size: 48pt; margin: 4mm 0; bookmark-level: none; }
+.subtitle { font-size: 20pt; color: #637083; }
+.edition { margin-top: 25mm; font-size: 11pt; }
+.cover-note { margin-top: 18mm; max-width: 125mm; color: #637083; }
+.contents { break-after: page; }
+.contents ul { list-style: none; padding: 0; }
+.contents li { margin: 1.4mm 0 1.4mm 5mm; font-size: 9.5pt; }
+.contents .toc-chapter { margin: 4mm 0 1.5mm; font-weight: bold; font-size: 11pt; }
+.contents a::after { content: leader(".") target-counter(attr(href), page); }
+img { display: block; max-width: 100%; max-height: 165mm; width: auto; height: auto; margin: 4mm auto; object-fit: contain; }
+img[src*="screenshots/ios/"] { max-width: 78mm; }
+img[src*="screenshots/watch/"] { max-width: 60mm; max-height: 100mm; }
+img[src*="ipad-"], img[src*="home-therapy-"], img[src*="screenshots/detail/"] { max-width: 170mm; }
+p:has(> img) { break-inside: avoid; }
+p:has(> img) + p:has(> em:only-child) { font-size: 9pt; color: #637083; }
+table { width: 100%; border-collapse: collapse; margin: 4mm 0; font-size: 8.5pt; table-layout: fixed; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th, td { border: 0.5pt solid #d5dee5; padding: 2mm; vertical-align: top; overflow-wrap: anywhere; }
+th { background: #e8f1f7; text-align: left; }
+td { background: #f7f9fb; }
+.admonition { border-left: 3pt solid #3983a6; background: #eff6fa; padding: 3mm 4mm; margin: 5mm 0; }
+.admonition-title { font-weight: bold; margin-top: 0; }
+.admonition > :last-child { margin-bottom: 0; }
+.warning, .important { border-color: #bd7825; background: #fff7e9; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 3mm; background: #f0f3f6; font-size: 8pt; }
+code { font-family: "Menlo", monospace; font-size: 8.5pt; overflow-wrap: anywhere; }
+blockquote { margin-left: 0; border-left: 2pt solid #d5dee5; padding-left: 4mm; }
