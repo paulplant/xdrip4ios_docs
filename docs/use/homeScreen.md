@@ -4,7 +4,7 @@ Here you can choose what you want to see on **Home**. Open **Settings > General 
 
 ![Home Screen settings for the main chart and therapy display](../img/screenshots/ios/home-screen-settings.png)
 
-These options only change what you see. They never stop your sensor, delete anything or change your alarms, so you can try them without any risk.
+These options only change what you see, so you can try them without any risk.
 
 ## Home Layout
 

@@ -26,5 +26,3 @@ These are the same options that you will find in **Settings**. If you change one
 | **Large Snooze Screen** | Uses bigger buttons when an alarm sounds. See [Snooze](snooze.md#large-snooze-screen). |
 
 If you are a follower, you will only see **Live Activity** when **Keep-alive** is set to **Heartbeat**. See [Background updates](../connect/follower.md#background-updates).
-
-Nothing that you change here will delete your readings or your treatments.

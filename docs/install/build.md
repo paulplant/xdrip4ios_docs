@@ -75,7 +75,7 @@ xed .
 3. Wait until Xcode has finished downloading the packages.
 4. Open **Xcode > Settings > Accounts** and check that your Apple Account is there.
 5. Connect your iPhone to the Mac, unlock it and select **Trust**.
-6. At the top of the Xcode window, select your iPhone. Choose the **real** device and not one of the simulators.
+6. At the top of the Xcode window, select your iPhone.
 7. Select **Product > Run**.
 
 The first time will take several minutes.

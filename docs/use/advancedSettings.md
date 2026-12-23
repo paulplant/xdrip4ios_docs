@@ -10,8 +10,6 @@ Open **Settings > Advanced Settings** and enable **Show Advanced**. They will be
 
 ![Advanced options shown in Settings](../img/screenshots/ios/advanced-settings-options.png)
 
-*The values in this picture are only an example. Don't copy them.*
-
 ## Options that you might want to use
 
 | Option | What it does | Default advice |

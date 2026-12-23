@@ -199,8 +199,6 @@ Not everything has to be an alarm. xDrip4iOS can also show your normal readings 
 
 ![Notifications settings with the Live Activity preview enabled](../img/screenshots/ios/notification-settings-live-activity.png)
 
-*The values in the preview are only examples. They are not your glucose.*
-
 There are three sizes of Live Activity: **Minimal**, **Normal** and **Large**. You can also choose to show IOB and COB if this information is available. IOB is the insulin that is still active in your body, and COB is the carbohydrates that you haven't absorbed yet.
 
 In Follower mode, Live Activities only work with a [heartbeat device](../connect/followerHeartbeat.md).

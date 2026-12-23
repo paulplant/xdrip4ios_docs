@@ -51,7 +51,7 @@ More information in [Home Screen settings](../use/homeScreen.md).
 
 ### Glucose Ranges
 
-The five values for the colours of the chart. They are not your alarms. See [Glucose Ranges](../use/glucoseRanges.md).
+The five values for the colours of the chart. See [Glucose Ranges](../use/glucoseRanges.md).
 
 ### Treatments
 

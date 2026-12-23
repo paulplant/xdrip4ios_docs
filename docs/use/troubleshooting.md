@@ -17,4 +17,4 @@ You can search in the list, copy it or send it to the person who is helping you.
 
 If you have a problem and you don't know where to start, go to the [Troubleshooting index](../troubleshoot/index.md).
 
-You might also hear about an **Issue Report**. This is something different, with much more technical and private information. Only send one if a developer asks you to.
+Only send an **Issue Report** if a developer asks you to, because it contains much more private information.

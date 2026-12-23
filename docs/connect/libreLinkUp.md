@@ -43,7 +43,7 @@ xDrip4iOS checks once every **minute**. The phone of the other person needs the 
 
 LibreLinkUp doesn't always tell us exactly which sensor is being used. If the person wears a **Plus** sensor, which lasts for 15 days, enable **Is a Libre Plus?** in the **Sensor** section.
 
-This only corrects the end date that you see in xDrip4iOS. It doesn't change the sensor.
+This only corrects the end date that you see in xDrip4iOS.
 
 If you use Nightscout and **Upload Sensor Start Time** is enabled, the start of the sensor can also be sent there.
 

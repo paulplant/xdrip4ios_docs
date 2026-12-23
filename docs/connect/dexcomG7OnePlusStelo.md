@@ -2,7 +2,7 @@
 
 In this page, we will go through how to connect a Dexcom G7, ONE+ or Stelo to xDrip4iOS.
 
-If you have a **G6** or a **ONE** without the plus sign, go to [Dexcom G6 and ONE](dexcomG5G6One.md).
+If you have a **Dexcom G6** or a **Dexcom ONE**, go to [Dexcom G6 and ONE](dexcomG5G6One.md).
 
 ## How does it work?
 
@@ -55,8 +55,6 @@ You will need the **four-digit pairing code** that is printed on the applicator.
 
 ![Transmitter ID setup with the Bluetooth name left empty](../img/screenshots/ios/dexcom-g7-transmitter-id.png)
 
-*The grey text is only an example. Leave the field empty.*
-
 ![Dexcom G7 device screen with the Scan button](../img/screenshots/ios/dexcom-g7-device-not-scanning.png)
 
 !!! tip
@@ -66,7 +64,7 @@ You will need the **four-digit pairing code** that is printed on the applicator.
 
 If there are other Dexcom sensors close to you, for example somebody else in your family, the app might not find the correct one.
 
-Look in your iPhone **Settings > Bluetooth** for a name that starts with `DX`. Then add the sensor again and enter this name instead of leaving it empty. This name is **not** the pairing code.
+Look in your iPhone **Settings > Bluetooth** for a name that starts with `DX`. Then add the sensor again and enter this name instead of leaving it empty.
 
 ## Connect in Coexistence Mode
 
@@ -165,7 +163,7 @@ When this happens, wait for one or two more readings before you worry about a ga
 
 ## Using a heartbeat instead of direct CGM
 
-You will also see `Dexcom G7/ONE+/Stelo` in the **Follower Heartbeat** list. This is something different. It is only for followers and it does not give you any readings. See [Follower Heartbeat devices](followerHeartbeat.md).
+You will also see `Dexcom G7/ONE+/Stelo` in the **Follower Heartbeat** list. It is only for followers and it does not give you any readings. See [Follower Heartbeat devices](followerHeartbeat.md).
 
 ## If it doesn't work
 

@@ -48,8 +48,6 @@ Open **Settings > Sharing and Services > Nightscout > AID Type**:
 | Trio, iAPS, AAPS or OpenAPS | **OpenAPS/Trio/iAPS/AAPS** |
 | None of these | **None** |
 
-This only changes what you **see**. You can't control the pump of the other person from xDrip4iOS.
-
 If you choose the correct system, you can also enable the [Not Looping](../use/alertsAndNotifications.md) alarm. It will warn you if the system has stopped working.
 
 ## Reading history and gap filling

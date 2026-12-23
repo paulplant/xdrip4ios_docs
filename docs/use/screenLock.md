@@ -2,9 +2,6 @@
 
 **Screen Lock** keeps the screen on so that you can always see your glucose. It is useful on a bedside table, in the kitchen or on your desk.
 
-!!! warning
-    This is **not** a security lock. It does not protect your iPhone and anybody can close it by touching the screen.
-
 There are two ways to use it:
 
 | | Clock Mode | Keep Home open |
@@ -53,7 +50,3 @@ Open **Settings > General > Home Screen > Screen Lock**.
 ![Dimming choices in Screen Lock settings](../img/screenshots/ios/screen-lock-dimming-options.png)
 
 If you want to use your iPhone in landscape, you must also enable **Chart Rotation** in [Home Screen](homeScreen.md).
-
-## Is this the same as StandBy?
-
-No. StandBy is part of iOS and it starts when your iPhone is locked, charging and on its side. xDrip4iOS can show a widget there. See [Widgets and Live Activities](../display/widgetsLiveActivities.md).

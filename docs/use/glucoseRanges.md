@@ -21,7 +21,7 @@ The values must be in this order, from the highest to the lowest.
 
 The default values of 70 and 180 mg/dL are the ones that most people use, so you can leave them like this. Ask your diabetes team if you have a different target, for example during pregnancy.
 
-It normally helps to use values that are similar to your alarms. If you have a High alarm at 200 but your chart turns yellow at 140, it can be confusing.
+It normally helps to use values that are similar to your alarms.
 
 ## Do they change my statistics?
 

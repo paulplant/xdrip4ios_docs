@@ -54,7 +54,7 @@ Now that you have readings, please spend a few minutes on these. Don't skip them
 
 1. **Alarms.** Open [Alerts and Notifications](../use/alertsAndNotifications.md) and check the values. Very Low, Low, High and Very High are already enabled, but you might want different values.
 2. **Sound.** By default, your iPhone in silent mode will also silence the alarms. If you need to wake up, follow [Hear your alarms during the night](../use/alertsAndNotifications.md#hear-your-alarms-during-the-night).
-3. **Glucose Ranges.** Choose the [colours and lines](../use/glucoseRanges.md) for your chart. These are separate from your alarms.
+3. **Glucose Ranges.** Choose the [colours and lines](../use/glucoseRanges.md) for your chart.
 4. **Keep-alive.** If you are a follower, check that this is **not** set to **Disabled**. See [Background updates](../connect/follower.md#background-updates).
 
 And one more thing. **Never** force-close xDrip4iOS by swiping it away. It can't warn you if it isn't running.

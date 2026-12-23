@@ -62,7 +62,7 @@ This changes the size of the treatments on the chart.
 
 If you see **Automatic**, the value is coming from your AID system or your pump, by Nightscout or CareLink. That system knows much more about your insulin than xDrip4iOS, so the app will not calculate its own value.
 
-If that connection stops for some time, xDrip4iOS will **not** replace it with an estimate. This is done on purpose, so that you don't confuse the two.
+If that connection stops for some time, xDrip4iOS will **not** replace it with an estimate.
 
 With CareLink, you can still change **Carb Duration**, because CareLink doesn't provide the COB.
 

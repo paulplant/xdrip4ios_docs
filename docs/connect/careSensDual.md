@@ -2,8 +2,6 @@
 
 The **CareSens Dual** is a meter that measures blood glucose and blood ketones. You can connect it to xDrip4iOS by Bluetooth to import your results.
 
-This does not replace your sensor. The value on **Home** still comes from your sensor or from the service that you follow.
-
 ## Pair the meter
 
 You only have to do this once. The buttons on the meter are a little complicated, so go slowly.

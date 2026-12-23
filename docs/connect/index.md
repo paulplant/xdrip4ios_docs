@@ -38,7 +38,7 @@ Start with [Follower mode](follower.md).
 
 ## Optional Bluetooth devices
 
-None of these is needed to use the app, and none of them replaces your sensor:
+You don't need any of these to use the app:
 
 - A [Follower Heartbeat device](followerHeartbeat.md) helps to keep the app awake when you are a follower.
 - An [M5Stack or M5StickC](devices.md) is a small screen that shows your glucose.

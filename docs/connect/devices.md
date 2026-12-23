@@ -2,8 +2,6 @@
 
 The **M5Stack** and the **M5StickC** are small screens that you can put on your desk or next to your bed to see your glucose. xDrip4iOS sends the value to them by Bluetooth.
 
-They only **show** the glucose. They don't connect to your sensor and they don't replace your alarms.
-
 This is a project for people who enjoy doing things themselves. You need to buy the device and install the software on it from a computer.
 
 ## Prepare the device

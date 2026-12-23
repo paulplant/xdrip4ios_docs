@@ -71,8 +71,6 @@ We would like to thank Dana Lewis for the idea of this clock.
 | The nights are bad | You could be sleeping on the sensor, or the iPhone is on the other side of your body |
 | All of the hours are a little bad | Check the signal, the battery and if another app is connected to the sensor |
 
-It tells you if the readings have **arrived**. It doesn't tell you if they are correct.
-
 ## Signal Strength
 
 This shows how well your iPhone can hear the device. Use it to find the best place for your iPhone, for example next to the bed.
@@ -94,8 +92,6 @@ A Libre, for example, stays connected and you can see the signal live. A Dexcom 
 
 ![Signal Strength for a Dexcom device, showing a recent reading of -72 dBm](../img/screenshots/ios/signal-strength-dexcom.jpg)
 
-A good signal doesn't mean that the glucose is correct. It only means that the connection is good.
-
 ## Battery History
 
 Here you can see how the battery of your device has changed over time.
@@ -108,7 +104,7 @@ Here you can see how the battery of your device has changed over time.
 
 If the line goes down slowly, this is normal. If it starts to go down quickly, have a new transmitter ready.
 
-A gap in the line just means that there wasn't any value at that time. It doesn't mean that the battery was empty. If you have just added the device, wait for some hours to see the first values.
+A gap in the line just means that there wasn't any value at that time. If you have just added the device, wait for some hours to see the first values.
 
 If the device is not active any more, you will see its history up to the last reading.
 

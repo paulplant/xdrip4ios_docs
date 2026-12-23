@@ -2,7 +2,7 @@
 
 If you use a **NovoPen 6** or a **NovoPen Echo Plus**, you can scan it with your iPhone to import your insulin doses. This way, you don't have to write them down.
 
-These two pens remember each dose that you give. xDrip4iOS reads this memory with NFC, in the same way as you would scan a Libre sensor. It can't change anything in the pen.
+These two pens remember each dose that you give. xDrip4iOS reads this memory with NFC, in the same way as you would scan a Libre sensor.
 
 You need an iPhone with **NFC**. An iPad can't scan the pen.
 

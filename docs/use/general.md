@@ -20,8 +20,6 @@ Choose what you want to see on **Home**, such as the small chart, the statistics
 
 Choose the values for the colours of your chart. See [Glucose Ranges](glucoseRanges.md).
 
-These are **not** your alarms.
-
 ## Treatments
 
 Choose your type of insulin and how long your carbs last, so that the app can estimate how much is still active. See [Treatment settings](treatmentSettings.md).

@@ -45,7 +45,7 @@ Even if you have searched for something, the **complete** log is copied. It also
 !!! warning
     The log doesn't include your passwords, account names or the address of your Nightscout site. But it **does** have your glucose values and the times, so have a look at it before you post it in a public place.
 
-## Activity Log and Issue Report are different
+## Issue Report
 
 | | Activity Log | Issue Report |
 | --- | --- | --- |

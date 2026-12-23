@@ -37,7 +37,7 @@ Swipe to change between the views:
 
 ![Apple Watch home screen with a live glucose reading, recent chart, therapy summary, and active Watch collection](../img/screenshots/watch/watch-home-reading-live.png)
 
-In this example, the glucose is 130 mg/dL and stable, and it has changed by 4 mg/dL since the previous reading. At the bottom you can see how old the reading is. The **3m** next to the IOB and COB is the time since the last treatment, so don't confuse the two.
+In this example, the glucose is 130 mg/dL and stable, and it has changed by 4 mg/dL since the previous reading. At the bottom you can see how old the reading is. The **3m** next to the IOB and COB is the time since the last treatment.
 
 ### What can I do with it?
 

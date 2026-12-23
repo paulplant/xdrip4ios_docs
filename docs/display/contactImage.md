@@ -1,6 +1,6 @@
 # Contact Image
 
-xDrip4iOS can create a contact on your iPhone with a picture that shows your current glucose. It sounds strange, but it has a very good use. Many Apple Watch faces only have a large space for a **contact**, so you can put your glucose there.
+xDrip4iOS can create a contact on your iPhone with a picture that shows your current glucose. This is useful because many Apple Watch faces only have a large space for a **contact**, so you can put your glucose there.
 
 ## Set it up
 
@@ -27,7 +27,7 @@ If you are a follower, **Keep-alive** must be enabled. See [Background updates](
 2. Swipe to the complications and select the place where you want it.
 3. Choose **Contacts** and then **xDrip4iOS**.
 
-If you tap on it, Apple's contact card will open and not xDrip4iOS. We can't change this.
+If you tap on it, Apple's contact card will open.
 
 !!! warning
     The picture does **not** show the time of the reading and Apple decides when it is copied to the Watch. It can be several minutes old and you will not be able to see it. If you are not sure, open the Watch app.

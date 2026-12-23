@@ -15,7 +15,7 @@ Not every sensor works with CamAPS in every country. Check the [CamAPS website](
 
 ## Why does the sensor make a difference?
 
-CamAPS and xDrip4iOS do not talk to each other. Both of them need to receive the readings from the sensor.
+Both apps need to receive the readings from the sensor.
 
 - A **Dexcom** sensor lets a second app listen to the same readings. CamAPS controls the sensor and xDrip4iOS just listens.
 - A **Libre** sensor only talks to one app. If xDrip4iOS had the connection, CamAPS would lose it.
@@ -63,7 +63,7 @@ More information in [Dexcom G7, ONE+ and Stelo](dexcomG7OnePlusStelo.md).
 
 xDrip4iOS can't connect to a Libre sensor that CamAPS is using.
 
-There is no CamAPS option in Follower mode either. If your readings are already being sent by CamAPS to a service that xDrip4iOS can follow, you could use [Follower mode](follower.md) with that service. Check with CamAPS which services are available for your system.
+If your readings are already being sent by CamAPS to a service that xDrip4iOS can follow, you could use [Follower mode](follower.md) with that service. Check with CamAPS which services are available for your system.
 
 ## If the readings stop in xDrip4iOS
 

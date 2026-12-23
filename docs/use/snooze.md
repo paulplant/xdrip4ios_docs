@@ -12,7 +12,7 @@ Snoozing an alarm means that xDrip4iOS will not raise it again until the time yo
 Let's imagine that you have treated a low and you don't need to hear the alarm again for the next 30 minutes.
 
 1. Select the Snooze button in the toolbar at the top of **Home**. You will see all the alarms that you have enabled.
-2. Find the alarm and switch it on. This means that you are switching on the *snooze*, not the alarm.
+2. Find the alarm and switch on its snooze.
 3. In **Select Snooze Time**, choose how long you want it to be silent.
 4. Select **OK**.
 
@@ -76,7 +76,7 @@ If you don't see the **Snooze** option, open **Settings > Alerts and Notificatio
 
 When an alarm sounds and you open the app, you will see a snooze screen with very large buttons. They are easier to select quickly, for example in the middle of the night.
 
-If you prefer the normal size, disable **Large Snooze Screen** in **Settings > Alerts and Notifications > Alarms**. This only changes the size. Your alarms will work in exactly the same way.
+If you prefer the normal size, disable **Large Snooze Screen** in **Settings > Alerts and Notifications > Alarms**.
 
 ## If an alarm doesn't sound
 

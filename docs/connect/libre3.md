@@ -74,8 +74,6 @@ You can delete it when the sensor has finished, because the next sensor will nee
 
 ![Libre 3 setup with Connect using Receiver ID selected](../img/screenshots/ios/libre3-receiver-id.png)
 
-*The grey text is only an example. Enter your own Receiver ID.*
-
 The sensor will not be restarted. You keep the same end date and there is no new warm-up.
 
 ## Import from original app

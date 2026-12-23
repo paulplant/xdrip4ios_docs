@@ -39,7 +39,7 @@ If **Therapy** is enabled, your basal, IOB and COB are shown beside the AGP.
 !!! note "Example data"
     These values belong to one user. They are not a recommendation for your glucose or your treatment.
 
-You can change this in [Quick Show/Hide](quickShowHide.md). It only hides the information. Nothing is deleted.
+You can change this in [Quick Show/Hide](quickShowHide.md).
 
 ## Use it as a glucose display
 

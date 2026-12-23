@@ -2,7 +2,7 @@
 
 In this page, we will go through how to connect a Dexcom G6 or a Dexcom ONE to xDrip4iOS. It is also valid for the Anubis transmitters.
 
-If you have a **G7** or a **ONE+**, go to [Dexcom G7, ONE+ and Stelo](dexcomG7OnePlusStelo.md) instead. The names are similar, but the ONE and the ONE+ are completely different sensors.
+If you have a **Dexcom G7**, a **Dexcom ONE+** or a **Stelo**, go to [Dexcom G7, ONE+ and Stelo](dexcomG7OnePlusStelo.md).
 
 ## How does it work?
 
@@ -24,8 +24,6 @@ You will receive a new reading every 5 minutes.
 - The transmitter, clipped into a sensor that is on your body.
 - **Master** selected in **Settings > Data Source**.
 - Bluetooth switched on and allowed for xDrip4iOS.
-
-The transmitter ID is **not** the four-digit sensor code. The sensor code is on the sticker of each sensor.
 
 ## Choose the connection mode
 
@@ -80,7 +78,7 @@ A *session* is the time from when you start a sensor until you stop it.
 
 1. Put on the new sensor and clip in the transmitter.
 2. Open [Sensor](../use/sensor.md) from the top of **Home** and start the sensor.
-3. Enter the four-digit code of the **sensor**. You can also [scan the label](../use/sensor.md#scan-a-dexcom-g6-sensor-label).
+3. Enter the four-digit code from the sticker of the sensor. You can also [scan the label](../use/sensor.md#scan-a-dexcom-g6-sensor-label).
 4. Wait for the warm-up. It takes **2 hours** and there will be no readings. An Anubis takes about 50 minutes.
 
 !!! tip
@@ -156,7 +154,7 @@ It is normal for the battery of an old transmitter to go down slowly. If it is l
 
 ## Anubis G6 transmitters
 
-An **Anubis** is a Dexcom G6 transmitter that has been modified by the community to last for longer. It is **not** a Dexcom product.
+An **Anubis** is a Dexcom G6 transmitter that has been modified by the community to last for longer.
 
 Add it in the same way as any other G6. xDrip4iOS will recognise it and you will see **Anubis** with a green check mark in the device screen.
 
@@ -175,7 +173,7 @@ These are the differences:
 
 ## If it doesn't work
 
-- Is the transmitter ID correct? It is easy to confuse `0` with `O`, and `8` with `B`.
+- Is the transmitter ID correct?
 - In **Primary Mode**, is there another phone or app close by that is connected to the same transmitter? This includes an old iPhone in a drawer.
 - In **Coexistence Mode**, does the other app have a recent reading? If **not**, fix that first.
 - Have you waited for at least 15 minutes?

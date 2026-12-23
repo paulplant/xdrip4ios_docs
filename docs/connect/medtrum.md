@@ -8,7 +8,7 @@ The sensor sends its readings to the **pump**. The Medtrum **EasyPatch** app con
 
 This means three things:
 
-- You must select the **Pump** in xDrip4iOS and not the sensor.
+- In xDrip4iOS, you must select **Medtrum Nano Pump**.
 - The EasyPatch app must always be **running and connected**.
 - If EasyPatch doesn't have a reading, xDrip4iOS won't have one either.
 

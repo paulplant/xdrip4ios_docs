@@ -16,7 +16,7 @@ If you say no to one of them, the rest of the app will still work.
 
 ## Change a permission
 
-1. Open your iPhone **Settings**. Not the settings of xDrip4iOS.
+1. Open your iPhone **Settings**.
 2. Find **xDrip4iOS**. In recent versions of iOS, it is inside **Apps**.
 3. Enable what you need and go back to xDrip4iOS.
 

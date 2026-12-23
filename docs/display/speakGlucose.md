@@ -34,7 +34,7 @@ If the last reading is more than 11 minutes old, nothing is said.
 If you only want to hear it at certain hours, enable **Schedule** and choose **Enable at** and **Disable at**. For example, from 09:00 to 22:00, so that it doesn't speak at night.
 
 - **Active** means that you will hear the readings now.
-- **Inactive** means that you are outside of these hours. This is not an error.
+- **Inactive** means that you are outside of these hours.
 - **Disabled** means that **Speak Glucose** is turned off.
 
 ![An enabled daily schedule showing Inactive outside its 09:00 to 22:00 hours](../img/screenshots/ios/speak-glucose-schedule-inactive.png)

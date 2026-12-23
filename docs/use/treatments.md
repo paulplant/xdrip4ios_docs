@@ -27,7 +27,7 @@ It's optional. xDrip4iOS works perfectly without it.
 | **Note** | Anything that you want to remember, for example "new insulin" or "ill" |
 
 !!! warning
-    Be careful not to mix up **Insulin** and **Basal (Injection)**. If you enter 20 units of slow insulin as **Insulin**, the app will think that you have 20 units of fast insulin working.
+    Always enter your slow insulin as **Basal (Injection)**. If you enter it as **Insulin**, the app will count it as fast insulin and your IOB will be wrong.
 
 ![Bolus form with the dose and date fields](../img/screenshots/ios/treatment-bolus-form.png)
 

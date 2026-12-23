@@ -56,7 +56,7 @@ The highlighted part is what you can see in the main chart. Drag it to move quic
 
 *With **Therapy** disabled.*
 
-You can change it in [Quick Show/Hide](quickShowHide.md) or in **Settings > General > Home Screen**. This only changes what you see. Your treatments are **not** deleted.
+You can change it in [Quick Show/Hide](quickShowHide.md) or in **Settings > General > Home Screen**. This only changes what you see.
 
 !!! note "Example data"
     These values belong to one user. They are not a recommendation for your glucose or your treatment.

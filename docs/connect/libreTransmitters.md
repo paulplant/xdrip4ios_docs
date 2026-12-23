@@ -37,7 +37,7 @@ If the sensor is already running, it will not be restarted.
 
 Select the transmitter in **Devices** to see the type of sensor, its serial number and its status, together with the firmware and battery of the transmitter.
 
-The **battery** is the one in the transmitter and not in the sensor. Set up a [Transmitter Battery Low](../use/alertsAndNotifications.md) alarm so that you don't forget to charge it. The default value is 20%.
+Set up a [Transmitter Battery Low](../use/alertsAndNotifications.md) alarm so that you don't forget to charge it. The default value is 20%.
 
 When you charge it, you will not receive any readings, so do it when you are awake.
 

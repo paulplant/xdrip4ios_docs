@@ -25,7 +25,7 @@ This page is about **sending** your readings. If you want to **receive** the rea
 
 Dexcom only accepts readings from a device that it knows. xDrip4iOS uses the serial number of a Dexcom receiver for this. The receiver doesn't have to be switched on or connected to your sensor.
 
-You will find it on the back of the receiver. It is **not** the transmitter ID and it is **not** the pairing code of the sensor.
+You will find it on the back of the receiver.
 
 If you don't have a receiver, you can't use this feature. Use [Nightscout](nightscout.md) or [Calendar Share](calendarShare.md) instead.
 
@@ -34,7 +34,7 @@ If you don't have a receiver, you can't use this feature. Use [Nightscout](night
 1. Open **Settings > Sharing and Services > Dexcom Share**.
 2. Enable **Dexcom Share Upload**.
 3. In **Account**, enter your username and password.
-4. In **Connection**, choose the region. Select the United States only if your account was created there. If you are anywhere else, don't select it.
+4. In **Connection**, choose the region. Select the United States only if your account was created there.
 5. Enter the receiver serial number.
 6. Select **Test Connection**.
 7. Wait for the next reading and check that **Last successful upload** has changed.

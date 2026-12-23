@@ -62,7 +62,7 @@ This option turns itself off if you change the app that you share with, the sour
 
 ## See the status of your AID system
 
-This is something different and it also works for followers. If your system sends its information to Nightscout, you can see it on **Home**. See [AID Type](nightscout.md#aid-type).
+If your system sends its information to Nightscout, you can see it on **Home**. This also works for followers. See [AID Type](nightscout.md#aid-type).
 
 Select the status on **Home** to see details such as the pump battery, the insulin in the reservoir, the last recommendation and your basal profile. xDrip4iOS **only shows** this information. It never calculates or changes your insulin.
 

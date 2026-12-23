@@ -76,8 +76,6 @@ An **AID** system controls an insulin pump automatically. If you use one that se
 | Trio, iAPS, AAPS or OpenAPS | **OpenAPS/Trio/iAPS/AAPS** |
 | None of these | **None** |
 
-This only changes what you see. It doesn't change your insulin.
-
 If you can't see this option, check that **Pump & Treatments** in **Settings > Data Source** isn't set to CareLink or None.
 
 ## Upload from Apple Watch
