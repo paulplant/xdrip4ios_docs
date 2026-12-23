@@ -1,47 +1,57 @@
 # Dexcom Share follower
 
-Dexcom Share follower mode downloads readings from a Dexcom Share account that can follow the sensor user.
-
-The sensor user's official Dexcom app must upload readings to Dexcom Share. xDrip4iOS cannot receive a newer value than the value available in the Dexcom Share service.
+In this page, we will go through how to follow a person who uses the Dexcom app. The readings are downloaded from **Dexcom Share**, which is the Dexcom service for sharing readings.
 
 ## Before you configure it
 
-- Confirm that the sensor user has enabled sharing in the official Dexcom system.
-- Confirm that the account used by xDrip4iOS can see the sensor user and a current reading.
-- Keep the account name and password available.
+Check these things first:
+
+- The person who wears the sensor must use the official Dexcom app, or [send the readings from xDrip4iOS](../services/dexcomShare.md).
+- **Share** must be enabled in the Dexcom app and there must be at least one follower invited. It can be any person. Without this, Dexcom does not share anything.
+- You will need the username and password of **the person who wears the sensor**.
+
+!!! important "Which account do I use?"
+    You must log in with the Dexcom account of the person who **wears the sensor**. The account that you use in the Dexcom Follow app will **not** work here. This is the most common mistake.
+
+As this is their personal account, please ask for their permission first.
+
+The Dexcom ONE and ONE+ might not have the Share option. If you can't find it in the Dexcom app, use [Nightscout](nightscoutFollower.md) or a [Shared Calendar](sharedCalendar.md) instead.
 
 ## Configure
 
-1. Confirm that sharing works in the official Dexcom system and the follower account can see a current reading.
-2. Under **Settings > Data Source**, select **Follower**, then `Dexcom Share`.
-3. Select **Status**, enter the account name and password in **Account**, and select **Log In**.
-4. Check the login state under **Connection** and the detected region under **Profile**.
-5. Return to **Home** and check the glucose timestamp.
+1. Open **Settings > Data Source**, select **Follower** and then `Dexcom Share`.
+2. Select **Status**.
+3. In **Account**, enter the username and password of the person who wears the sensor.
+4. Select **Log In**.
+5. Check that you are logged in under **Connection**.
+6. Go to **Home** and check that there is a recent reading.
+7. Check that **Keep-alive** is set to **Normal**. See [Background updates](follower.md#background-updates).
 
 ![Blank Dexcom Share follower settings](../img/screenshots/ios/dexcom-share-setup.png)
 
-*This simulator screen has no account details. Add the credentials for an account that can already see the sensor user's readings.*
+You don't have to choose the country. xDrip4iOS tries the Dexcom servers until it finds the correct one.
 
-If login succeeds but Home remains old, check the reading time in the official Dexcom sharing service. xDrip4iOS cannot download a newer reading than the service has received.
+The username can be an e-mail address or a phone number. If you use a phone number, include the country code with the plus sign.
 
-Dexcom uses separate Share services for US and non-US accounts. xDrip4iOS detects the region from the account.
+**Alias** is only a name that you will see in the app, so that you know who you are following. You can write whatever you like.
 
-The **Activity** section shows the last connection. The **Service** section shows whether the Dexcom Share service is available. Use **Log Out** at the top of the screen when the account must be disconnected.
+## How fast will I see the readings?
 
-The alias is a local name used to identify the person being followed. It does not change the Dexcom account or the sharing name in the official app.
-
-## Background updates
-
-Dexcom Share follower needs internet access and background opportunities from iOS. Start with **Normal** under **Settings > Data Source > Keep-alive**. Try **Aggressive** only if Normal is not reliable enough. Use **Continuous** only in extreme cases because it has the highest battery use.
-
-Do not force-close xDrip4iOS. Always check the reading time because the connection can remain logged in while the source reading is old.
+There is a new reading every **5 minutes**. xDrip4iOS checks once every minute if there is something new.
 
 ## If login or readings fail
 
-Confirm that the account can still see current readings in the official Dexcom system. Correct the account name or password before trying again. xDrip4iOS can pause repeated login attempts after invalid credentials.
+| Problem | What to do |
+| --- | --- |
+| The login fails | Are you using the account of the person who wears the sensor? Try the same username and password in the Dexcom app or website. |
+| The login worked before, but not now | Has the password been changed? xDrip4iOS stops trying after a wrong password, so that the account isn't blocked. Enter the new one. |
+| You are logged in, but there are no readings | Check that Share is enabled in the Dexcom app and that there is at least one follower. |
+| The readings are old | Check the phone of the other person. Does it have the internet? Does the Dexcom app have a recent reading? |
 
-If the connection is logged in but **Home** is old, compare its reading time with Dexcom Share. The sensor user's phone must upload a new reading before xDrip4iOS can download it.
+The **Service** section shows if Dexcom has a problem with its servers. When this happens, we can only wait.
+
+See [Follower and service problems](../troubleshoot/follower.md) for more help.
 
 ## Share upload conflict
 
-Dexcom Share follower and Dexcom Share upload are different functions. xDrip4iOS disables Share upload when Dexcom Share is selected as the follower source. This prevents the app from sending downloaded readings back to Share.
+If you follow Dexcom Share, xDrip4iOS will switch off the option to upload to Dexcom Share. Otherwise, the app would send the same readings back again.

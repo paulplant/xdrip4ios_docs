@@ -1,49 +1,45 @@
 # Contact Image
 
-Contact Image creates a contact whose image shows the latest glucose value.
+xDrip4iOS can create a contact on your iPhone with a picture that shows your current glucose. It sounds strange, but it has a very good use. Many Apple Watch faces only have a large space for a **contact**, so you can put your glucose there.
 
-## Configure the image
+## Set it up
 
-This is the screen before Contact Image is enabled:
+1. Open **Settings > Sharing and Services > Contact Image**.
+2. Enable **Contact Image**.
+3. When iOS asks you, allow **Full Access** to your contacts. If you only allow some of them, it will not work.
+4. Choose the options that you like.
+5. Open Apple's **Contacts** app and check that there is a new contact called **xDrip4iOS**.
 
-![Contact Image is disabled in Settings.](../img/screenshots/ios/contact-image-disabled.png)
+![Contact Image is disabled in Settings](../img/screenshots/ios/contact-image-disabled.png)
 
-1. Open **Settings > Sharing and Services > Contact Image** and enable **Contact Image**.
-2. Allow Full Contacts access when iOS asks.
-3. Choose the trend and contrast options, then check the preview.
-4. In Contacts, check that the xDrip4iOS contact was created or updated before choosing it for a Watch complication.
+| Option | What it does |
+| --- | --- |
+| **Trend** | Adds the trend arrow |
+| **High Contrast** | Uses a simple black and white picture, which is easier to read on some watch faces |
 
-The trend, contrast, and preview controls appear after you enable the feature and grant Full Contacts access.
+xDrip4iOS only changes its own contact. It doesn't read the others or send them to anybody.
 
-Choose:
+If you are a follower, **Keep-alive** must be enabled. See [Background updates](../connect/follower.md#background-updates).
 
-- **Show Trend** to include the trend arrow
-- **High Contrast** to use a simpler black and white image.
+## Add it to your Apple Watch
 
-The preview on the settings screen updates as these options are changed. It shows the chosen layout, not proof that the Watch complication has refreshed. Check its displayed reading time where available.
+1. Hold your finger on the watch face and select **Edit**.
+2. Swipe to the complications and select the place where you want it.
+3. Choose **Contacts** and then **xDrip4iOS**.
 
-xDrip4iOS creates or updates a contact named xDrip4iOS. Full Contacts access is required. In Follower mode, **Keep-alive** cannot be Disabled.
+If you tap on it, Apple's contact card will open and not xDrip4iOS. We can't change this.
 
-Limited Contacts access is not enough because xDrip4iOS must be able to create and update the contact automatically.
-
-## Apple Watch Contacts complication
-
-Contact Image can supply glucose to Apple's Contacts complication. Add the Contacts complication to the watch face and select the xDrip4iOS contact.
-
-This is an Apple complication, not an xDrip4iOS complication. xDrip4iOS updates the contact image when it receives a reading, but Apple controls when the changed image is copied to the Watch. The complication can therefore show an older value than **Home** or the xDrip4iOS Watch app.
-
-Selecting this complication opens Apple's contact view. It does not open the xDrip4iOS Watch app.
+!!! warning
+    The picture does **not** show the time of the reading and Apple decides when it is copied to the Watch. It can be several minutes old and you will not be able to see it. If you are not sure, open the Watch app.
 
 ## If the image does not update
 
-1. Confirm that **Home** has a current reading.
-2. Check that Contact Image is enabled and the preview is current.
-3. Confirm Full Contacts access under the iPhone settings.
-4. In Follower mode, confirm that **Keep-alive** is not Disabled.
-5. Open the xDrip4iOS contact in Contacts and check its image.
-
-If the contact is current but the Watch is not, the remaining delay is in Apple's contact and complication syncing.
+1. Does **Home** have a recent reading?
+2. Open the contact on your iPhone. Is the picture correct there?
+   - If **yes**, the iPhone hasn't copied it to the Watch yet. You have to wait.
+   - If **not**, check that the app has **Full Access** to your contacts in your iPhone Settings.
+3. If you are a follower, check **Keep-alive**.
 
 ## Privacy
 
-The contact and its image can appear on shared devices, backups, and synced accounts. Use a suitable contact account and disable **Contact Image** if glucose information must not appear there.
+If your contacts are synchronised with iCloud or another account, the picture will also appear on your other devices.

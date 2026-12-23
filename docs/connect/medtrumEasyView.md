@@ -1,46 +1,46 @@
 # Medtrum EasyView follower
 
-Medtrum EasyView follower mode downloads glucose information from a Medtrum EasyView account.
+In this page, we will go through how to follow a person who uses a Medtrum sensor. The readings are downloaded from **EasyView**, which is the Medtrum service on the internet.
 
-The Medtrum system must upload a current reading to EasyView before xDrip4iOS can receive it.
+If you wear the sensor yourself and you have the Medtrum Nano **Pump**, you can also [connect to it directly](medtrum.md).
 
 ## Before you configure it
 
-- Confirm that the account can see a current glucose reading in EasyView.
-- Know whether it is a patient account or a caregiver account.
-- For a caregiver account, confirm that the person you want to follow appears in its patient connections.
+- The Medtrum app of the person who wears the sensor must be sending the readings to EasyView.
+- You will need a Medtrum account. It can be the account of the **patient**, or your own **care-giver** account.
+- If you use a care-giver account, it must already be connected to the person that you want to follow.
+
+Check in the Medtrum app or in EasyView that you can see a recent reading. If **not**, fix this first.
 
 ## Configure
 
-1. Under **Settings > Data Source**, select **Follower**, then `Medtrum EasyView`.
-2. Select **Status**, enter the account email address and password in **Account**, then select **Log In**.
-3. Check **Connection** for the login state. In **Profile**, select the correct patient if a caregiver account has more than one connection.
-4. Return to **Home** and check the glucose timestamp.
+1. Open **Settings > Data Source**, select **Follower** and then `Medtrum EasyView`.
+2. Select **Status**.
+3. In **Account**, enter the e-mail address and password.
+4. Select **Log In**.
+5. If you use a care-giver account with more than one person, choose the correct one in **Profile**.
+6. Go to **Home** and check that there is a recent reading.
+7. Check that **Keep-alive** is set to **Normal**. See [Background updates](follower.md#background-updates).
 
 ![Blank Medtrum EasyView follower settings](../img/screenshots/ios/medtrum-easyview-setup.png)
 
-*This simulator has no account details. A caregiver account may show a patient selector after login. A personal account does not need one.*
+**Alias** is only a name that you will see in the app. You can write whatever you like.
 
-If the account is connected but the reading is old, first confirm that EasyView itself has a current reading for the selected patient. The optional alias only changes the name shown in xDrip4iOS.
+xDrip4iOS checks once every **minute** if there is a new reading.
 
-If the account contains only one patient connection, xDrip4iOS can select it automatically. A personal account does not require a caregiver selection.
+## If login or readings fail
 
-The **Activity** section shows the last connection and reports when the patient list could not be obtained. Use **Log Out** at the top of the screen when the account must be disconnected.
+| Problem | What to do |
+| --- | --- |
+| The login fails | Check the e-mail address and password. xDrip4iOS stops trying after a wrong password until you enter the correct one. |
+| You see the wrong person, or nobody | Open **Profile** and choose the person again. |
+| The readings are old | Check EasyView. If they are also old there, the phone of the other person isn't sending them. |
+| The list of people doesn't load | Wait for some time and try again. The app will use the list that it had before. |
 
-## Login errors
-
-xDrip4iOS stops repeated attempts after the service reports invalid credentials. Correct the credentials before trying again. If a previously selected patient no longer exists, the app resets the patient selection.
-
-If the service cannot refresh the patient list, the **Activity** section can show that the saved list is being used. Review the patient selection again after the service becomes available.
-
-## Background updates
-
-Medtrum EasyView follower needs internet access and background opportunities from iOS. Start with **Normal** under **Settings > Data Source > Keep-alive**. Try **Aggressive** only if needed. Use **Continuous** only in extreme cases because it has the highest battery use.
-
-Do not force-close xDrip4iOS. If the connection is active but the reading is old, check the latest value in EasyView. xDrip4iOS cannot download a reading that has not reached the service.
+See [Follower and service problems](../troubleshoot/follower.md) for more help.
 
 ## OS-AID sharing
 
-Medtrum EasyView readings are not shared with OS-AID apps by default. **Share Medtrum Nano Pump CGM** is available with a warning under **Settings > Sharing and Services > OS-AID Share**. Leave it disabled unless you understand the warning and specifically need this connection.
+By default, xDrip4iOS does not share Medtrum readings with Loop, iAPS or Trio because of concerns about the accuracy.
 
-For data relayed directly by the Medtrum Nano Pump instead, use [Medtrum Nano Pump](medtrum.md).
+As an EasyView follower, you can enable **Share Medtrum Nano Pump CGM** in **Settings > Sharing and Services > OS-AID Share**. You will see a warning first. **Please read it.** These readings would be used to give insulin, so leave this disabled unless you fully understand the risk.

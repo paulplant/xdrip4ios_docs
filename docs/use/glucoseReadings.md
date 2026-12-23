@@ -1,49 +1,46 @@
 # Glucose Readings
 
-The glucose reading list shows current and older readings with the details supplied by the data source.
-
-Select **Glucose Readings** in the toolbar at the top of **Home**. Select a reading to see its stored information.
+Here you can see every glucose reading that xDrip4iOS has received, check its details and delete it if it is wrong. Select the **Glucose Readings** button at the top of **Home**.
 
 ![Glucose Readings with no stored entries for the selected day](../img/screenshots/ios/glucose-readings-empty.png)
 
-*This simulator has no CGM readings, so the list shows **No readings to show...**. When readings are available, they appear here for the selected date.*
+*If there are no readings for the day that you choose, you will see **No readings to show...***
 
-## Reading list
-Use the date control to inspect another day. The list loads the most recent 14 days of readings. Older stored history remains available to charts, statistics, reports, and Data Management.
+## Find a reading
 
-Each row shows the displayed glucose, unit, trend arrow, time, and glucose-range colour. A small dot beside the time marks a reading that arrived later after a connection gap.
+Choose a date at the top of the screen. The list shows the last **14 days**. Older readings are not lost. You can still see them in the charts and in [Statistics](statistics.md), for as long as the app is set to keep them. See [Data Management](dataManagement.md).
 
-An Apple Watch symbol marks a reading received from Watch. A dimmer Watch symbol means the reading was also collected independently by Watch. This second marker does not add another row. See [Direct to Watch](../display/directToWatch.md) to learn how Watch readings are collected and synced.
+Each line shows the value, the trend arrow and the time. You might also see these symbols:
 
-Use the arrow button after scrolling down to return to the newest reading for the selected day.
+- **A small dot beside the time:** the reading arrived late. For example, you left your iPhone at home and the sensor sent the missing readings when you came back.
+- **An Apple Watch:** the reading came from your Apple Watch.
+- **A dimmer Apple Watch:** both your iPhone and your Apple Watch received the same reading. See [Direct to Watch](../display/directToWatch.md).
 
-!!! tip
-    The list initially loads the most recent 14 days, while charts and reports can use older stored history. Not seeing an older day here does not mean it was deleted.
+## See the details
 
-## Glucose Reading
+Select a reading to see everything that we know about it, such as:
 
-The stored information can include:
+- the device or service that it came from
+- the time when it was measured, and when it arrived if it was late
+- the value before and after calibration, adjustment and smoothing
+- the change per minute.
 
-- source device name, glucose range, and timestamp
-- whether the reading arrived after a connection gap and when it was added
-- trend arrow and change per minute or per five minutes
-- calibration information used for that reading
-- raw, calibrated, adjusted, smoothed, and final glucose values
-- the internal reading identifier.
-
-Fields that are not supplied by the selected source remain absent or show that no value is available.
+This is very useful if you want to understand why xDrip4iOS shows a different value from another app. You will only see the information that your sensor or service gives us.
 
 ## Readings received after a gap
 
-Some CGM devices send missing readings after they reconnect. A dot beside the reading time marks a reading that arrived later. Select the reading to see when it was added. The reading time remains the time when the measurement was made.
+Some sensors save their readings when they can't reach your iPhone and send them later. For Dexcom, xDrip4iOS can recover up to 6 hours.
 
-Old readings received after a gap do not trigger every alert that might have occurred when they were measured.
+These readings fill the gap in your chart, but they do **not** raise alarms for something that happened in the past. If you were low during the gap, you will see it on the chart but you will not have been warned.
 
 ## Delete readings
 
-Swipe a reading to delete it. To delete several readings from the selected day, select **Edit**, choose the readings, and then select the delete button.
+You might want to delete a reading that is clearly false, such as a low caused by sleeping on your sensor.
 
-Deleting removes the readings from local history. If they also exist on the configured Nightscout site, xDrip4iOS requests their deletion from Nightscout. From 7.3.0, with Apple Health sharing enabled, xDrip4iOS also requests deletion of the matching samples it wrote to Apple Health, including when you delete several readings at once.
+- **One reading:** swipe it to the left and delete it.
+- **Several readings:** select **Edit**, choose the readings and select the delete button.
+
+If you use Nightscout, xDrip4iOS also asks Nightscout to delete them. If you share with Apple Health, the readings that xDrip4iOS wrote there are deleted too.
 
 !!! warning
-    Deleted glucose readings cannot be restored unless they are available in a backup or can be imported again. Deleting readings changes charts, statistics, and reports.
+    You can't undo this. Your charts, statistics and reports will all change. If you are not sure, create a [backup](dataManagement.md) first.

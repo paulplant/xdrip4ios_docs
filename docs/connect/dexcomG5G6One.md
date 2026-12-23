@@ -1,149 +1,183 @@
 # Dexcom G6 and ONE
 
-Use the `Dexcom G6/ONE` CGM choice for Dexcom G6, ONE, and compatible Anubis G6 transmitters.
+In this page, we will go through how to connect a Dexcom G6 or a Dexcom ONE to xDrip4iOS. It is also valid for the Anubis transmitters.
+
+If you have a **G7** or a **ONE+**, go to [Dexcom G7, ONE+ and Stelo](dexcomG7OnePlusStelo.md) instead. The names are similar, but the ONE and the ONE+ are completely different sensors.
+
+## How does it work?
+
+These systems have two parts:
+
+- The **sensor**, which you change every 10 days.
+- The **transmitter**, which is the grey part that you clip into the sensor. It has its own battery and it lasts for about 3 months.
+
+xDrip4iOS connects to the **transmitter**. This means that you only have to add it once, and you can then use it for several sensors.
+
+You will receive a new reading every 5 minutes.
 
 !!! info "Dexcom G5 support"
-    Dexcom G5 transmitters remain fully supported. They have been removed from the device names and most of this guide because they are now very obsolete. This keeps the setup choices clear for current users. Select `Dexcom G6/ONE` when adding a G5 transmitter.
+    The Dexcom G5 still works, but it is now very old. Select `Dexcom G6/ONE` if you still have one.
 
 ## What you need
 
-- the six-character transmitter ID
-- an active sensor and transmitter
-- Bluetooth permission
-- Master mode in xDrip4iOS.
+- The **transmitter ID**. It has six characters, for example *80H9W4*. You will find it on the box of the transmitter, on the back of the transmitter itself or in the Dexcom app.
+- The transmitter, clipped into a sensor that is on your body.
+- **Master** selected in **Settings > Data Source**.
+- Bluetooth switched on and allowed for xDrip4iOS.
 
-Find the transmitter ID on the transmitter box or in the source app. Do not enter the sensor code as the transmitter ID.
+The transmitter ID is **not** the four-digit sensor code. The sensor code is on the sticker of each sensor.
 
-## Connect
+## Choose the connection mode
 
-Choose the connection mode before entering the six-character transmitter ID:
+This is the most important decision, so let's take a moment. Ask yourself: **do I want to keep using the Dexcom app or CamAPS with this transmitter?**
+
+- If **not**, choose **Primary Mode**. xDrip4iOS will control the transmitter.
+- If **yes**, choose **Coexistence Mode**. The other app controls the transmitter and xDrip4iOS listens to the same readings.
 
 ![Connection mode choices for Dexcom G6/ONE](../img/screenshots/ios/dexcom-g6-connection-mode.png)
 
-Select one mode, then tap **OK**. The example shows both choices before either is selected.
+| | Primary Mode | Coexistence Mode |
+| --- | --- | --- |
+| Who controls the transmitter | xDrip4iOS | The Dexcom app or CamAPS |
+| The other app must be... | **closed**, or without Bluetooth permission | **running** and receiving readings |
+| You start and stop the sensor in... | xDrip4iOS | The other app |
+| Dexcom Clarity gets your data | No | Yes, from the Dexcom app |
+| If the other app stops | Nothing happens | **xDrip4iOS also stops** |
 
-- Select **Primary Mode** when xDrip4iOS should control the transmitter connection. Force-close any other app that connects to the transmitter or remove its Bluetooth permission.
-- Select **Coexistence Mode** when the Dexcom app, CamAPS, or another compatible app controls the connection. Keep that app running in the background and receiving current readings.
+You can change the mode later in the device screen.
 
-1. In **Devices**, add a `Dexcom G6/ONE` CGM and select the mode above.
-2. Enter the transmitter ID, continue to the device screen, and select **Scan**.
-3. Keep the transmitter close for one reading cycle, then check the reading time on **Home**.
+## Connect
 
-xDrip4iOS identifies the exact product from the transmitter ID when possible.
+If you chose **Primary Mode**, first stop the Dexcom app from "stealing" the connection. In your iPhone Settings, find the Dexcom app and disable its Bluetooth permission. This is not optional!
+
+If you chose **Coexistence Mode**, first check that the other app is connected to the same transmitter and that it has a recent reading.
+
+Then:
+
+1. In xDrip4iOS, open **Devices > + > CGM** and select **Dexcom G6/ONE**.
+2. Select the mode and then **OK**.
+3. Enter the transmitter ID.
+4. On the device screen, select **Scan**.
+5. If iOS asks you to pair with the transmitter, accept it straight away. You only have about one minute.
+6. Leave the iPhone next to you for up to 10 minutes. The transmitter only connects once every 5 minutes, so it can take a couple of attempts.
+7. Check that there is a new reading on **Home**.
+
+That's it.
 
 ## Understanding the connection status
 
-Dexcom transmitters connect briefly when a reading is available and disconnect again between readings. After the first successful connection, the device shows a green **Waiting...** status with the elapsed waiting time. This is the normal state between readings.
+The transmitter connects for a few seconds, sends the reading and disconnects again. It does this every 5 minutes to save its battery.
 
-**Connected** can appear only briefly while data is being received. **Connecting** means that the transmitter has not yet completed its first connection since it was activated in xDrip4iOS.
+This means that you will nearly always see a green **Waiting...**. This is normal and it doesn't mean that there is a problem. **Please don't delete the transmitter because of this.**
 
-Do not disconnect or delete the transmitter because it shows **Waiting...**. Check the latest glucose time on **Home** if the waiting time becomes longer than the normal reading interval.
+**Connecting** means that it has never connected since you added it. If it stays like this for more than 15 minutes, check the transmitter ID.
 
 ## Sensor sessions
 
-Open [Sensor](../use/sensor.md) from the toolbar at the top of **Home** to start or stop a sensor when the connected transmitter permits it. A G6-family start can request a sensor code. Scan the label with the camera, choose a clear photo of the label, or use the separate manual entry section for the printed code. See [Scan a Dexcom G6 sensor label](../use/sensor.md#scan-a-dexcom-g6-sensor-label).
+A *session* is the time from when you start a sensor until you stop it.
 
-The scan fills in the four-digit code and can also save the label's lot number and sensor serial number. Check the decoded information before starting the sensor. Label scanning is optional and is not needed for a sensor session that is already running.
+### Start a new sensor in Primary Mode
 
-From 7.3.0, the app blocks a new sensor start when the native G6-family transmitter has expired. Check **Transmitter Expires** on the device screen. If the transmitter is Anubis, the alert suggests restarting it.
+1. Put on the new sensor and clip in the transmitter.
+2. Open [Sensor](../use/sensor.md) from the top of **Home** and start the sensor.
+3. Enter the four-digit code of the **sensor**. You can also [scan the label](../use/sensor.md#scan-a-dexcom-g6-sensor-label).
+4. Wait for the warm-up. It takes **2 hours** and there will be no readings. An Anubis takes about 50 minutes.
 
-Some transmitters supply factory-calibrated readings and sensor dates. The available calibration controls depend on the transmitter.
+!!! tip
+    Take a photo of the code before you throw away the sticker. With the code, you don't have to calibrate.
+
+If you don't have the code, you can start the sensor without it. xDrip4iOS will use `0000`. In this case, the transmitter will ask you to **calibrate** with your blood glucose meter after the warm-up, and again from time to time.
+
+In **Coexistence Mode**, always start and stop the sensor in the other app.
 
 ### Connecting to a sensor session that is already running
 
-You can add a transmitter after its sensor session has already been started in the Dexcom app, a receiver, or another compatible app. You do not need to start the sensor again in xDrip4iOS.
+If the sensor was started in another app, you don't need to start it again.
 
-If xDrip4iOS asks for a sensor code, select **Use Without Code**. Check that **No code (0000)** is selected, then select **Continue** and confirm the warning. xDrip4iOS will read the current session from the transmitter and use its original start time. It will not send a new sensor start command, restart the warm-up, or change the existing session.
+If xDrip4iOS asks you for a sensor code:
 
-Keep the transmitter close and allow at least one reading cycle for the current session details to appear.
+1. Select **Use Without Code**.
+2. Check that **No code (0000)** is selected.
+3. Select **Continue** and confirm.
 
-Do not scan the label or enter the printed code for this process. **Use Without Code** tells xDrip4iOS to check the session that is already stored in the transmitter.
+Don't worry, this will **not** restart your sensor. xDrip4iOS asks the transmitter for the session that is already running and uses its real start time. If the sensor was started with a code, it still has it.
 
-The no-code choice does not replace the sensor code for a session that is already running. It is only used as a no-code start if the transmitter does not have an active session and you choose to start a new one.
+Be careful if the transmitter doesn't have a session running. In this case, a new session without a code can be started and you will have to calibrate.
 
-If a Dexcom G6 sensor is started without a code, xDrip4iOS uses `0000`. This creates a no-code session and the transmitter will request calibrations after warm-up and periodically afterwards. Review the warning before selecting **Continue**.
+### If the transmitter has expired
+
+A normal transmitter lasts for about 100 days. After that, it will not let you start a new sensor and xDrip4iOS will tell you. Check **Transmitter Expires** in the device screen before you put on a new sensor.
 
 ## Using the Dexcom G6 with xDrip4iOS and other apps
 
-A Dexcom G6 transmitter provides separate Bluetooth channels for a phone app and a Dexcom receiver or compatible pump. An app or device that is already using a channel can prevent another connection on that channel.
+The transmitter has several "doors" for different devices, which are called Bluetooth *slots* or channels. Only one device can use each slot. If two apps try to use the same one, they will take the connection from each other and you will see gaps in both.
 
-Two settings control how xDrip4iOS connects:
-
-- **Coexistence Mode** allows another app to control the transmitter connection while xDrip4iOS receives the same readings.
-- **Bluetooth Channel** selects which transmitter channel xDrip4iOS uses when it controls its own connection.
-
-These settings are not interchangeable. **Bluetooth Channel** is disabled when **Coexistence Mode** is enabled because the other app controls the connection in that mode.
-
-- **Only xDrip4iOS connects directly:** Use **Primary Mode** and **Slot 2: Mobile App (Default)**.
-- **The Dexcom app or CamAPS controls the connection:** Use **Coexistence Mode**. Bluetooth Channel is not used.
-- **Another phone app uses the Mobile App channel:** Use **Primary Mode** and **Slot 1: Receiver or Pump** for xDrip4iOS.
-- **Direct to Watch with Anubis:** Set the Watch to **Slot 3: Anubis Extra** in [Direct to Watch](../display/directToWatch.md) and leave the iPhone on a different slot.
-
-### Primary Mode
-
-Use **Primary Mode** when xDrip4iOS is the main app connected to the transmitter. xDrip4iOS controls the connection and receives readings directly.
-
-The default **Mobile App** channel is the correct choice when xDrip4iOS is the only phone app connected directly. Another app using the same channel can compete with xDrip4iOS. One or both apps can then miss readings.
-
-Force-close the other app or disable its Bluetooth permission unless you have deliberately configured **Coexistence Mode** or one of the experimental channels described below.
-
-### Coexistence Mode
-
-Use **Coexistence Mode** when another app must remain connected to the transmitter. This is normally the official Dexcom G6 app or CamAPS.
-
-If CamAPS controls the transmitter, see [Using xDrip4iOS with CamAPS](camAPS.md) before changing its connection or Bluetooth permission.
-
-The other app controls and authenticates the transmitter connection. xDrip4iOS receives the readings from that same connection. The other app must be connected to the same transmitter and receiving readings before this mode can work.
-
-When adding the transmitter, select **Coexistence Mode** on the first setup screen. Confirm that the other app is connected to the same transmitter and has a current reading, then add the transmitter ID in xDrip4iOS.
-
-Keep the other app running in the background. Do not swipe it away. If it stops receiving readings, loses Bluetooth permission, or is force-closed, xDrip4iOS will also stop receiving readings in **Coexistence Mode**.
-
-The transmitter screen in **Devices** shows whether **Primary Mode** or **Coexistence Mode** is active. The G6 mode can be changed later. Changing it can interrupt readings until the next connection.
+| What you want to do | What to select |
+| --- | --- |
+| Only use xDrip4iOS | **Primary Mode** and `Slot 2: Mobile App (Default)` |
+| Use xDrip4iOS and the Dexcom app on the same iPhone | **Coexistence Mode** |
+| Use xDrip4iOS and CamAPS | **Coexistence Mode**. See [Using xDrip4iOS with CamAPS](camAPS.md). |
+| Use xDrip4iOS and a Dexcom receiver or a pump | **Primary Mode** and `Slot 2: Mobile App (Default)` |
+| Receive the readings directly on your Apple Watch | See [Direct to Watch](../display/directToWatch.md) |
 
 ### Bluetooth Channel
 
-Open the transmitter in **Devices**. **Bluetooth Channel** appears under **Developer Settings** for a compatible G6 or ONE transmitter.
+**Most people never need to change this.**
 
-The available choices are:
+If you have a reason to do it, open the transmitter in **Devices** and find **Bluetooth Channel** under **Developer Settings**. You can only change it in **Primary Mode**.
 
-- `Slot 2: Mobile App (Default)` uses the normal phone-app channel. Leave this selected for a normal xDrip4iOS connection.
-- `Slot 1: Receiver or Pump` makes xDrip4iOS use the channel normally reserved for a Dexcom receiver or compatible pump. This leaves the Mobile App channel available for another phone app. Do not select it if a receiver or pump needs that channel. xDrip4iOS can prevent that device from connecting.
-- `Slot 3: Anubis Extra` is available only after xDrip4iOS has identified an Anubis transmitter. Selecting it as the iPhone's Bluetooth Channel is experimental and intended for testing. The separate Direct to Watch setup can assign Slot 3 to the Watch. If you use Direct to Watch, keep the iPhone on a different slot, usually `Slot 2: Mobile App (Default)`. See [Direct to Watch](../display/directToWatch.md).
+- `Slot 2: Mobile App (Default)` is the normal one for a phone.
+- `Slot 1: Receiver or Pump` leaves the phone slot free for another app. **Do not** use it if you have a Dexcom receiver or a pump that needs the readings, because you could block it.
+- `Slot 3: Anubis Extra` only appears with an Anubis transmitter. It is experimental on the iPhone. If you use Direct to Watch, leave this slot for the Watch.
 
-The two experimental choices display a warning before they are saved. A channel change is used the next time xDrip4iOS connects to the transmitter for a reading. It might not appear to change immediately.
-
-If you do not have a specific reason to use another channel, select `Slot 2: Mobile App (Default)`. If readings stop after changing the channel, return to the default and wait for the next reading cycle.
+The change is used the next time that the transmitter connects. If your readings stop, go back to `Slot 2: Mobile App (Default)`.
 
 ## Battery information
 
-The transmitter screen shows **Voltage A** and **Voltage B** after the transmitter provides battery data. The battery symbol uses limits intended for the G6 family.
+Select the transmitter in **Devices** to see **Voltage A** and **Voltage B**. The most important one is **Voltage B**. Select it to see how it has changed in [Battery History](../use/devices.md#battery-history).
 
-Select **Voltage B** to open **Battery History**. The chart begins after the first genuine battery reading is stored. Select the available time range to review changes. Gaps mean that no battery value was received during that period.
+The colour of the battery symbol tells you if the value is good, so you don't need to remember any numbers. You can also have a [Transmitter Battery Low](../use/alertsAndNotifications.md) alarm.
 
-The **Battery Low (G6)** alarm uses the G6 transmitter battery setting. This is separate from the G7 battery alarm.
+It is normal for the battery of an old transmitter to go down slowly. If it is low and you start to see gaps in the readings, it is time to change it.
 
 ## Transmitter dates
 
-The G6 device screen groups the transmitter dates before the sensor and firmware information. **Transmitter Expires** has a green indicator when more than 10 days remain, yellow during the final 10 days, and red after the displayed date has passed.
+**Transmitter Expires** has a coloured dot:
 
-Select **Transmitter Expires** to see the start date, expiry date, and estimated time remaining. The separate transmitter start row is hidden when this combined information is available.
+- **Green**: there are more than 10 days left.
+- **Yellow**: there are 10 days or fewer. Have a new transmitter ready.
+- **Red**: it has expired.
+
+## Change to a new transmitter
+
+1. Stop the sensor.
+2. Delete the old transmitter from **Devices**. Your readings are kept.
+3. Add the new one with its new transmitter ID.
 
 ## Anubis G6 transmitters
 
-An Anubis transmitter is a community-modified Dexcom G6 transmitter. It is designed to remain usable for longer and supports functions that are not available on a standard G6 transmitter.
+An **Anubis** is a Dexcom G6 transmitter that has been modified by the community to last for longer. It is **not** a Dexcom product.
 
-xDrip4iOS recognises an Anubis transmitter automatically in Primary Mode and Coexistence Mode. The transmitter screen in **Devices** shows **Anubis** with a green checkmark. Use the normal `Dexcom G6/ONE` CGM choice when connecting it.
+Add it in the same way as any other G6. xDrip4iOS will recognise it and you will see **Anubis** with a green check mark in the device screen.
 
-Compatible Anubis transmitters and Dexcom G6 transmitters with an ID beginning with `8` can use [Direct to Watch](../display/directToWatch.md). The iPhone and Watch must use separate Bluetooth slots.
+These are the differences:
 
-When an Anubis transmitter is detected, xDrip4iOS provides these extra features:
+| | Normal G6 | Anubis |
+| --- | --- | --- |
+| Warm-up | 2 hours | About 50 minutes |
+| Life of the transmitter | 100 days | 180 days |
+| **Maximum Sensor Days** | 10 days | You can set up to 60 days |
+| **Reset Transmitter** | No | Yes |
+| Extra Bluetooth slot | No | Yes, `Slot 3: Anubis Extra` |
 
-- The sensor warm-up time is shown as approximately 50 minutes instead of the standard two hours.
-- The displayed transmitter life is calculated using 180 days instead of the standard 100 days.
-- **Reset Transmitter** requests a transmitter reset on the next connection.
-- **Last Reset Time** shows the last recorded reset.
-- **Maximum Sensor Days** changes the sensor life reminder shown by xDrip4iOS. It can be set up to 60 days. Enter `0` to return to the default 10 days.
-- **Bluetooth Channel** can offer `Slot 3: Anubis Extra` for experimental testing on the iPhone. For direct Watch collection, configure this slot in the separate [Direct to Watch](../display/directToWatch.md) setup and leave the iPhone on another slot.
+!!! warning
+    **Maximum Sensor Days** only changes the reminder that you see in the app. It does **not** make the sensor last longer or make it more accurate. Sensors are designed for 10 days. If you use one for longer, you do so at your own risk, so check it often with a blood glucose meter.
 
-**Maximum Sensor Days** is only a visual reminder. It does not extend the sensor, keep a sensor session running, or stop the session when that number of days is reached.
+## If it doesn't work
+
+- Is the transmitter ID correct? It is easy to confuse `0` with `O`, and `8` with `B`.
+- In **Primary Mode**, is there another phone or app close by that is connected to the same transmitter? This includes an old iPhone in a drawer.
+- In **Coexistence Mode**, does the other app have a recent reading? If **not**, fix that first.
+- Have you waited for at least 15 minutes?
+
+If there are still no readings, go to [No readings or disconnections](../troubleshoot/connectionProblems.md).

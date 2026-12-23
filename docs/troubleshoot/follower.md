@@ -1,79 +1,101 @@
 # Follower and service problems
 
-Follower mode requires a working glucose source, internet access, and background opportunities from iOS.
+Use this page if you **follow** another person and the readings are old or missing.
 
-## General checks
+## Find out where the problem is
 
-1. Under **Settings > Data Source**, confirm that **Master or Follower** is set to **Follower**. See [Choose a data source](../getting-started/dataSource.md) if you are unsure which mode to use.
-2. Confirm the selected **Data Source**.
-3. Check that the source has a current reading. For Shared Calendar, check the source iPhone and the shared calendar.
-4. Under **Settings > Data Source**, select **Status** and review the connection information.
-5. Bring xDrip4iOS to the foreground and wait for a download.
-6. Check credentials without sharing them.
+Each reading has to go through three steps:
 
-![Follower mode, keep-alive, and selected data source](../img/screenshots/ios/follower-mode-settings.png)
+1. From the **sensor** to the phone of the other person.
+2. From that **phone** to the service on the internet, for example Nightscout or LibreLinkUp.
+3. From the **service** to your xDrip4iOS.
 
-*This example uses Nightscout and has not been configured. Confirm your own mode and data source here. The **Status** value can differ by service.*
+If you know which step is failing, you have already done half of the work. Open the official app or the website of the service. **Is there a recent reading?**
 
-The **Home** screen shows two separate pieces of information. The glucose timestamp shows when the reading was created. The data source section at the bottom of the screen shows whether xDrip4iOS can currently reach the selected source. Check both. A successful connection can still return an old reading.
+- If **not**, the problem is in step 1 or 2. You can't fix it on your iPhone. Call the other person and ask them to check their phone.
+- If **yes**, the problem is on your iPhone. Continue here.
 
-## When readings update only with the app open
+!!! tip
+    What to ask the other person: "Do you see your glucose on your phone? Do you have the internet? Has your phone run out of battery?"
 
-This normally means the source and account are working, but iOS is not giving xDrip4iOS enough background time.
+## It only updates when I open the app
 
-Open **Settings > Data Source > Keep-alive**. Start with **Normal**. Use **Aggressive** if Normal is not reliable enough. **Continuous** has the highest battery use and should only be used in extreme cases when Normal and Aggressive do not work well enough.
+This is the most common problem. The account is working, but iOS is putting the app to sleep.
+
+1. Open **Settings > Data Source > Keep-alive**.
+2. If it is **Disabled**, change it to **Normal**.
+3. If it is already **Normal**, try **Aggressive**.
+4. Check that you don't **force-close** the app.
+5. After you restart your iPhone, open xDrip4iOS once.
 
 ![Keep-alive choices for Follower mode](../img/screenshots/ios/follower-keep-alive-options.png)
 
-*Start with **Normal**. **Heartbeat** is available when a compatible Bluetooth device has been added.*
+See [Background updates](../connect/follower.md#background-updates) for all of the details.
 
-**Heartbeat** requires a separate Bluetooth heartbeat device. The heartbeat does not provide glucose. It helps xDrip4iOS check the online source when the Bluetooth device communicates.
+## There are no readings, even with the app open
 
-Do not force-quit xDrip4iOS. iOS controls when background work can run, so update times can vary with any keep-alive method.
+1. Is **Follower** selected in **Settings > Data Source**, with the correct service?
+2. Do you have the internet? Open any website to check it.
+3. Select **Status**. Are you logged in? Is there an error?
+4. If the login has failed, check the username and password. The app **stops trying** after a wrong password, so you must enter it again.
 
-## Nightscout
+![Follower mode, keep-alive, and selected data source](../img/screenshots/ios/follower-mode-settings.png)
 
-Confirm `https://`, the hostname, any required path, and token or API-secret permissions. Use the connection test. Do not follow and upload to the same site.
+!!! note
+    You can be **logged in** and still have old readings. A good connection only means that the service has answered. Always look at the time of the reading.
 
-After a successful current download, xDrip4iOS checks recent history for gaps. Missing Nightscout readings can be added to the local chart without replaying alarms for those old readings. If a gap remains, confirm that the readings actually exist on the Nightscout site.
+## Check your service
 
-## LibreLinkUp
+### Nightscout
 
-Confirm the correct standard or Russia service, email address, password, and account sharing. Correct invalid credentials before retrying because the app can pause repeated login attempts.
+- Can you open the site in Safari? If **not**, the site itself has a problem.
+- Does the address start with `https://`?
+- Is the token still valid?
+- Don't send the readings back to the same site.
 
-## Dexcom Share
+More information in [Nightscout follower](../connect/nightscoutFollower.md#if-it-does-not-connect).
 
-Confirm that sharing works in the official Dexcom system and let xDrip4iOS detect the region. Share upload is intentionally disabled while Share follower is selected.
+### LibreLinkUp
 
-The person wearing the sensor must be actively sharing through Dexcom Share. A working local Dexcom sensor connection does not by itself make the reading available to followers.
+- Use your **LibreLinkUp** account and not the Libre account of the other person.
+- Open the LibreLinkUp app. You might have to accept new terms of use.
+- Has the other person connected their sensor **directly** to xDrip4iOS? Then LibreLinkUp doesn't receive anything.
 
-## Medtrum EasyView
+More information in [LibreLinkUp follower](../connect/libreLinkUp.md#if-login-or-readings-fail).
 
-Confirm credentials and, for a caregiver account, select the intended patient. A patient selection resets if that connection is removed from the account.
+### Dexcom Share
 
-## CareLink
+- Use the account of the person who **wears the sensor**. Your own Dexcom Follow account will not work.
+- Is **Share** enabled in their Dexcom app, with at least one follower?
 
-Confirm the selected US or outside US region. Select **Status**, then complete **Log In** on Medtronic's page again if requested. The username and password saved in xDrip4iOS are optional and are used only to pre-fill that page.
+More information in [Dexcom Share follower](../connect/dexcomShareFollower.md#if-login-or-readings-fail).
 
-Use a dedicated Care Partner account for xDrip4iOS. Signing in with the same follower account in another app or on another device can disconnect the existing session. Also confirm that the intended patient is selected.
+### CareLink
 
-If glucose is current but pump information is missing, check **Pump & Treatments** under **Settings > Data Source**. It must be set to **Automatic** or `CareLink`. Also confirm that the pump is communicating with the phone used by the CareLink system.
+- Is the region correct?
+- Is the same Care Partner account used on another phone or app? Create one that is only for xDrip4iOS.
+- Has Medtronic asked you to log in again? Open **Status** and check.
+- If you see the glucose but not the pump, check that **Pump & Treatments** is set to **Automatic**.
 
-## Shared Calendar
+More information in [CareLink follower](../connect/careLink.md#if-carelink-does-not-connect).
 
-Confirm that Calendar Share is active on the source iPhone and that both users can see the same calendar in Apple's Calendar app. On the follower iPhone, select that calendar, allow Full Calendar access, and make sure **Keep-alive** is not Disabled.
+### Shared Calendar
 
-A shared iCloud calendar is recommended because it has been proven to be very reliable for this function. Another calendar can work if it is available through a shared link and updates correctly on both devices. The source and follower do not need to use the same xDrip4iOS or Zukka release.
+- Can you see the reading in Apple's Calendar app on **your** iPhone? If **not**, the calendar isn't being shared correctly.
+- Does xDrip4iOS have **Full Access** to your calendars?
 
-## Old readings without an error
+More information in [Shared Calendar follower](../connect/sharedCalendar.md#if-readings-do-not-appear).
 
-A follower source can provide an old reading without showing an error. Check the glucose timestamp. The source must provide a new reading before the follower can receive it.
+### Medtrum EasyView
 
-Work backwards through the path:
+- If you use a care-giver account, is the correct person selected?
 
-1. Confirm that the source app or website has a current reading.
-2. Confirm that the account, site, or shared calendar has received that reading.
-3. Open xDrip4iOS and refresh the follower status where that option is available.
-4. If the current reading then appears, review the background keep-alive settings.
+More information in [Medtrum EasyView follower](../connect/medtrumEasyView.md#if-login-or-readings-fail).
 
-Changing passwords, deleting the follower configuration, or reinstalling the app is not a useful first step when the source itself is old.
+## It stopped working for everybody
+
+Sometimes a company changes something in its servers and the readings stop for all of the users of that service. Look at the **Service** section in **Status**, and check in the [support group](reportingIssues.md#where-to-ask) if other people have the same problem. If this happens, you will probably need to [update the app](../install/update.md).
+
+## Make sure that you find out
+
+You don't want to discover in the morning that there were no readings during the night. Check that the [Missed Readings](../use/alertsAndNotifications.md) alarm is enabled. It will warn you when the readings stop.

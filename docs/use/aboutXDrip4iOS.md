@@ -1,17 +1,16 @@
 # About xDrip4iOS
 
-The **About xDrip4iOS** section shows information about the installed app.
-
-It includes the app version, build information, installation date, licence information, and the GitHub project link.
+Here you can see which version of the app you have. You will find it at the bottom of **Settings**.
 
 ![About information in Settings with version and build number](../img/screenshots/ios/about-version-build.png)
 
-*This earlier example shows version 7.2.0, build 4234. Read the numbers from your own screen when asking for help.*
+- The **version** tells you which features you have, for example 7.4.0.
+- The **build** is a more exact number. Two people can have the same version with a different build.
 
-The version identifies the public app release. The build number identifies the exact compiled build and is also needed when two installations show the same version name.
+If you ask for help, please tell us **both** of them. "The latest version" doesn't help us, because it could be different for each person.
 
-See [What's new in 7.4.0](../install/update.md#version-740-build-4237) for an overview of changes.
+To see what is new in each version, go to [Changes since 7.2.0](../install/update.md#version-740-build-4237). To get a newer one, see [Update and back up](../install/update.md).
 
-Select the GitHub project link to open the source repository. Licence information describes the open-source terms used by the app and its included components.
+You will also find the installation date, the licence and a link to our project in GitHub, where you can see all of the source code.
 
-Include the version and build when reporting a problem. Do not include account details, passwords, tokens, or personal health information in a public report.
+xDrip4iOS is free and it always will be. If somebody has asked you to pay for it, they are not part of the project.

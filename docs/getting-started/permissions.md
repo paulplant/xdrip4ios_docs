@@ -1,35 +1,62 @@
 # Permissions and background operation
 
-xDrip4iOS requests permissions only when a related feature needs them. iOS can change or revoke permissions later.
+iOS will ask for your permission before xDrip4iOS can use Bluetooth, send notifications and so on. In this page, we will go through what each permission is for and how to fix it if you said no by accident.
 
-If one feature stops working after setup, check its permission here before deleting a device or account. After changing an iOS permission, reopen the affected xDrip4iOS screen and check whether a new reading or update arrives.
+| Permission | You need it for... | What happens without it |
+| --- | --- | --- |
+| **Bluetooth** | Sensors, transmitters, heartbeat devices and M5Stack | No readings from your sensor |
+| **Notifications** | Alarms and glucose notifications | **No alarms on the lock screen** |
+| **NFC** | Scanning a Libre 2, a Libre 3 or a NovoPen | iOS doesn't ask you. It only works on an iPhone. |
+| **Calendars** | Calendar Share and Shared Calendar | These two features don't work |
+| **Health** | Apple Health | No readings in Apple Health |
+| **Contacts** | Contact Image | No glucose value in your contact |
+| **Camera** | Scanning a Dexcom label | You must type the code |
+
+If you say no to one of them, the rest of the app will still work.
+
+## Change a permission
+
+1. Open your iPhone **Settings**. Not the settings of xDrip4iOS.
+2. Find **xDrip4iOS**. In recent versions of iOS, it is inside **Apps**.
+3. Enable what you need and go back to xDrip4iOS.
+
+![iOS app settings for xDrip4iOS, with Notifications off and Live Activities on](../img/screenshots/ios/ios-app-settings-permissions.png)
+
+*In this example, the notifications are off, so the alarms would not be shown.*
 
 ## Bluetooth
 
-Bluetooth permission is required for direct CGM, heartbeat, and M5Stack devices. In iOS, open **Settings > Privacy & Security > Bluetooth** and confirm that xDrip4iOS is enabled.
+Without this, xDrip4iOS can't connect to your sensor. If the permission is off, you will see a warning in the **Devices** tab.
 
-When permission is denied or restricted, the affected device screen shows a Bluetooth permission warning instead of normal connection controls. Return to the screen after changing the iOS setting.
+You can also find it in **Settings > Privacy & Security > Bluetooth** on your iPhone.
 
-Keep Bluetooth enabled. A direct CGM connection can fail if the device is connected to the maximum number of phones or receivers that it supports.
+Bluetooth must also be switched on. If you turn it off in the iPhone Control Centre, iOS only disconnects some devices until the next day, so use the iPhone Settings if you want to be sure.
 
 ## Notifications
 
-Notification permission is required for reading notifications and xDrip4iOS alerts. On recent iOS versions, open **Settings > Apps > xDrip4iOS > Notifications**. On some versions, open **Settings > Notifications > xDrip4iOS** instead. Select **Allow Notifications**, then choose the notification locations you need.
+This is the most important one. If you don't allow notifications, you will not see or hear your alarms when the iPhone is locked.
 
-![iOS app settings for xDrip4iO5, with Notifications off and Live Activities on](../img/screenshots/ios/ios-app-settings-permissions.png)
+Select **Allow Notifications** and enable **Lock Screen**, **Banners** and **Sounds**.
 
-The screenshot shows the current simulator settings. Notifications are off in this example. This is not a recommended setting for everyone.
+If you use a Focus, such as Sleep or Do Not Disturb, you must also allow xDrip4iOS in that Focus. You can do this in your iPhone **Settings > Focus**.
 
 ## NFC
 
-Libre 2, Libre 2 Plus, Libre 3, and Libre 3 Plus direct connection requires an NFC scan during setup. Hold the top of the iPhone close to the sensor and keep it still until the scan finishes.
+NFC is the small antenna at the top of the iPhone that reads a sensor when you hold it close. You need it to set up a Libre 2 or a Libre 3. After the first scan, xDrip4iOS uses Bluetooth and you don't need to scan again.
 
-## Apple Health, Calendar, and Contacts
+An iPad does not have NFC.
 
-These permissions are requested only when the related feature is enabled. Denying one does not stop the main glucose display. It only stops that feature.
+## Calendars
 
-Calendar Share and Shared Calendar follower mode require Full Calendar access. Both features also need internet access so the shared calendar can sync between users. A shared iCloud calendar is recommended because it has been proven to be very reliable for this function.
+[Calendar Share](../services/calendarShare.md) and [Shared Calendar](../connect/sharedCalendar.md) need **Full Access**. If you only allow the app to add events, they will not work.
 
-## Battery and app termination
+## Keep the app running
 
-Do not routinely force-quit xDrip4iOS. A force-quit app cannot perform normal background work. Low Power Mode and Focus settings can also affect background updates and notifications.
+xDrip4iOS needs to run in the background to receive your readings and check your alarms. You don't have to keep it on the screen, but you do need to help a little:
+
+- **Do not force-close the app.** If you swipe it away, it stops completely until you open it again.
+- **Open it after a restart.** When your iPhone restarts, or iOS is updated during the night, open xDrip4iOS once.
+- **Be careful with Low Power Mode.** It can delay what apps do in the background.
+- **Charge your iPhone during the night.** A phone without battery can't wake you up.
+
+Followers have one more setting that they must check, which is **Keep-alive**. See [Background updates](../connect/follower.md#background-updates).

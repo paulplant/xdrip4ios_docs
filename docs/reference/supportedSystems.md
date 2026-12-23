@@ -1,72 +1,79 @@
 # Supported systems
 
-xDrip4iOS supports the systems listed below. Regional sensor revisions and manufacturer changes can affect compatibility.
+This page has the full list of sensors, services and devices that work with xDrip4iOS, together with their limits. Please check it **before** you buy something.
 
-Use this page to narrow down the correct setup route. A product name alone cannot confirm that your exact regional sensor or another app's Bluetooth connection will work. Open the linked guide before adding a device.
+The makers sell different versions of the same sensor in different countries, and they also change them from time to time. If you are not sure about yours, ask in the [support group](../troubleshoot/reportingIssues.md) first.
 
 ## Direct CGM devices
 
-- [**Dexcom G6/ONE**](../connect/dexcomG5G6One.md): Includes compatible Anubis G6 transmitters. Requires a six-character transmitter ID. Use Coexistence Mode or a separate Bluetooth channel when another app or device also connects.
-- [**Dexcom G7/ONE+/Stelo**](../connect/dexcomG7OnePlusStelo.md): Choose Primary Mode for a direct connection or Coexistence Mode when another app controls the connection.
-- [**Libre 2/2+ EU**](../connect/libre2.md): Supported European Libre 2 and Libre 2 Plus variants. The November 2026 Libre 2 Plus EU 84 revision requires version 7.3.0 or later. Use an NFC scan and keep Bluetooth permission disabled for the Libre app when it started the sensor. xDrip4iOS supports compatible Gen 2 models and can start a new Libre 2 or Libre 2 Plus sensor.
-- [**Libre 3/3 Plus**](../connect/libre3.md): Compatible Libre 3 and Libre 3 Plus sensors. Use an NFC scan. Keep the Receiver ID when xDrip4iOS starts the sensor.
-- [**MiaoMiao**](../connect/libreTransmitters.md): Supported Libre sensors with a charged MiaoMiao transmitter attached.
-- [**Nano/Bubble/Bubble Mini**](../connect/libreTransmitters.md): Supported Libre sensors with a charged transmitter attached.
-- [**Medtrum Nano Pump**](../connect/medtrum.md): Medtrum TouchCare Nano CGM relayed by the pump. EasyPatch must remain active in the background and receive readings.
+These connect to your iPhone by Bluetooth.
 
-!!! info
-    Dexcom G5 remains fully supported internally. It has been removed from the user-facing data source list and general documentation because it is now very obsolete. Existing users can continue to use it.
+| System | Do I need to calibrate? | Can I also use the official app? | Direct to Watch |
+| --- | --- | --- | --- |
+| [Dexcom G6 and ONE](../connect/dexcomG5G6One.md) | No, if you use the sensor code | Yes, in **Coexistence Mode** | Yes, if the transmitter ID starts with `8` or it is an Anubis |
+| [Dexcom G7, ONE+ and Stelo](../connect/dexcomG7OnePlusStelo.md) | No | Yes, in **Coexistence Mode** | Yes, in **Primary Mode** |
+| [Libre 2 and Libre 2 Plus](../connect/libre2.md) from Europe | Only with the xDrip Algorithm | No, you must disable its Bluetooth permission | Yes, you change over by hand |
+| [Libre 2 and Libre 2 Plus](../connect/libre2.md) from the United States, Canada, Australia and Latin America | No | No, you must disable its Bluetooth permission | No |
+| [Libre 3 and Libre 3 Plus](../connect/libre3.md) | No | No | Yes, you change over by hand |
+| [Libre with MiaoMiao](../connect/libreTransmitters.md) | Only with the xDrip Algorithm | Depends on the sensor | No |
+| [Libre with Nano, Bubble or Bubble Mini](../connect/libreTransmitters.md) | Only with the xDrip Algorithm | Depends on the sensor | No |
+| [Medtrum Nano Pump](../connect/medtrum.md) | In the Medtrum app | Yes, EasyPatch must be running | No |
+
+### Versions that you should know about
+
+- **Libre 2 and Libre 2 Plus from the United States, Canada, Australia and Latin America** need xDrip4iOS **7.4.0** or newer. They also have some [limits](../connect/libre2.md#gen-2-differences).
+- **Libre 2 Plus EU 84**, which is the European version from November 2026, needs xDrip4iOS **7.3.0** or newer.
+
+If your app is older, [update it](../install/update.md) before you put on the sensor.
+
+!!! info "Dexcom G5"
+    The Dexcom G5 still works, but it is now very old, so we have removed it from most of the documentation. Select `Dexcom G6/ONE` if you still use one.
 
 ### Important connection differences
 
-- Dexcom G6 and ONE can use **Primary Mode** or **Coexistence Mode**. Coexistence is intended for use with the official Dexcom app or CamAPS.
-- In Primary Mode, **Bluetooth Channel** normally uses `Slot 2: Mobile App (Default)`. `Slot 1: Receiver or Pump` leaves the Mobile App channel available for another phone app but can prevent a receiver or pump from connecting.
-- Compatible Anubis G6 transmitters are recognised automatically and can provide additional transmitter information, a shorter warm-up, extended transmitter life, transmitter reset controls, and an experimental third Bluetooth channel.
-- Dexcom G7, ONE+, and Stelo can use **Primary Mode** or **Coexistence Mode**. Primary Mode requires the four-digit pairing code from the current applicator. Coexistence Mode relies on the official Dexcom app, CamAPS, or another compatible app and that app must remain running and receiving readings.
-- Libre 2 and Libre 2 Plus EU connect after an NFC scan. Bluetooth permission for the Libre app must remain disabled.
-- Libre 3 and Libre 3 Plus connect directly after an NFC scan. Start a new sensor in xDrip4iOS, reconnect an active sensor with its Receiver ID, or use the experimental import from the original app.
-- MiaoMiao, Bubble, and Nano devices are separate rechargeable transmitters attached to a compatible Libre sensor.
-- Medtrum Nano Pump is the Medtrum patch pump connection. It is not a separate CGM named Nano. The EasyPatch app must remain running and receiving readings.
-
-A sensor that is already running can normally be added without restarting it. Follow the device guide and keep the existing session active.
+- **Dexcom** sensors can send their readings to two apps at the same time. This is why you can use xDrip4iOS together with the Dexcom app or CamAPS.
+- **Libre** sensors can only be connected to **one** app at a time.
+- **MiaoMiao and Bubble** are separate devices that you attach on top of the sensor. They have their own battery, which you must charge.
+- **Medtrum** readings come through the pump and not directly from the sensor. This is why you need to choose the Nano **Pump**.
 
 ### CamAPS
 
-xDrip4iOS can work alongside CamAPS when CamAPS uses a supported Dexcom sensor. It cannot receive direct readings from a Libre 2 or Libre 3 sensor while CamAPS is using that sensor. This is a difference in how the sensors connect to the iPhone, not a fault in either app. See [Using xDrip4iOS with CamAPS](../connect/camAPS.md).
+xDrip4iOS can work together with CamAPS if you use a Dexcom sensor. It can't do it with a Libre 2 or a Libre 3. See [Using xDrip4iOS with CamAPS](../connect/camAPS.md).
 
 ## Follower sources
 
-- Nightscout
-- LibreLinkUp
-- LibreLinkUp Russia
-- Dexcom Share
-- Shared Calendar
-- CareLink
-- Medtrum EasyView
+| Service | Whose account do I use? |
+| --- | --- |
+| [Nightscout](../connect/nightscoutFollower.md) | The site address, with a token or API secret |
+| [LibreLinkUp and LibreLinkUp Russia](../connect/libreLinkUp.md) | Your own LibreLinkUp account, after you have been invited |
+| [Dexcom Share](../connect/dexcomShareFollower.md) | The Dexcom account of the person who wears the sensor |
+| [Shared Calendar](../connect/sharedCalendar.md) | No account. A calendar is shared with you. |
+| [CareLink](../connect/careLink.md) | A Care Partner account |
+| [Medtrum EasyView](../connect/medtrumEasyView.md) | A patient or care-giver account |
 
-Shared Calendar can receive Calendar Share readings from any release of the app, including xDrip4iOS and Zukka. The source and follower can use different releases.
-
-Follower sources need internet access and a source account, site, or calendar that already contains current readings. They do not connect to the physical sensor on the follower iPhone.
+All of them need the internet. The other person must also have it, because their phone has to send the readings.
 
 ## Follower Heartbeat devices
 
-The app can use a Libre/Generic, Dexcom G7/ONE+/Stelo, or OmniPod device as a background heartbeat. A heartbeat device does not provide glucose data to xDrip4iOS. It only helps Follower mode check for new readings in the background.
+These help to keep the app awake when you are a follower. They do **not** provide glucose readings.
 
-The heartbeat device is optional and separate from the selected follower source. It must be added in the **Devices** tab and selected under **Settings > Data Source > Keep-alive**.
+- `Libre/Generic`
+- `Dexcom G7/ONE+/Stelo`
+- `OmniPod`
+
+See [Follower Heartbeat devices](../connect/followerHeartbeat.md).
 
 ## Direct to Watch
 
-Supported Dexcom G6, Anubis, and G7-family devices can provide readings directly to Apple Watch. The iPhone and Watch must use separate Bluetooth slots. G7-family devices require Primary Mode and the current pairing code. See [Direct to Watch](../display/directToWatch.md).
-
-Direct to Watch also supports [manual switching for compatible Libre sensors](../display/directToWatch.md#switch-a-libre-sensor-between-iphone-and-watch). Check the active sensor screen for **Direct to Watch** before attempting to switch collection.
+This lets your Apple Watch receive the readings directly from the sensor, so you can leave your iPhone at home. See [Direct to Watch](../display/directToWatch.md).
 
 ## Treatment devices
 
-xDrip4iOS supports [NovoPen 6 and NovoPen Echo Plus](../connect/novoPen.md) for insulin dose import and [CareSens Dual](../connect/careSensDual.md) for blood glucose and ketone import.
+- [NovoPen 6 and NovoPen Echo Plus](../connect/novoPen.md), to import your insulin doses.
+- [CareSens Dual](../connect/careSensDual.md), to import your blood glucose and ketone checks.
 
 ## Not available as direct CGM choices
 
-xDrip4iOS does not provide direct CGM choices for Dexcom G4, Medtronic, Eversense, or GlucoMen systems. Some of these systems can still be usable indirectly if their readings are uploaded to a supported follower service.
+You can't connect directly to a **Dexcom G4**, **Medtronic**, **Eversense** or **GlucoMen** sensor.
 
-!!! note
-    "Not available as a direct choice" is different from "cannot be viewed." Check whether the system can publish readings to Nightscout, LibreLinkUp, Dexcom Share, Shared Calendar, CareLink, or Medtrum EasyView.
+This doesn't always mean that you can't use the app. Medtronic users can follow [CareLink](../connect/careLink.md). For the others, if the readings are already being sent to Nightscout by another app, you can follow Nightscout.

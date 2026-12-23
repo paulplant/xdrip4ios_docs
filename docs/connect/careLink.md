@@ -1,83 +1,86 @@
 # CareLink follower
 
-CareLink follower mode receives glucose readings from a supported CareLink account.
+In this page, we will go through how to see the readings of a Medtronic system in xDrip4iOS. They are downloaded from CareLink, which is the Medtronic website.
+
+You can use it to follow another person, or to see your own Medtronic readings. xDrip4iOS can't connect directly to a Medtronic sensor or pump.
 
 ## Before you configure it
 
-- Confirm that the CareLink account can see current glucose readings.
-- Know whether the account belongs to the United States service or the service used outside the United States.
-- A Care Partner account must have access to the person you want to follow.
-- Use a dedicated Care Partner account for xDrip4iOS. Using the same follower account in another app or on another device can disconnect the existing CareLink session.
+Check these things first:
+
+- Is the Medtronic app of the person with the pump or sensor sending the readings to CareLink? If you are using the CareLink Connect app, **can you see the values?** If **not**, fix this first.
+- Do you have a **Care Partner** account that can see that person?
+- Is the account from the **United States** or from another country?
+
+!!! important "Use a separate account"
+    We would recommend that you create a Care Partner account that you **only** use for xDrip4iOS. If you use the same account in another app or on another phone, Medtronic can close one of the two sessions. You would keep being logged out.
 
 ## Configure
 
-1. Under **Settings > Data Source**, select **Follower**, then `CareLink`.
-2. Select **Status**. In **Account**, choose the correct region.
-3. Select **Log In** and sign in on Medtronic's page. Complete any additional steps requested by Medtronic.
-4. If the account can see more than one patient, select the required person in **Profile**.
-5. Return to **Home** and check that the glucose timestamp is current.
+1. Open **Settings > Data Source**, select **Follower** and then `CareLink`.
+2. Select **Status**.
+3. In **Account**, choose the correct region.
+4. Select **Log In**. The Medtronic login page will open.
+5. Enter your username and password and follow the steps.
+6. If the account can see more than one person, choose the correct one in **Profile**.
+7. Go to **Home** and check that there is a recent reading.
+8. Check that **Keep-alive** is set to **Normal**. See [Background updates](follower.md#background-updates).
 
 ![CareLink account setup in xDrip4iOS](../img/screenshots/ios/carelink-account-setup.png)
 
-*The simulator shows a blank account screen with **Outside US** selected. Choose the region for the account you use. No credentials are included in this example.*
+You don't have to write your username and password in xDrip4iOS. If you do, they are only used to fill in the Medtronic page for you.
 
-The username and password fields in xDrip4iOS are optional. If entered, they only pre-fill Medtronic's login page.
+xDrip4iOS will keep you logged in for as long as it can, but Medtronic can ask you to log in again at any time. This is another good reason to have a [Missed Readings](../use/alertsAndNotifications.md) alarm.
 
-xDrip4iOS keeps the CareLink session active and renews it when possible. Medtronic can still require another login later.
+## How fast will I see the readings?
 
-The screen shows the connection state and any available account, patient, sensor, pump, and recent activity information. A pump section appears only when CareLink reports that a pump is present. Sensor-only accounts are supported and do not show a false disconnected pump state.
-
-Use **Refresh** at the top of the CareLink screen to request a new check. Use **Log Out** when the account must be disconnected from xDrip4iOS.
-
-The **Activity** section can show the last reading, last check, last session refresh, last therapy import, number of new treatments, and whether the service can be reached. Rows appear only when CareLink supplies that information.
+There is a new reading every **5 minutes**, but it has to go from the pump to the phone, then to Medtronic and then to you. Expect it to be a few minutes old when you see it.
 
 ## Pump and treatment information
 
-CareLink can also provide pump and treatment information when it is available for the selected patient. Under **Settings > Data Source**, leave **Pump & Treatments** set to **Automatic** or select `CareLink`.
+If CareLink has information about the pump, you can see it on **Home**. Select it to see all of the details. Depending on the system, you will see:
 
-The pump section on **Home** can show available information such as active insulin, basal delivery, reservoir level, pump battery, and recent communication. Select it to open the full pump details.
+- active insulin
+- basal insulin
+- insulin left in the reservoir
+- the battery of the pump
+- when the pump was last connected
+- if **SmartGuard** is active.
 
-The pump details can also show sensor time remaining and the limits reported by the pump. Coloured symbols beside the sensor and pump battery values help show when attention may be needed.
+xDrip4iOS **only shows** this information. It can't control the pump.
 
-CareLink or MiniMed SmartGuard status can also appear on **Home** and in the Apple Watch app. SmartGuard is shown only when CareLink reports automated delivery activity.
+You can also use accounts without a pump. For example, with an InPen you can see the active insulin.
 
-Some accounts without a pump, including InPen accounts, can still provide IOB. xDrip4iOS shows that IOB and its freshness without presenting it as pump delivery.
+If you only want to see the glucose, set **Pump & Treatments** to **None** in **Settings > Data Source**.
 
-CareLink does not provide a changing carbohydrates on board value. When carbohydrate treatments are stored, xDrip4iOS can estimate COB locally using **Settings > General > Treatments**. See [Treatment settings](../use/treatmentSettings.md).
-
-Select **None** under **Pump & Treatments** if you only want CareLink glucose readings and do not want xDrip4iOS to import pump or treatment information.
+!!! note "Carbs on board"
+    CareLink does not provide this value. If the carbs are recorded as treatments, xDrip4iOS can calculate an estimate. See [Treatment settings](../use/treatmentSettings.md).
 
 ## Automatic basal on the chart
 
-When CareLink provides automatic basal deliveries, the **Therapy Display** section contains an **Automatic Basal** choice:
+When the pump gives basal insulin automatically, you can choose how to show it in **Therapy Display > Automatic Basal**:
 
-- **Basal Pulses** shows each automatic basal delivery as a short pulse on the main glucose chart.
-- **Temp Basals** shows the equivalent U/hr rate between deliveries.
+- **Basal Pulses** shows each small dose as it was given.
+- **Temp Basals** shows it as a rate in units per hour.
 
-This changes how automatic basal is drawn. It does not change the stored insulin amount or control the pump.
+It's only a different way of drawing the same insulin.
 
 ## Statistics and reports
 
-When CareLink supplies pump and treatment history, **Statistics > Trends** can show average total daily insulin and average carbohydrates. Total daily insulin includes recorded boluses and automatic basal deliveries.
+If there is enough history, you will also see the average insulin per day and the average carbs in [Statistics](../use/statistics.md). The PDF report has a CareLink or SmartGuard section.
 
-The PDF report can also include a CareLink or MiniMed SmartGuard section when enough recent history is stored. It can show the pump, available SmartGuard activity, average total daily insulin, glucose, insulin on board, delivered insulin, and entered meal markers.
-
-CareLink does not provide a changing COB value or the scheduled basal profile used by the report. The CareLink section therefore does not show a COB curve, Scheduled Basal Profile, or Temp Basal Delta. Entered carbohydrate amounts can still appear as meal markers.
-
-These features are available when **Pump & Treatments** is set to **Automatic** or `CareLink`. They summarize information already received from CareLink. xDrip4iOS does not control the pump.
-
-## Background updates
-
-CareLink requires internet access and background opportunities from iOS. Select a suitable **Keep-alive** option under **Settings > Data Source**. Start with **Normal** and try **Aggressive** only if needed. Use **Continuous** only in extreme cases when Normal and Aggressive do not work well enough because it has the highest battery use. Do not force-quit xDrip4iOS.
+The report will not show a curve for carbs on board or the programmed basal profile, because CareLink does not provide them.
 
 ## If CareLink does not connect
 
-Confirm the selected region and complete the login on Medtronic's page again if requested. If saved login details are incorrect, change them in the **Account** section or correct them on the login page.
+| Problem | What to do |
+| --- | --- |
+| You can't log in | Check the region first. Then try the same username and password on the CareLink website. |
+| You are logged out again and again | Is the same account being used in another app or phone? Create a separate one for xDrip4iOS. |
+| You are connected, but there are no readings | Check that the correct person is selected in **Profile**. |
+| The readings are old | Check the CareLink Connect app. If they are also old there, the phone of the other person isn't sending them. |
+| It suddenly stopped working for everybody | Medtronic could have changed something. Check that you have the latest version of xDrip4iOS and ask in the support group. |
 
-If a support instruction asks you to change the CareLink version, open **Advanced Settings**, enable the advanced options, and enter the exact version provided. Do not change it without a support instruction because an incorrect value can stop CareLink downloads.
+There is also a CareLink version number in **Advanced Settings**. Only change it if we ask you to, because an incorrect number will stop the downloads.
 
-If the connection stops after the same Care Partner account is used in another app or on another device, use a separate follower account for xDrip4iOS and log in again. Also confirm that the intended patient is still available and selected.
-
-If CareLink is connected but the reading is old, check the latest reading in CareLink itself. The pump can also stop updating when it is not communicating with the phone used by the CareLink system.
-
-See [Follower and service problems](../troubleshoot/follower.md) for more checks.
+See [Follower and service problems](../troubleshoot/follower.md) for more help.

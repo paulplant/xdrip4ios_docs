@@ -1,42 +1,45 @@
 # Browser build with Fastlane
 
-A browser build uses GitHub Actions and Fastlane to build xDrip4iOS and upload it to your own App Store Connect account. You do not need a Mac.
+In this page, we will go through how to build xDrip4iOS from your web browser. You **don't need a Mac**. GitHub builds the app for you and sends it to your own TestFlight, so that you can install it on your iPhone.
 
-This method allows you to:
+There are quite a lot of steps, but don't be put off by that. You only have to do most of them once. After that, a new version is built for you automatically every month.
 
-- install xDrip4iOS through TestFlight
-- send builds and updates to people you support
-- reinstall the app using only TestFlight if a phone is replaced or the app is deleted
-- build with the Xcode version configured by the xDrip4iOS project.
+## How does it work?
 
-The initial setup takes some time, but most steps are completed only once. After the first successful build, scheduled builds keep a current version available in TestFlight.
+You will use three things and it helps to know what they do:
+
+- **GitHub** is the website where the xDrip4iOS code is stored. You will make your own copy of it, which is called a *fork*.
+- **GitHub Actions** are the buttons that you will press to do each step. GitHub calls each one a *workflow*.
+- **App Store Connect** is the Apple website that gives the app to TestFlight.
+
+GitHub needs permission to talk to Apple in your name. To do this, you will create six codes, which are called *secrets*, and save them in GitHub.
 
 ## What you need
 
-- a [GitHub account](https://github.com/signup)
-- a paid [Apple Developer Program](https://developer.apple.com/programs/) membership
-- access to [App Store Connect](https://appstoreconnect.apple.com/)
-- about two hours for the initial setup.
+- a [GitHub account](https://github.com/signup), which is free
+- a paid [Apple Developer](https://developer.apple.com/programs/) account, which costs about 100 EUR or USD per year
+- a computer with a web browser. Any type is fine, but a phone is too small for this.
+- about two hours for the first time.
 
-If you already use browser builds for Loop, Loop Follow, Trio, iAPS, or another compatible app, you can reuse most of the Apple and GitHub details created for that app.
+If you have only just paid for your Apple Developer account, you might have to wait a day or two until Apple activates it.
+
+If you already build Loop, Loop Follow, Trio or iAPS in this way, you can use the same secrets. You will be able to skip a lot of the steps.
 
 !!! info
-    TestFlight builds expire after 90 days. The default xDrip4iOS automation creates a new build at least once a month after setup is complete.
+    Apple stops every TestFlight build after **90 days**. This is why a new one is built every month, even if nothing has changed.
 
 ## Automatic builds
 
-The default automation:
+When everything is set up, GitHub will do this for you:
 
-- checks for xDrip4iOS updates every Wednesday at 08:00 UTC and builds when an update is found
-- creates a new build on the first day of every month at 06:00 UTC, even when there is no app update
-- updates the fork before an automatic build unless automatic synchronisation has been disabled
-- maintains an `alive` branch so GitHub does not disable scheduled Actions because of repository inactivity.
+- **Every Wednesday** it checks if there is a new version of xDrip4iOS. If there is, it builds it.
+- **On the first day of every month** it builds the app again, even if there is no new version.
 
-A successful **Build xDrip4iOS** run does not always mean that a new app was built. A short scheduled run can finish after checking for updates. A run that creates and uploads an app takes longer.
+You will see a green check mark each time, but this doesn't always mean that there is a new app. If it finished in a couple of minutes, it only checked and there was nothing new. A real build takes more than 20 minutes.
 
 ## Save the six secrets
 
-The build uses six case-sensitive secrets. Four come from Apple and two are created through GitHub.
+You will need the six secrets below. Four come from Apple, one comes from GitHub and you invent the last one yourself. You must write the names exactly as they are shown, in capital letters.
 
 | Secret | Source |
 | --- | --- |
@@ -47,14 +50,14 @@ The build uses six case-sensitive secrets. Four come from Apple and two are crea
 | `GH_PAT` | GitHub personal access token |
 | `MATCH_PASSWORD` | A password that you create |
 
-Save these values in a plain-text file while completing the setup. Do not use an editor that can change capitalisation or replace characters.
+Save each value in a plain text file whilst you do the setup. Don't use Word or Pages, because they can change some of the characters without telling you.
 
 !!! warning
-    These secrets provide access to your Apple Developer and GitHub accounts. Do not share them, add them to a public repository, or include them in screenshots.
+    These secrets give access to your Apple and GitHub accounts. **Never** share them with anybody and check that they are not visible in any screenshot. Nobody who helps you will ever need to see them.
 
 ## Create an App Store Connect API key
 
-This creates the four Apple secrets. If you already created an App Store Connect API key for another browser-built app, you can reuse its details.
+This will give you the four Apple secrets. If you already have them from another app, use the same ones and go to the next section.
 
 1. Open [Certificates, Identifiers & Profiles](https://developer.apple.com/account/resources/certificates/list).
 2. Copy the **Team ID** shown for your developer account and save it as `TEAMID`.
@@ -62,7 +65,7 @@ This creates the four Apple secrets. If you already created an App Store Connect
 4. Create a key with **Admin** access and name it `FastLane API Key`.
 5. Save the Issuer ID as `FASTLANE_ISSUER_ID`.
 6. Save the Key ID as `FASTLANE_KEY_ID`.
-7. Download the private key file. Apple allows this file to be downloaded only once.
+7. Download the private key file. Keep it safe, because Apple only lets you download it **once**.
 8. Open the file in a plain-text editor and copy all of its contents, including the `-----BEGIN PRIVATE KEY-----` and `-----END PRIVATE KEY-----` lines. Save this as `FASTLANE_KEY`.
 
 ## Create a GitHub personal access token
@@ -76,13 +79,13 @@ If you already use browser builds for another app, you can reuse the same `GH_PA
 5. Select **Generate token**.
 6. Copy the token immediately and save it as `GH_PAT`.
 
-The token must include the `workflow` scope for automatic repository updates and scheduled builds.
+Check that `workflow` is selected. Without it, the automatic builds will not work.
 
 ## Create the Match password
 
-Create a strong password and save it as `MATCH_PASSWORD`. Fastlane uses it to protect the signing files stored in your private Match-Secrets repository.
+Invent a strong password and save it as `MATCH_PASSWORD`. It protects the Apple certificates that will be stored in a private area of your GitHub account called *Match-Secrets*.
 
-Keep this password. If it is lost, you will need to delete the Match-Secrets repository and create the signing files again.
+Keep this password. If you lose it, you will have to delete Match-Secrets and create the certificates again.
 
 ## Fork the xdripswift repository
 
@@ -90,7 +93,7 @@ Keep this password. If it is lost, you will need to delete the Match-Secrets rep
 2. Select **Fork**.
 3. Create the fork in your GitHub account or in a GitHub organisation that you control.
 
-A GitHub organisation is useful when you build several compatible apps. Shared organisation secrets can then be made available to each selected repository.
+If you build several apps, you can use a GitHub organisation. Then you only have to save the secrets once and all of your apps can use them.
 
 ## Add the secrets to GitHub
 
@@ -119,7 +122,7 @@ Do not create `ENABLE_NUKE_CERTS` for xDrip4iOS. Certificate renewal is explaine
 4. Select **Run workflow**, then select the green **Run workflow** button.
 5. Wait for the workflow to finish with a green check mark.
 
-Open the failed run and read its log if an error is shown. GitHub can take a short time to display a newly started or completed workflow, so refresh the page if its status does not change.
+If you see a red cross, open it and read the error. It is nearly always a secret that was copied incorrectly. If nothing seems to happen, refresh the page.
 
 ## Add the Apple identifiers
 
@@ -128,11 +131,11 @@ Open the failed run and read its log if an error is shown. GitHub can take a sho
 3. Select **Run workflow**, then select the green **Run workflow** button.
 4. Wait for the workflow to finish with a green check mark.
 
-This creates the bundle identifiers needed by the app and its extensions.
+This tells Apple the names of the app, the Watch app and the widgets.
 
 ## Create the App Groups
 
-xDrip4iOS uses App Groups to share data with its extensions and compatible open-source AID apps.
+An App Group lets different apps share information on the same iPhone. xDrip4iOS uses one to send your glucose to its own widgets, and to Loop, iAPS or Trio if you use them. You need to create both, even if you don't use those apps.
 
 ### Loop App Group
 
@@ -187,7 +190,7 @@ Skip this section if this Apple Developer account already has an App Store Conne
 7. Enter an SKU, such as `123`.
 8. Select **Full Access**, then select **Create**.
 
-The remaining App Store submission details are not required for internal TestFlight testing.
+You will see many other empty fields, such as screenshots and descriptions. You don't need them, because the app will not be in the App Store.
 
 ## Create the signing certificates
 
@@ -196,9 +199,7 @@ The remaining App Store submission details are not required for internal TestFli
 3. Select **Run workflow**, then select the green **Run workflow** button.
 4. Wait for the workflow to finish with a green check mark.
 
-This workflow creates or reuses the Apple Distribution certificate, creates the required provisioning profiles, and stores the encrypted signing files in a private Match-Secrets repository. GitHub creates this repository automatically when it is first needed.
-
-Do not edit, rename, or make the Match-Secrets repository public.
+You will now have a new private repository called Match-Secrets. Do **not** edit it, rename it or make it public.
 
 ## Build xDrip4iOS
 
@@ -208,11 +209,11 @@ Do not edit, rename, or make the Match-Secrets repository public.
 4. Wait for the workflow to build and upload the app.
 5. Open [Apps](https://appstoreconnect.apple.com/apps) in App Store Connect and wait for Apple to process the build.
 
-The first build can take some time. Open the workflow log if it finishes with a red error. The build workflow runs the full iPhone simulator test suite before archiving and stops if any test fails or is skipped.
+The first build will take some time, so go and do something else. Before it builds the app, GitHub also runs all of our automatic tests. If one of them fails, the build stops.
 
 ## Add TestFlight users
 
-For each person who will install this build:
+You need to do this for yourself first. You can then invite up to 100 people in total. For each person:
 
 1. Add the person in [Users and Access](https://appstoreconnect.apple.com/access/users) in App Store Connect.
 2. Open the xDrip4iOS app in App Store Connect.
@@ -228,9 +229,9 @@ For more details, see [TestFlight overview](https://loopkit.github.io/loopdocs/b
 
 ## The alive branch
 
-GitHub can disable scheduled Actions after 60 days without repository activity. The xDrip4iOS workflow uses an `alive` branch to check for upstream updates. The step that added periodic keep-alive commits is currently disabled in the workflow. Check the Actions tab if scheduled runs stop.
+You will see a branch called `alive` in your fork. It is used to check for new versions. Do **not** delete it or change it.
 
-Do not delete, rename, or modify the `alive` branch. It is not used to build the app.
+GitHub can switch off the automatic builds if nothing changes in your fork for 60 days. If this happens, open the **Actions** tab and enable them again. This is why you should look at TestFlight from time to time and check that you have a recent build.
 
 ## Annual certificate renewal
 
@@ -242,7 +243,7 @@ If xDrip4iOS is the only app you build this way, wait until the old certificate 
 
 ## Change the automatic build behaviour
 
-The default settings are recommended. You can change them by adding repository variables.
+We would recommend that you don't change this. If you need to, you can add these variables in GitHub.
 
 | `SCHEDULED_SYNC` | `SCHEDULED_BUILD` | Automatic behaviour |
 | --- | --- | --- |
@@ -262,11 +263,13 @@ To add a variable:
 7. Select **Add variable**.
 
 !!! warning
-    Disabling scheduled builds can allow the current TestFlight build to expire. Run **4. Build xDrip4iOS** manually before the 90-day TestFlight period ends.
+    If you disable the monthly build, you must run **4. Build xDrip4iOS** yourself before the 90 days have passed. If you forget, the app will stop opening.
 
 ## If a build fails
 
-- Open the failed Action and read the first useful error in its log.
+Don't worry, this happens to most people at least once.
+
+- Open the Action that failed and look for the first error.
 - Run **1. Validate Secrets** again after changing a secret.
 - Confirm that `GH_PAT` includes both the `repo` and `workflow` scopes.
 - Confirm that all five identifiers have the required App Groups.

@@ -1,30 +1,34 @@
 # Settings
 
-The Settings tab configures the data source, display, alerts, sharing services, app information, and advanced behaviour.
-
-If you are setting up the app for the first time, start with **Data Source** and confirm a current reading on Home. Configure alarms and sharing after that. If you already have readings, use the section links below for the setting you want to change.
+This page will help you to find the option that you are looking for. If you have just installed the app, start with [First-time setup](../getting-started/firstSetup.md) instead.
 
 ![Settings overview showing Data Source and General options](../img/screenshots/ios/settings-overview.png)
 
-*Start with the data source mode. The available controls change when you add a compatible device or select Follower mode.*
+| Section | What you will find there |
+| --- | --- |
+| [Data Source](../getting-started/dataSource.md) | Master or Follower, the service that you follow and **Keep-alive** |
+| [General](general.md) | Units, the Home screen, chart colours, treatments and statistics |
+| [Alerts and Notifications](alertsAndNotifications.md) | Alarms, notifications and the Live Activity |
+| [Sharing and Services](sharingAndServices.md) | Nightscout, Dexcom Share, Apple Health and others |
+| [Data Management](dataManagement.md) | Backups, importing and deleting data |
+| [Troubleshooting](troubleshooting.md) | The Activity Log |
+| [About xDrip4iOS](aboutXDrip4iOS.md) | The version of the app |
+| [Advanced Settings](advancedSettings.md) | Options that most people never need |
 
-On iPad, Settings uses a sidebar and detail area. Select a settings category in the sidebar to open it without leaving the main list.
+The options of your **sensor** or transmitter are not here. You will find them in the [Devices](devices.md) tab.
 
-The main sections follow the order shown in the app:
+## Why can't I see an option?
 
-- [Data Source](../getting-started/dataSource.md)
-- [General](general.md)
-- [Alerts and Notifications](alertsAndNotifications.md)
-- [Sharing and Services](sharingAndServices.md)
-- [Data Management](dataManagement.md)
-- [Troubleshooting](troubleshooting.md)
-- [About xDrip4iOS](aboutXDrip4iOS.md)
-- [Advanced Settings](advancedSettings.md).
+The app only shows the options that you can use. For example, **Keep-alive** is only there for followers, and some sensor options only appear when that sensor is connected.
+
+See the [Settings reference](../reference/settings.md) for the complete list.
 
 ## Open Online Help
 
-Select the question-mark button on a supported screen to open the help page for that part of the app. The question-mark button on the main Settings screen opens the Settings overview.
+Select the question mark on any screen to open the correct page of this guide.
 
-When **Translate Documentation** is enabled and the app language is not English, xDrip4iOS opens the relevant page in the selected app language.
+If your iPhone isn't in English, the page can be translated automatically. You can turn this off with **Translate Documentation** in [Advanced Settings](advancedSettings.md).
 
-See [Settings reference](../reference/settings.md) for a complete list.
+## On an iPad
+
+The sections are on the left of the screen and the options are on the right. Everything else is the same.

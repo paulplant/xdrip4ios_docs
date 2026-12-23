@@ -1,29 +1,31 @@
 # General
 
-The **General** section contains the glucose unit and the main display and calculation settings.
+This section has the basic options of the app. You will find it in **Settings**, below **Data Source**.
 
 ![General settings in the Settings tab](../img/screenshots/ios/settings-overview.png)
 
-*The **General** section begins below **Data Source**. Select a row such as **Home Screen** or **Glucose Ranges** to open its settings.*
-
 ## Blood Glucose Units
 
-Select `mg/dL` or `mmol/L` before entering glucose ranges, alarm values, calibrations, or blood glucose treatments.
+Choose `mg/dL` or `mmol/L`. Use the same one as your blood glucose meter.
 
-Changing the unit changes how existing values are displayed. It does not change the glucose values received from the sensor. Review manually entered ranges and alarm values after changing it.
+You can change it at any time and your history is not affected. The app will convert everything for you. After you change it, please open your [alarms](alertsAndNotifications.md) and your [Glucose Ranges](glucoseRanges.md) and check that the values still make sense to you.
+
+To convert a value yourself, 1 mmol/L is about 18 mg/dL. For example, 180 mg/dL is 10.0 mmol/L.
 
 ## Home Screen
 
-Open **Settings > General > Home Screen** to configure the main chart, mini chart, sensor lifetime display, screen rotation, and Screen Lock. See [Home Screen settings](homeScreen.md).
+Choose what you want to see on **Home**, such as the small chart, the statistics or the active insulin. See [Home Screen settings](homeScreen.md).
 
 ## Glucose Ranges
 
-Open **Settings > General > Glucose Ranges** to set the urgent high, high, target, low, and urgent low values. See [Glucose Ranges](glucoseRanges.md).
+Choose the values for the colours of your chart. See [Glucose Ranges](glucoseRanges.md).
+
+These are **not** your alarms.
 
 ## Treatments
 
-Open **Settings > General > Treatments** to choose how xDrip4iOS estimates IOB and COB from recorded treatments. See [Treatment settings](treatmentSettings.md).
+Choose your type of insulin and how long your carbs last, so that the app can estimate how much is still active. See [Treatment settings](treatmentSettings.md).
 
 ## Statistics
 
-Open **Settings > General > Statistics** to configure the compact statistics on Home. See [Statistics settings](statisticsSettings.md).
+Choose how your time in range is calculated and if you want to see GMI or an estimated HbA1c. See [Statistics settings](statisticsSettings.md).

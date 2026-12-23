@@ -1,100 +1,114 @@
 # Data Management
 
-Data Management controls local storage, backups, Nightscout history import, data retention, and permanent deletion.
+xDrip4iOS keeps your readings, treatments and settings **only on your iPhone**. We don't have a copy. In this page, we will go through how to save them, move them to another iPhone and delete them.
 
-Open **Settings** and scroll to the **Data Management** section.
+You will find everything in **Settings > Data Management**.
 
 ![Backup, import, and data-retention controls in Settings](../img/screenshots/ios/data-management-options.png)
 
-Before moving to another device or deleting history, create a backup and make sure the saved file is accessible outside this iPhone. A completed backup does not confirm that the file can be opened later. Active CGM pairing details may need to be entered again on the new device.
-
-## Storage Info
-
-**Storage Info** shows how much local storage is used, the number of stored items, and the earliest and latest stored dates. Pull down to refresh the values.
-
-The storage size might not become smaller after old data is removed. The app can reuse the available space.
+!!! important
+    If you lose your iPhone or you delete the app without a backup, **your data is gone** and nobody can recover it. Please create a backup from time to time, for example every month.
 
 ## Create Backup
 
-Select **Create Backup**, then choose whether to include:
-
-- app settings and alarms
-- glucose readings
-- treatments.
-
-Stored Nightscout AID history and profiles are included automatically when glucose readings or treatments are selected.
-
-Selecting glucose readings also includes sensor sessions, calibration history, sensor noise history, saved Bluetooth battery history, and Watch reading information saved on the iPhone.
-
-Turn on **Encrypt Backup** to protect the file with a password. To include account details, also turn on **Backup Accounts**. You can back up account details by themselves by clearing the settings, glucose, and treatment selections. **Backup Accounts** covers Nightscout, Dexcom Share, LibreLinkUp, Medtrum EasyView, CareLink, and M5Stack.
+1. Select **Create Backup**.
+2. Choose what you want to include. If you are not sure, include everything.
+3. Turn on **Encrypt Backup** and enter a password. We would recommend this.
+4. Select **Create and Share Backup**.
+5. Save the file somewhere **outside** of this iPhone, such as iCloud Drive or your computer.
 
 ![Backup contents before creating or sharing the file](../img/screenshots/ios/create-backup.png)
 
+If you want to include your usernames and passwords, such as Nightscout or LibreLinkUp, enable **Backup Accounts**. This is only possible if the backup is encrypted.
+
 ![Encrypted backup options with the password fields left blank](../img/screenshots/ios/create-encrypted-backup.png)
 
-*These images show the options only. The password fields are blank and no backup file has been created.*
+!!! warning
+    If you forget the password of the backup, **we can't recover it**.
 
-Enter and confirm the password, then select **Create and Share Backup**. Save the `.xdripbackup` file in a location that will still be available if the device is lost or replaced.
+### What is included?
 
-!!! tip
-    In Files or your chosen storage app, check that the new `.xdripbackup` file is present and note its date. Keep the password separately from the file.
-
-!!! important
-    xDrip4iOS cannot recover a forgotten backup password. Keep it in a safe place. Do not send an unencrypted backup through a service that you do not trust.
+| | Included? |
+| --- | --- |
+| Settings and alarms | Yes, if you select them |
+| Glucose readings, calibrations and sensor history | Yes, if you select the readings |
+| Treatments | Yes, if you select them |
+| The history of your AID system | Yes, together with the readings or treatments |
+| Usernames and passwords | Only with **Encrypt Backup** and **Backup Accounts** |
+| The connection to your sensor | **No** |
 
 ## Restore Backup
 
-Select **Restore Backup** and choose a `.xdripbackup` file. You can also open the backup file from the Files app, Mail, or another app that received it.
+1. Select **Restore Backup** and choose the file, which ends in `.xdripbackup`. You can also just open it from the Files app or an e-mail.
+2. Enter the password if it has one.
+3. Choose what to do with your history.
+4. Choose which settings and accounts you want to restore.
 
-Enter the password if the backup is encrypted. Review its date and contents, then choose how historical data is handled:
+| Option | What it does | When to use it |
+| --- | --- | --- |
+| **Keep Current Data** | Keeps what you have and adds what is missing | You are not sure. This is the safest one. |
+| **Fill Gaps** | Only adds history where you don't have any | You lost some hours or days |
+| **Replace Backup Range** | **Deletes** your history for those dates and uses the one in the backup | Your current history is wrong |
+| **Ignore Data** | Doesn't restore any history | You only want the settings |
 
-- **Keep Current Data** keeps existing local history and adds records that are not already stored.
-- **Fill Gaps** adds historical records where local history is missing.
-- **Replace Backup Range** deletes local glucose readings, treatments, and AID history within the backup period before restoring them.
-- **Ignore Data** does not restore historical data.
+After this, check your units, your alarms and that there is a new reading.
 
-App settings, alarms, and account details have separate restore controls. Account categories can be selected individually when the encrypted backup contains them. Settings missing from an older backup keep their current values.
+### Move to a new iPhone
 
-Restoring battery history does not add or activate a Bluetooth device. Device-specific Dexcom G7 pairing codes, Bluetooth Channel choices, and active Libre 3 connection details are not restored. Add the required CGM again and confirm its connection settings after moving to another device. Keep the Receiver ID for an active Libre 3 sensor separately until that sensor has ended.
+1. If you have a **Libre 3**, first copy the [Receiver ID](../connect/libre3.md#save-your-receiver-id) of the sensor. If you use a **Dexcom G7**, find the pairing code.
+2. Create a backup on the old iPhone, with everything included and encrypted.
+3. Install xDrip4iOS on the new iPhone and restore the backup.
+4. On the **old** iPhone, disconnect the sensor in **Devices**. If you don't do this, both phones will try to use it.
+5. On the **new** iPhone, add the sensor again in **Devices**. It will not be restarted.
+6. Wait for a reading and test your alarms.
+7. If you follow somebody with CareLink, you might need to log in again.
 
-Restoring CareLink account details restores any saved username and password, the region, and the selected patient. The username and password are optional and only pre-fill Medtronic's login page. You may still need to complete the CareLink login again before readings resume.
-
-Restored CareLink treatments keep their saved patient association so that history from different followed people remains separated.
-
-!!! warning
-    **Replace Backup Range** permanently replaces local history within the dates covered by the backup. Review the backup summary and date range before confirming.
-
-After a restore, open **Home** and check the current data source, glucose unit, glucose ranges, alerts, and sharing services.
+Don't delete the app from the old iPhone until everything is working.
 
 ## Import Data
 
+If you use Nightscout, you can bring your history from there.
+
 ![Nightscout import message when no site URL is configured](../img/screenshots/ios/nightscout-import-not-configured.png)
 
-Select **Import Data > Nightscout** to import glucose readings, treatments, and **Device Status** from the Nightscout site configured under **Settings > Sharing and Services > Nightscout**.
+1. Set up [Nightscout](../services/nightscout.md) first.
+2. Select **Import Data > Nightscout**.
+3. Choose what you want and for how many days.
+4. Keep the app **open** until it finishes.
 
-**Device Status** contains historical AID information used for Looping status on **Home**, landscape charts, and reports. Select it when this history is required.
+Nothing is duplicated and your current data is kept. If it stops in the middle, open the same screen to continue.
 
-Choose the required data and period, then select **Import from Nightscout**. Keep xDrip4iOS open until it finishes. Existing local data is kept and matching records are skipped.
+## Storage Info
 
-An interrupted import can be resumed from its last saved point. Discarding a saved import removes its saved progress. Readings and treatments that were already imported remain stored.
+Here you can see how many readings and treatments you have, and how much space they use. This is normally very small.
 
-The import period is limited by the current data-retention setting.
+If you delete old data, the size might not change. This is normal because the app uses the same space again for the new readings.
 
 ## Manage Data
 
 ### Data Retention
 
-**Automatic Housekeeping** removes glucose readings, treatments, AID history, and unused calibrations older than the selected period. It runs at most once per day when the app opens.
+The app deletes your oldest history automatically, so that it always runs quickly. By default, it keeps **90 days**.
 
 ![Automatic Housekeeping and the current history-retention period](../img/screenshots/ios/data-retention.png)
 
-Disable it if you want to remove data only through **Data Deletion**.
+You can choose 7, 30, 90, 180 or 365 days. If you want to see your [Statistics](statistics.md) for a whole year, you need to choose 365 **before** the year begins, because deleted readings can't be recovered.
+
+If you don't want it to delete anything, turn off **Automatic Housekeeping**.
+
+This only affects your iPhone. Your data in Nightscout or Apple Health stays there.
 
 ### Data Deletion
 
-**Data Deletion** can remove glucose readings, treatments, Device Status, and calibrations. Choose the types of data and the date range. To remove calibration history while keeping the sensor session and its readings, select **Calibrations** alone.
+You can also delete part of your history yourself, for example the readings of a bad sensor.
 
-The app shows the number of items that will be removed before asking for a six-digit confirmation code. Nothing is deleted until the final confirmation.
+1. Create a backup first.
+2. Select **Data Deletion**.
+3. Choose what you want to delete and the dates.
+4. Check the number of items.
+5. Enter the six-digit code to confirm.
 
 !!! warning
-    Data Deletion cannot be undone. Create a backup first if you might need the selected history later.
+    **This can't be undone.** Check the dates twice.
+
+If you only want to delete one or two readings, it's easier to do it in [Glucose Readings](glucoseReadings.md#delete-readings).

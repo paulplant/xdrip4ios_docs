@@ -1,57 +1,75 @@
 # OS-AID Share
 
-xDrip4iOS can share glucose with a compatible open-source automated insulin delivery app and display selected AID information from Nightscout.
+An **OS-AID** is an open-source automated insulin delivery system, such as **Loop**, **iAPS** or **Trio**. These apps control an insulin pump and they need a glucose reading every 5 minutes.
 
-## Share with an AID app
+With **OS-AID Share**, xDrip4iOS can give your readings to one of these apps on the same iPhone.
 
-A custom build can share readings with a compatible AID app when both apps were built for the same App Group. This cannot be changed after the apps are installed.
+If you don't use any of these systems, you don't need this page.
+
+!!! danger "These readings are used to give insulin"
+    The other app will use the values from xDrip4iOS to **calculate your insulin**. A wrong value can lead to a wrong dose. xDrip4iOS is not a medical device. Only use this if you fully understand how your system works and you accept the risk.
+
+## Can I use it?
+
+Both apps must be built with the **same Apple Developer account**. This is a rule from Apple, because only apps from the same developer can share information directly on the iPhone.
+
+| Your situation | Does it work? |
+| --- | --- |
+| You build xDrip4iOS **and** your AID app with your own account | **Yes** |
+| Somebody invited you to their TestFlight for xDrip4iOS, but you build your AID app yourself | **No** |
+| You can't see **OS-AID Share** in the settings | Your version was built without this feature |
+
+If it doesn't work for you, your AID app may be able to read the glucose from Nightscout instead. Check its own documentation, because this way it depends on the internet.
+
+## Set it up
+
+1. Check that **Home** has a recent reading.
+2. Open **Settings > Sharing and Services > OS-AID Share**.
+3. Select your app.
+4. In your AID app, choose xDrip4iOS as the CGM source.
+5. Wait for the next reading. Compare **the value and the time** in both apps.
 
 ![OS-AID Share before a supported share type has been selected](../img/screenshots/ios/os-aid-share-disabled.png)
 
-1. Confirm that the custom xDrip4iOS build and the AID app use the required shared App Group.
-2. Confirm that xDrip4iOS has a current reading on **Home**.
-3. Open **Settings > Sharing and Services > OS-AID Share** and select the supported share type.
-4. Check the reading time and source in the AID app.
+Don't let the system give insulin automatically until you have checked that several readings are the same in both apps.
 
-If **OS-AID Share** is not shown, the installed build was created without this sharing feature.
-
-When **Trio** is selected, xDrip4iOS also shares available information about the data source, sensor session, latest communication, transmitter battery, calibration state, and current sensor condition. A compatible Trio version can use this to show the sensor type, warmup or expiry state, expected sensor end, battery information, and warnings such as sensor noise or a temporary sensor issue.
-
-This extra information is added without changing the established glucose-reading format. Older Trio versions continue to receive glucose readings and ignore information they do not support.
+If you select **Trio**, xDrip4iOS also sends information about the sensor, such as when it ends, its battery or if there is a lot of noise. A recent version of Trio can show it.
 
 ## Glucose Adjustments and shared values
 
-From 7.3.0, **Smooth Previous Readings** applies to chart history. OS-AID Share keeps that historical smoothing out of the shared glucose feed.
+If you use [Glucose Adjustments](../use/glucoseAdjustments.md), be careful:
 
-By default, the AID app receives the latest value before smoothing. To share the smoothed latest value, enable **Share Smoothed Reading** under **Settings > Sharing and Services > OS-AID Share** and confirm the warning. The AID app may use the value for insulin dosing. The option turns off when you disable **Smooth Latest Reading** or change the sharing target or glucose source.
+- An **offset or curve** changes the value that your AID app receives.
+- **Smooth Previous Readings** is only for the chart. It isn't sent.
+- **Smooth Latest Reading** is **not** sent unless you allow it.
 
-Version 7.3.0 sends a new reading when it is available to share. The previous OS-AID sharing delay and delay schedule have been removed.
+This means that the two apps can show slightly different values if you use smoothing. This is normal.
 
-## Medtrum sources
+If you want them to be the same, you can enable **Share Smoothed Reading**. Please read the warning first. Smoothing can make a fast rise or fall arrive a little later, and your system will use this value to give insulin.
 
-Glucose received directly through the Medtrum Nano Pump cannot be shared with an OS-AID app. **OS-AID Share** is shown as Disabled while this is the direct CGM source.
+This option turns itself off if you change the app that you share with, the source of your glucose, or if you disable **Smooth Latest Reading**.
 
-Medtrum EasyView follower readings are not shared with OS-AID apps by default. **Share Medtrum Nano Pump CGM** is available with a warning for this follower source. Leave it disabled unless you understand the warning and specifically need this connection. An OS-AID app can use the shared readings for insulin dosing.
+## Sensors that you can't share
 
-## Nightscout AID status
+| Source | Is it shared? |
+| --- | --- |
+| Libre 2 from outside Europe | **No**, in version 7.4.0. See [Gen 2 differences](../connect/libre2.md#gen-2-differences). |
+| Medtrum Nano Pump, connected directly | **No**, because of concerns about the accuracy. You can't change this. |
+| Medtrum EasyView, as a follower | **No** by default. You can enable **Share Medtrum Nano Pump CGM** after reading the warning. We would recommend that you leave it disabled. |
 
-When Nightscout provides compatible AID and profile information, **Home** can show pump and AID status. Select the AID status section on **Home** to see available details such as:
+<a id="libre-2-gen-2-sensors"></a>
+<a id="medtrum-sources"></a>
 
-- system and app version
-- uploader battery
-- pump reservoir, battery, and status
-- the current recommendation and action reported by the AID system
-- profile basal rates, insulin sensitivity, and carbohydrate ratios.
+## See the status of your AID system
 
-xDrip4iOS only displays this information. It does not calculate or control insulin delivery.
+This is something different and it also works for followers. If your system sends its information to Nightscout, you can see it on **Home**. See [AID Type](nightscout.md#aid-type).
 
-When enough history is stored, the **Trends** screen in **Statistics** can show average insulin and carbohydrate trends. The landscape Home screen can show temporary basal changes, insulin on board, and carbohydrates on board for the selected day. PDF reports can include Looping Success and recent AID information. See [Statistics](../use/statistics.md).
+Select the status on **Home** to see details such as the pump battery, the insulin in the reservoir, the last recommendation and your basal profile. xDrip4iOS **only shows** this information. It never calculates or changes your insulin.
 
-If older AID history is needed, use **Settings > Data Management > Import Data > Nightscout** and include **Device Status**.
+## If your AID app doesn't receive the readings
 
-## Safety boundaries
-
-!!! warning
-    Follow the build instructions for the selected AID app. An incorrect App Group stops data sharing. Confirm the glucose value and reading time inside the AID app before relying on the connection.
-
-Check the original values while testing a change. Review every warning shown beside **OS-AID Share** before using the connection.
+1. Does **Home** have a recent reading?
+2. Is the correct app selected in **OS-AID Share**?
+3. Is xDrip4iOS selected as the CGM source in the other app?
+4. Were both apps built with the same Apple Developer account?
+5. Is your sensor in the table above?

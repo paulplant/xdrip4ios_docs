@@ -1,47 +1,51 @@
 # Update and back up
 
-Update xDrip4iOS through the same distribution path used for installation.
+In this page, we will go through how to update xDrip4iOS without losing your settings or your readings.
+
+We would always recommend that you use the latest version. The makers of the sensors change things from time to time, and an old version of the app might stop working with a new sensor.
 
 ## Before an update
 
-- Open **Settings**, scroll to **Data Management**, and select **Create Backup**.
-- Confirm that the new build comes from the same trusted publisher or your own source configuration.
-- Keep Nightscout or another independent data path available if continuity is important.
-- Do not delete the current app to install an update unless the publisher explicitly requires it.
+1. Check that you have a recent [backup](../use/dataManagement.md). Open **Settings**, scroll to **Data Management** and select **Create Backup**.
+2. Choose a good moment. **Don't** update just before you go to sleep, or whilst your glucose is low or changing quickly.
+3. Have your blood glucose meter close by, in case your readings take some time to come back.
 
 ![Settings screen with Create Backup under Data Management](../img/screenshots/ios/data-management-options.png)
 
-*Create a backup before installing the update.*
+!!! warning
+    **Never delete the app before you update it.** If you delete it, you will lose your readings, treatments and settings. The new version must be installed over the old one.
 
-Installing over the existing app with the same bundle identifier normally preserves app data. Deleting the app removes its local data and settings.
+## How do I update?
 
-For backup contents, encryption, and restore choices, see [Data Management](../use/dataManagement.md).
+Use the same method that you used to install it.
 
-## TestFlight
-
-Open TestFlight and install the new build. TestFlight displays the expiry of the installed build. After updating, open xDrip4iOS and check that **Home** still receives current readings. Confirm alerts and sharing services that you rely on.
-
-## Source build
-
-Pull the latest source, preserve `xDripConfigOverride.xcconfig`, review changes, and build with the same bundle identifier and signing configuration. See [Build from source](build.md).
-
-!!! important
-    If an update appears as a second app, stop before deleting either copy. Check the bundle identifier and publisher configuration first. Deleting the original app can remove its local history and settings.
+| You installed it with... | How to update |
+| --- | --- |
+| TestFlight | Open the **TestFlight** app and select **Update**. See [Install with TestFlight](testflight.md). |
+| The browser build | A new build is made for you automatically. Install it from the **TestFlight** app. |
+| Xcode on a Mac | Download the new code and build it again. See [Update a source build](build.md#update-a-source-build). |
 
 ## After an update
 
-1. Open xDrip4iOS.
-2. Confirm the version under **Settings > About xDrip4iOS**.
-3. Confirm the current glucose and timestamp.
-4. Confirm Bluetooth or follower status.
-5. Test important alerts and integrations.
-6. Open the Watch app, widgets, and Live Activity if you use them.
+1. **Open xDrip4iOS.** Don't skip this, because the app might not start by itself after an update.
+2. Go to **Settings > About xDrip4iOS** and check the version.
+3. Wait for a new reading on **Home**. This can take 5 to 10 minutes.
+4. Test one of your alarms.
+5. If you use the Watch app, open it once on the Watch.
 
 ![Settings screen showing the installed xDrip4iOS version and build](../img/screenshots/ios/about-version-build.png)
 
-*Check the installed version and build under **Settings > About xDrip4iOS**.*
+You do not need to stop your sensor or connect it again.
+
+## If you see two xDrip4iOS apps
+
+This means that the new one was built by a different person or with a different identifier, so iOS thinks that it is another app.
+
+**Don't delete anything yet.** The old app still has all of your data. Create a backup in the old one, restore it in the new one, and only delete the old app when everything is working correctly.
 
 ## Changes since 7.2.0
+
+This is a list of the changes in each version. You only need to read it if you are interested in what is new.
 
 ### Version 7.2.1 (build 4235)
 
@@ -62,8 +66,8 @@ Pull the latest source, preserve `xDripConfigOverride.xcconfig`, review changes,
 
 ### Version 7.4.0 (build 4237)
 
-- [Libre 2 and Libre 2 Plus](../connect/libre2.md) setup adds supported Gen 2 sensors, automatic model detection, and the option to start a new sensor from the app.
-- [Direct to Watch](../display/directToWatch.md) lets you switch between iPhone and Watch with compatible Gen 1 Libre 2 and Libre 2 Plus sensors, and with Libre 3 and Libre 3 Plus. The Watch can recover missing readings from the current collection session when the sensor still has them.
+- [Libre 2 and Libre 2 Plus](../connect/libre2.md) setup adds Gen 2 sensors from the United States, Canada, Australia, and Latin America, automatic model detection, and the option to start a new sensor from the app. Gen 2 readings have some [sharing and Apple Watch limits](../connect/libre2.md#gen-2-differences).
+- [Direct to Watch](../display/directToWatch.md) lets you switch between iPhone and Watch with Gen 1 Libre 2 and Libre 2 Plus sensors, and with Libre 3 and Libre 3 Plus. The Watch can recover missing readings from the current collection session when the sensor still has them.
 - [Dexcom G7, ONE+, and Stelo](../connect/dexcomG7OnePlusStelo.md) recover available missed readings on the iPhone and use the verified Bluetooth name for Watch discovery. The app can identify Anubis transmitters in Coexistence Mode.
 - [NovoPen](../connect/novoPen.md) scans recorded insulin doses and lets you review them before importing. [CareSens Dual](../connect/careSensDual.md) imports glucose checks and blood ketones over Bluetooth. You can also enter ketones manually in Treatments.
 - [Devices](../use/devices.md) groups CGM choices and can hide inactive devices. [Libre or Generic heartbeat setup](../connect/followerHeartbeat.md#libre-or-generic) can list nearby devices and asks for confirmation before connecting.

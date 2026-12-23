@@ -1,21 +1,57 @@
 # CareSens Dual
 
-Connect a CareSens Dual meter to import blood glucose checks and blood ketone readings into **Treatments**.
+The **CareSens Dual** is a meter that measures blood glucose and blood ketones. You can connect it to xDrip4iOS by Bluetooth to import your results.
+
+This does not replace your sensor. The value on **Home** still comes from your sensor or from the service that you follow.
 
 ## Pair the meter
 
-1. On the iPhone, open **Devices > + > Glucose Meters > CareSens Dual**.
-2. On the meter, hold **S** until `SET` appears. Use the right arrow to choose `YES`, then press **S**. When `BT` appears, press the right arrow until `PAIR` appears, then press **S** again.
-3. When the meter shows its PIN, select **Scan for Meter** on the iPhone.
-4. Select your meter. If several appear, use **Scan Meter Label** when available to identify yours.
-5. When iOS asks, enter the PIN displayed on the meter.
+You only have to do this once. The buttons on the meter are a little complicated, so go slowly.
+
+**On the meter:**
+
+1. Hold **S** until you see `SET`.
+2. Press the **right arrow** until you see `YES`, then press **S**.
+3. When you see `BT`, press the **right arrow** until you see `PAIR`, then press **S**.
+4. The meter will show a PIN.
+
+**On the iPhone:**
+
+1. Open **Devices > + > Glucose Meters > CareSens Dual**.
+2. Select **Scan for Meter**.
+3. Select your meter. If there is more than one, select **Scan Meter Label** and scan the square code on the back of your meter.
+4. When iOS asks you, enter the PIN.
+
+!!! tip
+    Check the date and time of the meter before you import anything. xDrip4iOS uses the time of the meter, so if it is wrong, the results will be in the wrong place.
 
 ## Import readings
 
-After pairing, open the meter in **Devices**. When **Review Meter History** appears, select the readings you want to keep and tap **Import**. Choose **Skip Existing Readings** if you only want to import readings you take from now on.
+The first time, you will see **Review Meter History** with the results that are already in the meter. Select the ones that you want to keep and then **Import**. If you don't want any of them, select **Skip Existing Readings**.
 
-After the history review, new readings can sync when you eject the test strip while xDrip4iOS is open. To start a manual sync, select **Sync Now** in the meter's device screen and hold the meter's right arrow until it shows `bT SEnd`.
+After that, it is automatic. Keep xDrip4iOS **open** on the screen, do your test and take out the strip. The result is sent straight away.
 
-Glucose results appear as **Blood Glucose Check** entries. Ketone results appear as **Ketones** and stay in local treatment history. Your CGM or follower service continues to supply the glucose shown on **Home**.
+If the app wasn't open, you can do it later:
 
-If a reading is missing, check **Last Sync** and any meter clock message on the device screen. Confirm the result and timestamp in **Treatments**.
+1. Open the meter in **Devices** and select **Sync Now**.
+2. Hold the **right arrow** on the meter until you see `bT SEnd`.
+
+## Where can I see the results?
+
+Open **Treatments**. Your blood glucose is shown as **Blood Glucose Check** and your ketones as **Ketones**.
+
+The ketones are **not** sent to Nightscout. They stay on your iPhone.
+
+Importing a blood glucose check does **not** calibrate your sensor.
+
+!!! warning
+    If you have high ketones, follow the plan of your diabetes team. xDrip4iOS only stores the value and it will not give you an alarm.
+
+## If a reading is missing
+
+- Is Bluetooth switched on and allowed for xDrip4iOS?
+- Is the meter close to the iPhone?
+- Is there a message about the clock of the meter in the device screen?
+- Look at **Last Sync** and try **Sync Now** again.
+
+If you remove the meter from **Devices**, the results that you have already imported stay in **Treatments**.

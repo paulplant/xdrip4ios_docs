@@ -1,15 +1,20 @@
 # Troubleshooting
 
-The **Troubleshooting** section in Settings contains **Activity Log**.
+In this section of **Settings**, you will find the **Activity Log**. It is a list of everything important that the app has done in the last 24 hours, such as the readings, the connections and the alarms.
 
-Activity Log keeps a clear history of important app activity from the previous 24 hours. Use it to check recent connections, readings, follower updates, sensor actions, calibrations, alarms, services, and settings changes.
+Open it when you ask yourself something like:
 
-Open **Settings > Troubleshooting > Activity Log**. You can search the on-screen list, copy the complete report, or share it with the person helping you. See [Activity Log](../troubleshoot/activityLog.md).
+- Why didn't my alarm sound last night?
+- When did my sensor disconnect?
+- Has the app been running all night?
 
 ![Activity Log filtered to show app starts](../img/screenshots/ios/activity-log-filtered.png)
 
-*This example is filtered to **App started**. Search for a connection, service, or setting to narrow the list to the events you need.*
+You can search in the list, copy it or send it to the person who is helping you. See [Activity Log](../troubleshoot/activityLog.md) for all of the details.
 
-If the Activity Log is not enough, see [Troubleshooting](../troubleshoot/index.md) for connection, background operation, follower, and reporting help.
+!!! tip
+    It only keeps **24 hours**. If something goes wrong, open it on the same day.
 
-**Issue Report** is a separate developer tool under **Advanced Settings**. Use it only when an xDrip4iOS developer asks for it.
+If you have a problem and you don't know where to start, go to the [Troubleshooting index](../troubleshoot/index.md).
+
+You might also hear about an **Issue Report**. This is something different, with much more technical and private information. Only send one if a developer asks you to.

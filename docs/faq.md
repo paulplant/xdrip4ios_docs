@@ -1,77 +1,145 @@
 # Frequently asked questions
 
-## Can Apple Watch connect directly to my CGM without the iPhone?
+## The app
 
-Yes, for supported Dexcom G6, Anubis, and G7-family devices using **Direct to Watch**. The iPhone and Watch need separate Bluetooth slots, and the setup must be completed on the iPhone first.
+### Is xDrip4iOS free?
 
-You can also [switch compatible Libre sensors between iPhone and Watch](display/directToWatch.md#switch-a-libre-sensor-between-iphone-and-watch). Switch collection to the Watch before leaving the iPhone behind.
+Yes, and it always will be. It is made by volunteers. You might have to pay Apple for a developer account if you build it yourself. See [Install xDrip4iOS](install/install.md).
 
-Without Direct to Watch, the xDrip4iOS Watch app and complications display data supplied by the paired iPhone. See [Direct to Watch](display/directToWatch.md).
+### Why isn't it in the App Store?
 
-## Why does TestFlight say that the build will expire?
+It is an open-source community project that is not approved as a medical device. This is why you have to install it with TestFlight or build it yourself.
 
-All TestFlight builds expire after Apple's displayed test period. The publisher must upload a newer build. Enable TestFlight automatic updates and contact the publisher before expiry.
+### Is it a medical device?
 
-## Can I use Libre 3 directly by Bluetooth?
+**No.** It doesn't replace the approved app of your sensor, your blood glucose meter or your diabetes team. You use it at your own risk.
 
-Yes. xDrip4iOS can start a compatible Libre 3 or Libre 3 Plus sensor directly, reconnect an active sensor with its Receiver ID, or use the experimental import from the original app. See [Libre 3 and Libre 3 Plus](connect/libre3.md).
+### Is there a version for Android?
 
-## Can I use xDrip4iOS with CamAPS?
+No. There is an app for Android called **xDrip+**, but it is a different project and these instructions are not valid for it.
 
-Yes, when CamAPS uses a supported Dexcom sensor. Select **Coexistence Mode** for Dexcom G6 or G7. CamAPS controls the sensor connection and must remain running in the background.
+### Does it send my data to anybody?
 
-No, when CamAPS uses Libre 2, Libre 2 Plus, Libre 3, or Libre 3 Plus. The Libre sensor connection used by CamAPS cannot also provide direct readings to xDrip4iOS. This is caused by the way the sensor connects to the iPhone. It is not a fault in either app. See [Using xDrip4iOS with CamAPS](connect/camAPS.md).
+No, unless you enable a service such as Nightscout. Your readings are stored on your iPhone.
 
-## Is Dexcom G5 still supported?
+### Why does TestFlight say that the build will expire?
 
-Yes. Dexcom G5 remains fully supported internally. It has been removed from the user-facing data source list and general documentation because it is now very obsolete. Existing users can continue to use it.
+Every TestFlight build stops working after **90 days**. This is a rule from Apple. Install the new build before this happens. See [Install with TestFlight](install/testflight.md).
 
-## Can I add a Dexcom G6 sensor that is already running?
+### Can I delete the app and install it again?
 
-Yes. Add the transmitter and select **Use Without Code** on the sensor code screen. Select **Continue** and confirm the warning. xDrip4iOS reads the existing sensor session from the transmitter and does not start a new session or restart the warm-up.
+You can, but you will **lose all of your data**. Create a [backup](use/dataManagement.md) first.
 
-## Can xDrip4iOS scan a Dexcom G6 sensor code?
+## My sensor
 
-Yes. When starting a new G6 sensor, select **Scan with Camera** or **Choose Photo** on the sensor code screen. xDrip4iOS fills in the four-digit code and can save the lot number and sensor serial number from the label. Label scanning is optional and is not needed when the sensor session is already running.
+### Which sensors can I use?
 
-## Can xDrip4iOS and the Dexcom app both receive G6 readings?
+See the list of [compatible sensors](index.md#compatible-sensors).
 
-Yes. Select **Coexistence Mode** when the Dexcom app or CamAPS controls the transmitter connection, and keep that app running in the background. If xDrip4iOS connects directly, select **Primary Mode** and normally use `Slot 2: Mobile App (Default)`. Other channels are available for specific multi-device setups. See [Dexcom G6 and ONE](connect/dexcomG5G6One.md).
+### Will I lose days if I connect a sensor that is already running?
 
-## Can xDrip4iOS connect directly to G7, ONE+, or Stelo?
+No. It isn't restarted and there is no new warm-up. See [Add a direct CGM device](connect/cgm.md).
 
-Yes. Select **Primary Mode** and provide the four-digit pairing code from the current applicator. Another app must not use the same Dexcom connection.
+### Can I use the Dexcom app at the same time?
 
-Select **Coexistence Mode** instead when the Dexcom app, CamAPS, or another compatible app controls the sensor. Keep that app running in the background and receiving current readings.
+Yes, with a G6, ONE, G7, ONE+ or Stelo. Choose **Coexistence Mode** and leave the Dexcom app running. See [Dexcom G6 and ONE](connect/dexcomG5G6One.md) or [Dexcom G7, ONE+ and Stelo](connect/dexcomG7OnePlusStelo.md).
 
-## What is a Follower Heartbeat device?
+### Can I use the Libre app at the same time?
 
-It is a Bluetooth device that helps xDrip4iOS check an online follower source in the background. It does not send glucose readings to xDrip4iOS. The glucose still comes from Nightscout, LibreLinkUp, Dexcom Share, Shared Calendar, CareLink, or Medtrum EasyView.
+Not for the readings in real time. A Libre sensor can only be connected to one app by Bluetooth. If you want to keep the Libre app, use xDrip4iOS as a [LibreLinkUp follower](connect/libreLinkUp.md).
 
-## Can I connect a Medtronic, Eversense, GlucoMen, or Dexcom G4 directly?
+### Can I use it with CamAPS?
 
-No direct choice for these systems exists in xDrip4iOS. A system can still be viewable through a supported follower service. Supported Medtronic readings can be received through CareLink when they are available to the CareLink account.
+With a Dexcom sensor, **yes**. With a Libre, **no**. See [Using xDrip4iOS with CamAPS](connect/camAPS.md).
 
-## Why is the widget or Watch value older than Home?
+### Can I use a Medtronic, Eversense, GlucoMen or Dexcom G4?
 
-Widgets and Apple Watch update separately from the main app. Open xDrip4iOS and confirm that **Home** has a current value. Compare the reading time shown on the widget or Watch.
+You can't connect to them directly. With Medtronic, you can follow [CareLink](connect/careLink.md). The others only work if their readings are already in Nightscout.
 
-## Can I calibrate every sensor?
+### Why does my Dexcom always say Waiting?
 
-No. The calibration control appears only when the current CGM supports user calibration. Factory-calibrated systems can hide or reject it.
+This is normal. It only connects for a few seconds every 5 minutes to save its battery. If the reading on **Home** is recent, everything is fine.
 
-## How can I create a report for my healthcare professional?
+### Do I need to calibrate?
 
-Open **Statistics** and select **Generate Report** at the top of the screen. Select the report period, paper size, language, and optional password, then generate the PDF. See [Statistics](use/statistics.md).
+Most people don't. See [When calibration is available](use/sensor.md#when-calibration-is-available).
 
-## Does deleting a Bluetooth device stop the physical sensor?
+### Why is the value different from my meter?
 
-No. It only removes the Bluetooth device from xDrip4iOS. Use **Sensor** or the manufacturer's app to start or stop a sensor.
+A small difference is normal, especially when your glucose is changing quickly. See [Is my sensor wrong?](troubleshoot/index.md#is-my-sensor-wrong)
 
-## How do I move my settings and history to another device?
+### Does my sensor stop if I delete it from Devices?
 
-Open **Settings**, scroll to **Data Management**, and select **Create Backup**. Include the required settings, readings, and treatments. Enable encryption if the backup should include account details. Save the backup file, then open it on the new iPhone or iPad, or use **Restore Backup**. See [Data Management](use/dataManagement.md) before selecting the restore options.
+No. It is only removed from the app.
 
-## Is xDrip4iOS a medical device?
+### Can I make my sensor last for longer?
 
-No. It is an open-source project and does not replace the approved CGM display, an approved meter, manufacturer instructions, or professional medical advice.
+No. xDrip4iOS can't change how long a sensor works. The only exception is the [Anubis](connect/dexcomG5G6One.md#anubis-g6-transmitters) transmitter, which is a modified Dexcom G6 transmitter.
+
+## Alarms
+
+### Will the alarms sound if my iPhone is in silent mode?
+
+Not by default. You have to enable **Override Mute** in the Alarm Type. See [Hear your alarms during the night](use/alertsAndNotifications.md#hear-your-alarms-during-the-night).
+
+### Why didn't my alarm sound?
+
+There are several possible reasons. The most common ones are that it was snoozed, that there were no readings or that the iPhone was in silent mode. See [Alarms and background operation](troubleshoot/background.md).
+
+### Can I use different alarms for the day and the night?
+
+Yes. Each alarm can have different values and sounds for different hours. See [Alerts and Notifications](use/alertsAndNotifications.md).
+
+### Do I have to keep the app open?
+
+No, it works in the background. But **don't swipe it away**, because it will stop completely.
+
+## Following another person
+
+### Can several people follow the same person?
+
+Yes. With Nightscout there is no limit in xDrip4iOS. With the other services, it depends on their rules.
+
+### Do I need Nightscout?
+
+No. You can also use LibreLinkUp, Dexcom Share, CareLink, Medtrum EasyView or a [Shared Calendar](connect/sharedCalendar.md).
+
+### Why does it use more battery than on the other phone?
+
+Because the app must be kept awake to check for new readings. See [Background updates](connect/follower.md#background-updates).
+
+### What is a Follower Heartbeat device?
+
+It is a Bluetooth device that is close to **your** iPhone and that helps to keep the app awake. It doesn't provide any readings. See [Follower Heartbeat devices](connect/followerHeartbeat.md).
+
+## Apple Watch and widgets
+
+### Can I leave my iPhone at home?
+
+Yes, with some sensors. See [Direct to Watch](display/directToWatch.md).
+
+### Why is the value on my watch face old?
+
+Apple limits how often an app can update the watch face. Tap on it to open the Watch app and see the newest value. See [Why complication updates can be delayed](display/appleWatch.md#why-complication-updates-can-be-delayed).
+
+### Why does the Live Activity disappear?
+
+Apple stops it after about 8 hours. Open xDrip4iOS from time to time to renew it. See [Widgets and Live Activities](display/widgetsLiveActivities.md#why-does-it-disappear).
+
+### Can I use a Garmin or a Fitbit?
+
+Not directly, but there are other ways. See [Other smartwatches](display/otherSmartwatches.md).
+
+## My data
+
+### How do I move to a new iPhone?
+
+Create a backup on the old one and restore it on the new one. Then connect your sensor again. Follow the steps in [Move to a new iPhone](use/dataManagement.md#move-to-a-new-iphone).
+
+### How can I create a report for my doctor?
+
+Open **Statistics** and select **Generate Report**. See [Create a PDF report](use/statistics.md#create-a-pdf-report).
+
+### Why do I only have 90 days of history?
+
+This is the default, so that the app runs quickly. You can keep up to 365 days. See [Data Retention](use/dataManagement.md#data-retention).

@@ -1,26 +1,37 @@
 # Install with TestFlight
 
-Use these steps after a trusted publisher sends you a TestFlight invitation or public link.
+Use this page if somebody has invited you to install their build of xDrip4iOS. If nobody has invited you, go back to [Install xDrip4iOS](install.md), as there is no open public TestFlight.
 
-1. Install Apple's TestFlight app from the App Store.
-2. Open the invitation on the iPhone or iPad that will run xDrip4iOS.
-3. Accept the invitation.
-4. Select **Install** for xDrip4iOS.
-5. Open xDrip4iOS and complete [First-time setup](../getting-started/firstSetup.md).
+## Install the app
 
-After installation, check that the app opens and shows the expected publisher's build in TestFlight. Then confirm a current reading on **Home** after configuring the data source.
+1. Install the **TestFlight** app from the App Store. It is made by Apple and it is free.
+2. On the same iPhone or iPad, open the invitation e-mail or link that you received.
+3. Select **Accept**.
+4. Select **Install**.
+5. Open xDrip4iOS and continue with [Start here](../getting-started/index.md).
 
-## Build expiry
+## Every build stops working after 90 days
 
-Apple TestFlight builds expire after the period shown in TestFlight. Install a newer build before the current one expires. The publisher must upload a replacement. xDrip4iOS cannot extend its own TestFlight expiry.
+This is a limit from Apple and we can't change it. You can see how many days are left in the TestFlight app.
 
-## Updates
+!!! warning
+    When a build expires, **the app will not open**. You will have no readings and no alarms. Always install the new build before this happens, and add a reminder to your calendar.
 
-Enable automatic updates for the app in TestFlight, or open TestFlight and select **Update** when a new build is available. Read any publisher notes before updating a custom build.
+The person who invited you has to upload a new build. If you have less than two weeks left and there isn't a new one, contact them.
 
-## If the invitation does not work
+## Update the app
 
-- Confirm that the link is opened with the invited Apple Account when the invitation is private.
-- Confirm that the testing group still has an available place.
-- Ask the publisher whether a current build is available.
-- Do not request invitations in a public issue tracker unless that publisher directs users there.
+Open TestFlight and select **Update**. You can also enable **Automatic Updates** there.
+
+Your settings and your readings are kept. After the update, open xDrip4iOS once and check that new readings are arriving.
+
+!!! warning
+    **Do not delete the app to update it.** If you do, you will lose all of your settings and history.
+
+## If the invitation doesn't work
+
+- Are you using the same Apple Account that was invited?
+- Has the group reached its limit? A personal TestFlight allows a maximum of 100 people.
+- Has the build expired? Ask the person who invited you.
+
+Please don't ask for invitations in GitHub.

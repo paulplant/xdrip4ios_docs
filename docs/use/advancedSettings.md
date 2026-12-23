@@ -1,44 +1,48 @@
 # Advanced Settings
 
-**Advanced Settings** contains specialised options that are not needed for normal use.
+**Most people never need to open this section.** These options are for very specific situations, or for when we ask you to change something to find a problem.
 
-Enable **Show Advanced** to reveal the additional options. They hide again automatically after a short period. Their saved values do not change when the rows are hidden.
+If you are not sure what an option does, please leave it as it is. If you change one, write down the old value first.
+
+## See the options
+
+Open **Settings > Advanced Settings** and enable **Show Advanced**. They will be hidden again after a short time, but your changes are kept.
 
 ![Advanced options shown in Settings](../img/screenshots/ios/advanced-settings-options.png)
 
-The switch values in this simulator example are not recommended defaults. Change an option only when its purpose is clear.
+*The values in this picture are only an example. Don't copy them.*
 
-**Share Issue Report** opens the developer reporting screen. **Use Debug Level** is in Advanced Settings beside **Share Issue Report**. Enable it only when requested. Do not share a report unless an xDrip4iOS developer asks for one.
+## Options that you might want to use
 
-For normal troubleshooting, use **Settings > Troubleshooting > Activity Log**. It contains clear recent events that can be copied or shared without including the private developer trace files used by an Issue Report.
+| Option | What it does | Default advice |
+| --- | --- | --- |
+| **Translate Documentation** | Opens this guide in the language of your app | Leave it on. Turn it off if you prefer to read it in English. |
+| **StandBy Big Numbers** | Shows the glucose as large as possible in [StandBy](../display/widgetsLiveActivities.md#standby) | Turn it on if you use your iPhone as a clock at night |
+| **StandBy Night Mode** | Allows a version with high contrast in the dark | The same |
+| **Frequent Nightscout Uploads** | Sends all of the readings to Nightscout, instead of one every 5 minutes | Leave it off |
+| **Frequent HealthKit Writes** | The same, for Apple Health | Leave it off |
+| **CAGE Max Hours** | How many hours you can use a cannula before it is shown as old. Enter `0` to go back to the default of 72 hours. | Change it if you use yours for longer |
 
-## Documentation and display
+*CAGE* is the age of the cannula, which is the small tube of your insulin pump.
 
-- **Translate Documentation** opens online help in the app language when a translation is available. English opens the original documentation.
-- **StandBy Night Mode** allows the high-contrast night layout in StandBy.
-- **StandBy Big Numbers** forces the large-number StandBy layout.
+The two **Frequent** options only make a difference with a sensor that sends a reading every minute. They use more space and more battery.
 
-## Frequent readings
+## Options for when we ask you to change them
 
-Some sources can provide readings more often than every five minutes.
+| Option | What it is for |
+| --- | --- |
+| **Libre 2 Gen 2 Credentials** | The file that is needed to connect to these sensors. See [Gen 2 credentials](../connect/libre2.md#gen-2-credentials). |
+| **Libre 3 Credentials** | The file that is needed to connect to a Libre 3. See [Libre 3 credentials](../connect/libre3.md#libre-3-credentials). |
+| **Fallback Download URL** | Another address to download these files from |
+| **Suppress Unlock Payload** | Only for a very special setup with another app and a Libre 2. If you turn it on by mistake, your Libre 2 can stop working. |
+| **LibreLinkUp version** | The version that the app uses to talk to LibreLinkUp. A wrong value can block your account. |
+| **CareLink version** | The same, for CareLink. A wrong value stops the readings. |
+| **NSLog** and **OSLog** | Technical information for developers. Leave them off. |
 
-- **Frequent Nightscout Uploads** allows those additional readings to be uploaded instead of limiting uploads to the normal five-minute interval.
-- **Frequent HealthKit Writes** allows the additional readings to be stored in Apple Health.
+## Share Issue Report
 
-Most users should leave both settings disabled. More frequent data increases storage, network use, and the chance of duplicate-looking entries in another service.
+This creates a report with a lot of technical information for the developers. It can include private data, so only send it if a developer asks you to. See [Detailed Issue Reports](../troubleshoot/reportingIssues.md#detailed-issue-reports).
 
-## Connection and account options
+Leave **Use Debug Level** off unless we ask you to turn it on.
 
-- **Suppress Unlock Payload** changes the Libre 2 direct connection for a specialised parallel-app setup. Do not enable it during normal Libre 2 setup.
-- **Libre 3 Credentials** shows the downloaded connection credential versions used for Libre 3 and Libre 3 Plus setup. The current version downloads automatically before the first NFC scan. Select another version only when support asks you to do so.
-- **LibreLinkUp version** changes the version sent to the LibreLinkUp service. An incorrect value can cause login problems or an account restriction. Change it only when instructed.
-- **CareLink version** changes the app version used for CareLink requests. Enter the exact `0.0.0` value supplied by support. An incorrect value can stop CareLink downloads.
-- **CAGE Max Hours** changes when imported cannula information is shown as expired. Enter `0` to restore the default.
-
-## Logging
-
-**NSLog** and **OSLog** increase the diagnostic information produced by the app. Enable only the option requested for a problem report, reproduce the problem, then disable it again.
-
-OS-AID sharing has its own page under **Settings > Sharing and Services > OS-AID Share**. Its sharing options and warnings are explained in [OS-AID Share](../services/osAidShare.md).
-
-Change an advanced setting only when you understand its purpose or when a support instruction identifies the exact option. Record the previous value before changing it.
+For normal problems, use the [Activity Log](../troubleshoot/activityLog.md) instead.

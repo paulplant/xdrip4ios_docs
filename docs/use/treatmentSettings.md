@@ -1,67 +1,75 @@
 # Treatments
 
-Use **Treatment Settings** to choose how xDrip4iOS estimates insulin on board (IOB) and carbohydrates on board (COB) from recorded treatments. Open **Settings > General > Treatments** and review the available insulin and carbohydrate controls. Then check the values on Home.
+If you record your insulin and your carbs, xDrip4iOS can estimate how much of them is still working. In this page, we will go through the settings for this. You will find them in **Settings > General > Treatments**.
 
-These estimates are used only when the selected treatment source does not already provide the value. If a control says **Automatic**, the connected source owns that calculation and you cannot replace it here.
+If you want to know how to add a treatment, go to [Treatments](treatments.md).
+
+## What are IOB and COB?
+
+- **IOB** (Insulin On Board) is the insulin that you have injected and that is still lowering your glucose.
+- **COB** (Carbs On Board) are the carbs that you have eaten and that are still raising your glucose.
+
+Let's imagine that you injected 4 units one hour ago and you want to correct a high value. If you see an IOB of 2.8, it means that most of that insulin is still working, so you might not need as much as you think.
+
+!!! warning "This is only an estimate"
+    The app calculates it from what **you** have entered. If you forget to write down an injection, the IOB will be wrong. Never use it as the only reason to inject insulin.
 
 ![Treatment settings for local IOB and COB estimates](../img/screenshots/ios/treatment-settings.png)
 
 ## Insulin Type
 
-Select the rapid-acting insulin that best matches the bolus treatments recorded in xDrip4iOS:
+Choose the **fast** insulin that you use with your meals:
 
 - `NovoRapid`
-- `Fiasp`
-- `Lyumjev`.
+- `Fiasp`, which is faster
+- `Lyumjev`, which is the fastest of the three.
 
-The selected model estimates how much bolus insulin remains active. Changing it does not change recorded doses. Basal insulin and basal injections are not included in this IOB estimate.
+If yours isn't in the list, Humalog and Apidra work in a similar way to NovoRapid. Ask your diabetes team if you are not sure.
+
+Your slow insulin (basal) is not included in the IOB.
 
 ## Carb Duration
 
-Select how long recorded carbohydrates should remain active in the local estimate. The available choices are 2 to 8 hours.
+Choose how many hours your carbs normally take to be absorbed, from 2 to 8.
 
-- 2 or 3 hours uses a faster absorption estimate.
-- 4 to 6 hours uses a normal absorption estimate.
-- 7 or 8 hours uses a longer absorption estimate.
+| Hours | When to use it |
+| --- | --- |
+| 2 to 3 | You normally eat fast carbs |
+| 4 to 6 | Normal meals. This is a good place to start. |
+| 7 to 8 | Your digestion is slower, for example with some GLP-1 medication or gastroparesis |
 
-The longer choices may be useful when digestion is slower, including for some people who use GLP-1 medication. This setting changes an estimate. It does not measure actual absorption.
+It is the same for all of your meals. In real life, a juice is absorbed in minutes and a pizza can take many hours, so please understand that this is just an average.
 
 ## Treatment Thresholds
 
-Treatment thresholds reduce labels for very small treatments when the chart would otherwise become difficult to read.
+If you use an AID system, it can give you a lot of very small doses and the chart will be full of numbers. With these options, you can hide the numbers of the small ones:
 
-**Small Bolus** can show all insulin labels or hide labels below 0.5 or 1.0 units. This threshold also identifies small boluses in the Treatments list.
+- **Small Bolus**: hide the number if it is below 0.5 or 1.0 units.
+- **Small Carbs**: hide the number if it is below 5 or 10 grams.
 
-**Small Carbs** can show all carbohydrate labels or hide labels below 5 or 10 grams.
-
-Select **None** to show every treatment label. The treatments remain stored when a label is hidden.
+Only the number is hidden. The treatment is still there and it is still counted. Select **None** to see all of them.
 
 ## Treatment Scale
 
-**Treatment Scale** changes the relative size of insulin and carbohydrate markers on the chart.
+This changes the size of the treatments on the chart.
+
+- **Standard** is the best option for most people.
+- **Small Doses** makes it easier to see the difference between small amounts. This is useful for young children.
 
 ![Treatment Scale and the small-dose marker explanation](../img/screenshots/ios/treatment-settings-scale.png)
 
-- **Standard** uses the normal marker scale.
-- **Small Doses** makes differences between smaller treatments easier to see.
+## Why can't I change it?
 
-This changes only the marker display. It does not change treatment values, IOB, COB, or reports.
+If you see **Automatic**, the value is coming from your AID system or your pump, by Nightscout or CareLink. That system knows much more about your insulin than xDrip4iOS, so the app will not calculate its own value.
 
-## When the settings are automatic
+If that connection stops for some time, xDrip4iOS will **not** replace it with an estimate. This is done on purpose, so that you don't confuse the two.
 
-If Nightscout supplies IOB and COB from an AID system, both settings show **Automatic** and cannot be changed.
+With CareLink, you can still change **Carb Duration**, because CareLink doesn't provide the COB.
 
-If CareLink supplies IOB, **Insulin Type** is automatic. **Carb Duration** remains available so xDrip4iOS can estimate COB from recorded carbohydrate treatments.
+## Where can I see them?
 
-xDrip4iOS does not switch to a local estimate during a temporary outage from the selected online source. This avoids replacing an AID value with a different calculation.
+You will see them on **Home**. If you select a value that was calculated by the app, it will tell you that it is an estimate and which settings it used.
 
-## Where the values appear
+To see them as curves on the chart, enable **Therapy** and **IOB/COB Curves** in [Home Screen settings](homeScreen.md). They can also be shown in the [Live Activity](../display/widgetsLiveActivities.md).
 
-Available IOB and COB values appear in the compact therapy area on **Home**. Select a locally calculated value to see that it is an estimate and review the setting used.
-
-Enable **Therapy** and **IOB/COB Curves** under **Settings > General > Home Screen** to add the curves to the main chart.
-
-Live Activity settings have a separate **Show IOB/COB** option. It controls the Large Lock Screen layout and the CarPlay or Smart Stack Chart layout.
-
-!!! note
-    Local IOB and COB are estimates based on the treatments stored in xDrip4iOS and the current settings. They are not pump calculations, they are not sent to an AID system, and they are not added to the clinical report as AID history.
+The estimates are not sent to your AID system and they are not included in the PDF report.

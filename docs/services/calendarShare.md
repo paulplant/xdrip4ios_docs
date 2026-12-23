@@ -1,55 +1,56 @@
 # Calendar Share
 
-Calendar Share places glucose readings in a selected calendar. Another person can use the same shared calendar as a **Shared Calendar** follower in xDrip4iOS or Zukka.
+Calendar Share writes your glucose readings into a calendar on your iPhone. You can use it for two things:
 
-It works with all releases of the app, including xDrip4iOS and Zukka. For example, one person can use xDrip4iOS and the other can use Zukka. They only need access to the same shared calendar.
+- To let another person follow you **without any extra account or website**. They use xDrip4iOS as a [Shared Calendar follower](../connect/sharedCalendar.md).
+- To see your glucose on your Apple Watch with Apple's own **Calendar** complication. A *complication* is one of the small items on the watch face.
 
-Calendar Share can also provide glucose information for Apple's Calendar complication on Apple Watch.
+It works with all of the releases of the app, including xDrip4iOS and Zukka.
 
-## Prepare a shared calendar
+## Prepare a calendar
 
-Create a separate calendar in Apple's Calendar app and share it with each person who needs the readings. A shared iCloud calendar is recommended because it has been proven to be very reliable for this function. Each person must accept the calendar invitation before it can be selected in the app.
+!!! warning
+    Always create a **new** calendar just for this. Don't use your personal calendar, because it would fill up with glucose values and the people that you share it with would see your appointments.
 
-Do not use a calendar that contains personal appointments.
+1. Open Apple's **Calendar** app and select **Calendars** at the bottom of the screen.
+2. Select **Add Calendar** and give it a name, for example "Glucose". Choose your **iCloud** account.
+3. If you want somebody to follow you, share the calendar with them from the same screen.
+4. Ask them to accept the invitation.
 
-## Share readings from the source iPhone
+We would recommend iCloud because it is very reliable for this. If you only want to use the Watch complication, you don't have to share it with anybody.
+
+## Set it up
+
+1. Open **Settings > Sharing and Services > Calendar Share**.
+2. Enable **Calendar Share**.
+3. When iOS asks you, allow **Full Access** to your calendars.
+4. In **Calendar To Use**, choose the new calendar.
+5. In **Alias**, write the name of the person with the sensor. The followers will see it.
+6. Wait for a new reading and check that **Last Value** has changed.
 
 ![Calendar Share before it is enabled or a shared calendar is selected](../img/screenshots/ios/calendar-share-disabled.png)
 
-1. Open **Settings > Sharing and Services > Calendar Share**.
-2. Enable **Calendar Share** and allow Full Calendar access.
-3. Select **Calendar To Use** and choose the shared calendar.
-4. Enter an **Alias** to identify the person whose readings are being shared.
-5. Check **Share Status**, **Last Value**, and the timestamp.
+## Options
 
-The source iPhone can receive its readings from a direct CGM or another follower service. Calendar Share is not available when the same iPhone is using **Shared Calendar** as its follower source.
+| Option | What it does | What we recommend |
+| --- | --- | --- |
+| **Include History** | Adds the recent readings to each event, so that followers can fill a short gap | The shortest time that works well |
+| **Event Interval** | How often a new event is created | 5 minutes if somebody follows you |
+| The text of the event | You can include the trend, the change, the unit and a symbol for the range | Whatever you like. The preview shows you the result. |
 
-## Include recent readings
+## Use it on your Apple Watch
 
-**Include History** adds recent five-minute readings to each update. This helps follower phones fill missing readings after a short calendar sync or background update gap.
+Add Apple's **Calendar** complication to your watch face, and check in the Watch app that the new calendar is selected.
 
-Use the shortest history period that works reliably. A longer period adds more information to every calendar update.
+Apple decides when this complication is updated, so the value can be old. Always look at the time of the event. If you want to see the other options, go to [Apple Watch](../display/appleWatch.md).
 
-## Calendar event display
+## If it doesn't work
 
-The preview shows how the event appears in Calendar. You can include the trend, change, unit, and glucose-range indicator in the visible event title.
-
-**Event Interval** controls how often a new calendar event is created. Use a five-minute interval for normal follower updates. A longer interval also means that followers receive new values less often.
-
-## Follow the shared readings
-
-The receiving user selects `Shared Calendar` from **Data Source**, then selects **Status** to choose the shared calendar. See [Shared Calendar follower](../connect/sharedCalendar.md) for the complete setup.
-
-## Apple Watch Calendar complication
-
-Add Apple's Calendar complication to the watch face and make sure the selected calendar is visible on the Watch.
-
-This is an Apple complication, not an xDrip4iOS complication. Apple controls Calendar syncing and when the complication redraws, so its reading can be older than **Home** or the xDrip4iOS Watch app.
-
-## Calendar permission
-
-Full Calendar access is required. In iOS, open **Settings > Apps > xDrip4iOS > Calendars** and select **Full Access** if Calendar Share cannot be enabled. When using Zukka, select Zukka instead.
+- Does **Home** have a recent reading?
+- Does the app have **Full Access**? Check it in your iPhone **Settings > Apps > xDrip4iOS > Calendars**.
+- Do you follow somebody with **Shared Calendar** on this iPhone? In this case, you can't use Calendar Share at the same time.
+- **Do you use a Libre 2 from outside Europe?** In version 7.4.0, these readings are not sent to the calendar. See [Gen 2 differences](../connect/libre2.md#gen-2-differences).
 
 ## Privacy
 
-Calendar events can appear on shared devices, notifications, backups, and synced accounts. Share the calendar only with people who should see the glucose information.
+Everybody who can see the calendar can see your glucose. Your readings can also appear on your other devices, such as your Mac. To stop sharing with a person, remove them from the calendar in Apple's Calendar app.

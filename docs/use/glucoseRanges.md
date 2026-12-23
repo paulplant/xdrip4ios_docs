@@ -1,19 +1,31 @@
 # Glucose Ranges
 
-Use **Glucose Ranges** to choose the colour bands on the Home chart. Open **Settings > General > Glucose Ranges**, then set the five marks in this order:
+These values decide the **colours and lines of your chart** on **Home**. You will find them in **Settings > General > Glucose Ranges**.
 
-1. urgent high
-2. high
-3. target
-4. low
-5. urgent low.
-
-Enter values in the currently selected glucose unit. Return to Home to see the colour bands. If a value cannot be set as expected, check that the five marks remain in the order above.
+!!! important "These are not your alarms"
+    If you change a value here, your alarms do **not** change. They have their own values in [Alerts and Notifications](alertsAndNotifications.md).
 
 ![Glucose Ranges settings showing the five chart marks](../img/screenshots/ios/glucose-ranges-settings.png)
 
-*The Target Value can be disabled. This setting changes chart colours only, not alarm thresholds.*
+| Value | Default | What it is for |
+| --- | --- | --- |
+| Urgent high | 230 mg/dL (12.8 mmol/L) | Above this, the readings are red |
+| High | 180 mg/dL (10.0 mmol/L) | Above this, the readings are yellow |
+| Target | Off | An extra line on the chart, if you want to have a goal |
+| Low | 70 mg/dL (3.9 mmol/L) | Below this, the readings are yellow |
+| Urgent low | 50 mg/dL (2.8 mmol/L) | Below this, the readings are red |
 
-These marks control the main chart colours. From 7.3.0, the charts use the displayed mmol/L value when choosing the glucose-range colour. They do not change glucose readings or alert thresholds. Configure alerts separately under **Settings > Alerts and Notifications**.
+The values must be in this order, from the highest to the lowest.
 
-The detailed **Statistics** tab and PDF reports use standard clinical ranges. Their time-in-range percentages can therefore differ from Home when you choose personal ranges here. See [Statistics Settings](statisticsSettings.md) for the Home panel calculation.
+## Which values should I use?
+
+The default values of 70 and 180 mg/dL are the ones that most people use, so you can leave them like this. Ask your diabetes team if you have a different target, for example during pregnancy.
+
+It normally helps to use values that are similar to your alarms. If you have a High alarm at 200 but your chart turns yellow at 140, it can be confusing.
+
+## Do they change my statistics?
+
+It depends on where you look:
+
+- On **Home**, they are only used if you choose this in [Statistics settings](statisticsSettings.md).
+- In the **Statistics** tab and in the **PDF report**, no. These always use the standard values, so that your doctor can compare them.

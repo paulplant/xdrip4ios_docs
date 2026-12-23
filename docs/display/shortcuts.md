@@ -1,39 +1,51 @@
 # Siri, Shortcuts, and quick actions
 
-xDrip4iOS provides Siri and Shortcuts actions for the latest glucose and Speak Glucose. It also provides a Live Activity restart action and an app-icon quick action for spoken readings.
+You can ask Siri for your glucose and also use xDrip4iOS in Apple's **Shortcuts** app.
 
 ## Ask for the latest glucose
 
-Use Siri with a phrase such as `What is my glucose in xDrip4iOS?` The action reads the latest stored glucose, describes its trend, and can show a short chart.
+Say something like:
 
-If the latest stored reading is more than seven minutes old, the response includes its age. If it is more than thirty minutes old, the response says that no recent glucose value is available.
+> Hey Siri, what is my glucose in xDrip4iOS?
+
+Siri will tell you the last value and the trend. It also works when the iPhone is locked, or if you ask from your headphones or your car.
+
+If the reading is more than **7 minutes** old, Siri will tell you how old it is. If it is more than **30 minutes** old, Siri will say that there are no recent values.
+
+Say the name of the app, because if you don't, Siri could look for the answer somewhere else.
+
+!!! note
+    Anybody who is close to your iPhone can ask for your glucose, even if it is locked. If you don't want this, you can turn off Siri on the lock screen in your iPhone Settings.
 
 ## Use the Shortcuts app
 
-To add an action, open Apple's **Shortcuts** app, create or edit a shortcut, search for `xDrip4iOS`, and select the action you want. Run it once and check the response or the changed setting in xDrip4iOS. The available actions include:
+1. Open Apple's **Shortcuts** app.
+2. Create a new shortcut and search for **xDrip4iOS**.
+3. Choose the action.
 
-- **What's my glucose level**
-- **Enable Speak Readings**
-- **Disable Speak Readings**
-- **Restart Live Activity**.
+| Action | What it does |
+| --- | --- |
+| **What's my glucose level** | Tells you the last value |
+| **Enable Speak Readings** | Turns on [Speak Glucose](speakGlucose.md) |
+| **Disable Speak Readings** | Turns off Speak Glucose |
+| **Restart Live Activity** | Starts the [Live Activity](widgetsLiveActivities.md) again |
 
-The two speech actions change only the **Speak Glucose** main switch. They keep the language, interval, trend, delta, and daily schedule. They affect subsequent readings and do not immediately speak the current glucose value.
+### Some ideas for automations
 
-These separate enable and disable actions are suitable for personal automations because running the same action again does not reverse the intended state. The daily speech schedule still applies after speech is enabled.
+An automation runs a shortcut by itself when something happens. You can create one in the **Automation** tab of the Shortcuts app.
 
-You can use **Restart Live Activity** in a personal automation when iOS regularly ends a Live Activity. Frequent automation does not override iOS background or ActivityKit limits.
+- **In the car:** when CarPlay connects, run **Enable Speak Readings**. When it disconnects, run **Disable Speak Readings**.
+- **During the night:** every day at 23:00 and 06:00, run **Restart Live Activity**, so that it is still there when you wake up.
+- **When you exercise:** when you start a workout, run **Enable Speak Readings**.
 
-!!! info
-    A shortcut uses the latest reading stored by xDrip4iOS. It does not make the CGM or follower service produce a fresh reading. Check the age included in the response.
+Select **Run Immediately** when you create it. Otherwise, iOS will ask you every time.
+
+If you have a schedule in **Speak Glucose**, it is still used. If you enable the readings outside of those hours, you will not hear anything.
 
 ## App-icon quick action
 
-Press and hold the xDrip4iOS icon on the Home Screen. Tap **Speak readings** to turn speech on. When speech is already on, the menu offers **Stop speaking readings** instead.
+Hold your finger on the xDrip4iOS icon and select **Speak readings** or **Stop speaking readings**.
 
-![The xDrip4iO5 Home Screen quick-action menu with Speak readings available](../img/screenshots/ios/app-icon-quick-action-speak.png)
+![The xDrip4iOS Home Screen quick-action menu with Speak readings available](../img/screenshots/ios/app-icon-quick-action-speak.png)
 
-This quick action changes the **Speak Glucose** setting. It does not speak the current reading immediately.
-
-## Privacy and age
-
-The glucose shortcut is allowed while the device is locked so that Siri can answer. Consider who can hear or request the response. Always check the spoken or displayed reading age.
+This turns the option on or off. You will hear the next reading and not the one that you have now.

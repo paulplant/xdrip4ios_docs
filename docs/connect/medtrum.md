@@ -1,46 +1,55 @@
 # Medtrum Nano Pump
 
-xDrip4iOS connects to the Medtrum Nano Pump, which relays readings from the Medtrum TouchCare Nano CGM.
+If you use a Medtrum TouchCare Nano sensor together with a Medtrum Nano Pump, xDrip4iOS can receive the readings on the same iPhone.
 
-## Before you connect
+## How does it work?
 
-The Medtrum EasyPatch app controls the connection to the pump. Keep EasyPatch running in the background and confirm that it is receiving current CGM readings. xDrip4iOS cannot receive new readings when EasyPatch is not receiving them.
+The sensor sends its readings to the **pump**. The Medtrum **EasyPatch** app connects to the pump, and xDrip4iOS listens to the same readings.
 
-Do not force-close EasyPatch after xDrip4iOS connects. Both apps depend on the connection maintained by the Medtrum system.
+This means three things:
+
+- You must select the **Pump** in xDrip4iOS and not the sensor.
+- The EasyPatch app must always be **running and connected**.
+- If EasyPatch doesn't have a reading, xDrip4iOS won't have one either.
+
+xDrip4iOS only reads the glucose. It **can't** control your pump or change your insulin.
+
+If you don't have the pump, or if you want to follow somebody else, use [Medtrum EasyView](medtrumEasyView.md) instead.
 
 ## Connect
 
-1. In EasyPatch, confirm that the pump is connected and a current CGM reading is available.
-2. In xDrip4iOS, select Master mode. Open **Devices** and select **+ > CGM > Medtrum Nano Pump**. The device screen opens.
-3. Select **Scan** and keep the iPhone near the pump.
-4. Wait for a reading, then check its time on **Home**.
+1. Open **EasyPatch** and check that it is connected and that it has a recent reading. If **not**, fix this first.
+2. Leave EasyPatch running in the background. **Don't** swipe it away.
+3. In xDrip4iOS, check that **Master** is selected in **Settings > Data Source**.
+4. Open **Devices > + > CGM** and select **Medtrum Nano Pump**.
+5. On the device screen, select **Scan**.
+6. Wait for a few minutes and check that there is a new reading on **Home**.
 
 ![Medtrum Nano Pump device screen before scanning](../img/screenshots/ios/medtrum-nano-scan.png)
 
-The device is **Not Scanning** until you select **Scan**. **Waiting...** means no Bluetooth reading has arrived yet.
+## Starting, stopping and calibrating
 
-If xDrip4iOS receives no new reading, check EasyPatch first. The xDrip4iOS connection cannot supply a reading that EasyPatch has not received.
+You do all of this in the Medtrum app. xDrip4iOS will see the start time of the sensor by itself.
 
-Manual sensor start and stop are not offered for this direct source. Manage the physical sensor session through the Medtrum system.
+If your sensor is already running, connecting xDrip4iOS will not restart it.
 
-If the CGM session is already running, xDrip4iOS detects its start from the readings relayed by the pump. Adding the pump does not restart the sensor or change its session.
+## Alarms
 
-## Device information
+You can use all of the glucose alarms in xDrip4iOS. There is no battery alarm for this device, so use the one in EasyPatch.
 
-Select the Medtrum Nano Pump in **Devices** to check its connection and firmware information. **Read Success** shows how many of the expected readings arrived during the last 24 hours and which hours contain gaps.
-
-The connection shown in xDrip4iOS does not replace the EasyPatch status. EasyPatch must also remain connected to the pump and receive current readings.
+Keep the **pump alarms** of EasyPatch enabled. xDrip4iOS does not know if there is a problem with your pump.
 
 ## OS-AID sharing
 
-Glucose received directly through the Medtrum Nano Pump cannot be shared with an OS-AID app. **OS-AID Share** is shown as Disabled while this is the direct CGM source.
+You **can't** share the readings of this sensor with Loop, iAPS or Trio. xDrip4iOS blocks it because of concerns about the accuracy, and there is no way to change this.
 
-This does not affect normal glucose display in xDrip4iOS or optional uploads to other supported services.
+Everything else works in the normal way, including Nightscout.
 
 ## If readings stop
 
-First open EasyPatch and check whether it has a current reading and an active pump connection. xDrip4iOS cannot recover data that EasyPatch is not receiving.
+1. Open **EasyPatch**. Does it have a recent reading?
+2. If **not**, the problem is in the Medtrum system. Fix it there first.
+3. If **yes**, open xDrip4iOS and select the pump in **Devices** to check the connection.
+4. Leave both apps in the background and wait for 10 minutes.
 
-If EasyPatch is current, open the Medtrum Nano Pump in **Devices** and check its connection. Keep both apps in the background after reviewing them. Do not delete the device for a short gap.
-
-For cloud-based access to a Medtrum account instead, use [Medtrum EasyView follower](medtrumEasyView.md).
+Please don't delete the device because of a short gap. When you replace the pump or its base, you might need to add it again.

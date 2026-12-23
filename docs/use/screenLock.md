@@ -1,59 +1,59 @@
 # Screen Lock
 
-Screen Lock keeps xDrip4iOS awake when the glucose screen needs to remain visible.
+**Screen Lock** keeps the screen on so that you can always see your glucose. It is useful on a bedside table, in the kitchen or on your desk.
+
+!!! warning
+    This is **not** a security lock. It does not protect your iPhone and anybody can close it by touching the screen.
+
+There are two ways to use it:
+
+| | Clock Mode | Keep Home open |
+| --- | --- | --- |
+| How to start it | **Tap** the lock button | **Press and hold** the lock button |
+| Lock symbol | Filled, normal colour | Filled and red |
+| What you see | A large glucose value, a chart and a clock | The normal **Home** screen |
+| Can you use the screen? | No, touching it closes this mode | Yes, everything works as normal |
+
+The lock button is in the toolbar at the top of **Home**.
+
+!!! important
+    Keep your iPhone connected to a charger. The screen uses a lot of battery when it is always on.
 
 ## Clock Mode
 
-Quickly tap the lock button in the toolbar at the top of **Home** to enable Clock Mode. The lock symbol becomes filled but keeps its normal toolbar colour.
+In this mode, you will see the glucose value, how old it is, the change, a chart of the last 3 hours and the time. If you use an AID system, you will also see its status symbol. Everything else is hidden. An iPad in landscape shows 5 hours.
 
-Clock Mode changes **Home** into a simple current-status display:
+You can't move or zoom the chart in this mode. When you leave, your normal chart returns as you had it before.
 
-- The glucose value and clock use large, bold text.
-- The reading age and glucose change use larger text and scale down when more space is needed.
-- The current Loop, open-source AID, or CareLink status symbol appears beside the glucose change when it is available.
-- Other Home panels are hidden.
-- The main chart returns to the current time and hides treatment markers.
-- It temporarily uses a three-hour period, or five hours on iPad in landscape.
-- Drag, pinch, and double-tap chart gestures are disabled.
+**To leave Clock Mode**, touch the screen anywhere. If your iPhone is in landscape, turn it back to portrait first and then touch the screen. This stops you from closing it by accident.
 
-The temporary period does not replace the chart period saved in Settings. The saved period, treatment markers, and normal chart gestures return when Clock Mode ends.
+## Keep Home open
 
-In iPhone portrait and on iPad, touch anywhere on the locked display to leave Clock Mode. On iPhone in landscape, rotate back to portrait and then touch the display. This prevents an accidental touch from closing the landscape display.
-
-The touch-to-unlock area remains active when **Dimming** is set to **Disabled**, although it is transparent. Screen Lock also ends when a Home toolbar screen opens, another tab is selected, **Home** is left, or xDrip4iOS moves to the background.
-
-On iPhone in landscape, Clock Mode places the glucose reading and optional clock beside the chart. On iPad, portrait places the glucose reading, chart, and optional clock vertically. iPad landscape places the glucose reading and optional clock beside each other above the chart.
-
-## Keep the normal Home screen awake
-
-Press and hold the toolbar lock button to keep the screen awake without enabling Clock Mode. The normal Home layout remains visible and interactive. The lock symbol becomes filled and red to distinguish this mode from Clock Mode.
+Press and hold the lock button to keep the normal **Home** screen on.
 
 ![Home screen with the long-press screen lock active](../img/screenshots/ios/screen-lock-active.png)
 
-The screenshot shows the red lock indicator. This simulator has no CGM source connected, so the glucose area is empty. With a sensor connected, Home continues to show its current glucose information while the display stays awake.
+*The red lock tells you that the screen will stay on. In this example, there is no sensor connected.*
 
-Quickly tap the red lock button to return to normal screen behaviour. This mode also ends when a Home toolbar screen opens, another tab is selected, **Home** is left, or xDrip4iOS moves to the background.
+Tap the red lock when you have finished.
 
-## Configure the display
+## When does it stop?
 
-Open **Settings > General > Home Screen** and enable **Chart Rotation** to allow the iPhone Home screen to use its landscape chart.
+Both modes stop when you open another tab, another screen or another app. You will need to start it again when you come back.
 
-Then open **Screen Lock**:
+## Options
 
-- **Clock** adds the clock to Clock Mode.
-- **Dimming** selects Disabled, Dimmed, Dark, or Very Dark.
+Open **Settings > General > Home Screen > Screen Lock**.
+
+- **Clock** shows the time in **Clock Mode**.
+- **Dimming** makes the screen darker. You can choose **Disabled**, **Dimmed**, **Dark** or **Very Dark**. The last one is a good choice for a dark bedroom.
 
 ![Clock and dimming options in Screen Lock settings](../img/screenshots/ios/screen-lock-settings.png)
 
-The simulator has **Clock** enabled and **Dimming** set to **Disabled**. Your saved choices may differ.
-
 ![Dimming choices in Screen Lock settings](../img/screenshots/ios/screen-lock-dimming-options.png)
 
-Choosing a dimming level changes the locked Home screen appearance. **Disabled** keeps the screen bright while leaving the touch-to-unlock area active.
+If you want to use your iPhone in landscape, you must also enable **Chart Rotation** in [Home Screen](homeScreen.md).
 
-Screen Lock prevents the normal automatic display sleep while it is active. Keep the device connected to power during long use to avoid excessive battery drain.
+## Is this the same as StandBy?
 
-StandBy is a separate iOS display function. Its high-contrast and large-number choices are available in **Advanced Settings**.
-
-!!! warning
-    Clock Mode intercepts touches until it is cancelled. The normal-layout keep-awake mode remains interactive. Neither mode is an iPhone or iPad security lock, and neither mode protects access to other apps.
+No. StandBy is part of iOS and it starts when your iPhone is locked, charging and on its side. xDrip4iOS can show a widget there. See [Widgets and Live Activities](../display/widgetsLiveActivities.md).

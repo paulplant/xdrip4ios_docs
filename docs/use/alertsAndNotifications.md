@@ -1,150 +1,229 @@
 # Alerts and Notifications
 
-xDrip4iOS separates alarms from iOS notification display options.
+In this page, we will go through how to set up your alarms, choose how they sound and decide what you want to see in the xDrip4iOS notifications.
 
-To set up an alarm, first choose its **Alarm Type** (sound, vibration, and snooze behaviour), then add or edit the alarm that uses it. Test the result on the iPhone at a safe time.
+Most of the alarms are already enabled when you install the app. You should still check them before you rely on them, because the default values might not be right for you.
 
-![The Alarms settings page with alarm types, alarm schedule, health warnings, and volume tests](../img/screenshots/ios/alarm-settings.png)
+!!! warning
+    xDrip4iOS **cannot guarantee** that an alarm will sound. A closed app, a flat battery, a lost Bluetooth or internet connection, or an iPhone setting can all stop it. Always keep using the safety methods recommended for your CGM system.
 
-*Alarm behavior and notification appearance are separate settings. A notification preview does not prove that a future background alarm will be delivered.*
+## Before you start
 
-![Notifications settings with the Live Activity preview enabled](../img/screenshots/ios/notification-settings-live-activity.png)
+Firstly, make sure that iOS allows xDrip4iOS to send you notifications. In your iPhone **Settings**, open the xDrip4iOS entry, select **Notifications** and check that **Allow Notifications** is enabled. If it isn't, nothing that you change inside xDrip4iOS will help.
 
-*The preview uses sample values to show the layout. It is not a live glucose reading.*
+![iOS Notifications permission for xDrip4iOS, with Allow Notifications off](../img/screenshots/ios/ios-notifications-permission.png)
 
-## Alarm Types
+*In this example the permission is off, so no alarm can be shown.*
 
-An Alarm Type defines how an alarm behaves, including its sound and repetition. Create or edit Alarm Types before assigning them to scheduled alarms.
+## How alarms work
 
-An Alarm Type contains:
+There are two parts to every alarm:
 
-- **Enabled**, which makes the type available to its assigned alarms
-- **Name**, which identifies it in the alarm list
-- **Vibrate**
-- **Sound**, including no sound, the default iOS sound, or an included xDrip4iOS sound
-- **Override Mute**, which requests sound even when the mute switch is active
-- **Repeat Sound**, which repeats an eligible immediate alarm until it is acknowledged or snoozed
-- **Snooze Via Notification**
-- **Default Snooze Time**.
+- the **Alarm** decides **when** you are warned. For example, when your glucose is below 70 mg/dL.
+- the **Alarm Type** decides **how** you are warned. For example, with a loud sound that repeats until you answer it.
 
-The editor groups these choices under **Sound** and **Snooze**. Select **Preview Alert** to play or pause the current sound and vibration choices. Selecting a sound in the picker also plays a short preview.
+You can use the same Alarm Type for many alarms.
 
-![The default Alarm Type editor with sound, vibration, mute, and snooze controls](../img/screenshots/ios/alarm-type-default.png)
+It is also useful to know the following:
 
-The **Repeat Sound** control remains visible for an enabled Alarm Type, but repetition only works when **Override Mute** is enabled and an xDrip4iOS sound is selected. While sound is repeating, vibration also repeats if **Vibrate** is enabled. Missed Reading, sensor expiry, and sensor or transmitter failure alerts play once even when their Alarm Type has Repeat Sound enabled.
-
-An Alarm Type cannot be deleted while an alarm still uses it. Disable it or assign a different type to those alarms first.
-
-!!! tip
-    Use **Preview Alert** before saving a new Alarm Type. This checks the selected sound and vibration on the current iPhone, but it does not test whether iOS will deliver a future alarm in the background.
-
-**Override Mute** still depends on iOS allowing the app and audio session to run. Test it on the device instead of assuming that it will always override every system state.
-
-Use the volume tests to compare xDrip4iOS sound playback with normal iOS notification playback. Test at a safe time and volume.
+- Glucose alarms are checked every time a new reading arrives. If there are no readings, there are no glucose alarms. This is why **Missed Readings** is so important.
+- Only **one** alarm is raised for each reading. If more than one alarm is due, the app uses this order: **Fast Drop**, **Very Low** or **Low**, **Fast Rise**, **Very High** or **High**, calibration reminder, transmitter battery, iPhone battery.
+- The same alarm is not raised again for at least 5 minutes.
+- A reading that arrives late, for example after you were out of range, does not raise an alarm for something that has already passed.
 
 ## Alarms
 
-Alarms can cover:
+You can find them in **Settings > Alerts and Notifications > Alarms**.
 
-- urgent low
-- low
-- high
-- urgent high
-- fast fall
-- fast rise
-- missed reading or disconnection
-- Not Looping, when compatible AID status is received from Nightscout
-- calibration reminder
-- transmitter battery, when supported
-- sensor or transmitter failure
-- sensor ending soon
-- expected sensor expiry
-- iPhone battery.
+![The Alarms settings page with alarm types, alarm schedule, health warnings, and volume tests](../img/screenshots/ios/alarm-settings.png)
 
-Each alarm has a start time, trigger value or rate where applicable, and Alarm Type. Add more than one alarm when different times of day need different behaviour. Disable an alarm instead of deleting it when you may need it later.
+These are the alarms and the values that they have when you first install the app:
 
-1. Open **Settings > Alerts and Notifications > Alarms**.
-2. Select the alarm you want to configure, or add another scheduled entry where supported.
-3. Set its time and threshold or rate, then choose an Alarm Type.
-4. Save the changes and check the schedule shown in the alarm list.
+| Alarm | You are warned when... | Default value | Enabled |
+| --- | --- | --- | --- |
+| **Very Low** | glucose is below the value | 50 mg/dL (2.8 mmol/L) | Yes |
+| **Low** | glucose is below the value | 70 mg/dL (3.9 mmol/L) | Yes |
+| **High** | glucose is above the value | 170 mg/dL (9.4 mmol/L) | Yes |
+| **Very High** | glucose is above the value | 250 mg/dL (13.9 mmol/L) | Yes |
+| **Fast Drop** | glucose falls by more than the value between two readings | 10 mg/dL (0.6 mmol/L), only when below 120 mg/dL (6.7 mmol/L) | Yes |
+| **Fast Rise** | glucose rises by more than the value between two readings | 10 mg/dL (0.6 mmol/L), only when above 160 mg/dL (8.9 mmol/L) | Yes |
+| **Missed Readings** | no new reading has arrived for this time | 30 minutes | Yes |
+| **Calibration Reminder** | your last calibration is older than this time | 24 hours | Yes |
+| **Transmitter Battery Low** | the battery is below the value | Depends on the device | Yes |
+| **Phone Battery Low** | the iPhone battery is below the value and it is not charging | 10% | Yes |
+| **Sensor/Transmitter Failure** | the sensor or transmitter reports that it has failed | No value | Yes |
+| **Not Looping** | your AID system has not completed a loop for this time | 30 minutes | **No** |
+| **Sensor Ending Soon** | the sensor is close to its expected end | 24 hours before | **No** |
+| **Expected Sensor Expiry** | the sensor reaches its expected end | No value | **No** |
+
+An AID system is an app or pump that adjusts insulin automatically, such as Loop, Trio or AndroidAPS.
+
+!!! important
+    The coloured lines on the chart are **not** your alarm values. They come from [Glucose Ranges](glucoseRanges.md). If you change one, the other does not change.
+
+### Change an alarm
+
+1. Open **Settings > Alerts and Notifications > Alarms** and select the alarm.
+2. Change the value and choose the **Alarm Type**.
+3. Go back. The app will ask if you want to **Save** or **Discard Changes**.
+4. Select **Save**.
+
+If you don't want an alarm, disable it. You can enable it again later and your values will still be there.
+
+### Use different values during the day and night
+
+Let's imagine that you want to be warned below 70 mg/dL during the day but only below 60 mg/dL at night. You can do this by adding a second entry to the same alarm.
+
+The first entry always starts at midnight. Each new entry has its own **Apply from** time, and it is used until the next one starts. After the last one, everything begins again at midnight.
 
 ![The default glucose alarm schedule](../img/screenshots/ios/alarm-schedule.png)
 
-Use the control labels shown for that alarm. Event-based alarms have fewer fields and do not use a daily schedule.
+If you disable an alarm, you disable all of its entries. If you delete one of the later entries, only that part of the day is removed.
 
-The first alarm in a scheduled group begins at midnight. Add another alarm to change the threshold or Alarm Type later in the day. Each added alarm applies from its start time until the next alarm in that group begins.
+**Sensor/Transmitter Failure**, **Sensor Ending Soon** and **Expected Sensor Expiry** are about something that happens once, so you can't give them different values during the day.
 
-Some alarms are event-based and do not use a daily schedule. They have one all-day entry and show only the controls that apply to that event.
+### Missed Readings
 
-Disabling an alarm disables the complete alarm group. Deleting a later scheduled entry removes only that part of the schedule.
+This alarm warns you when your readings stop. Without it, a disconnected sensor could look like a quiet night.
 
-The low iPhone battery alarm is not shown while the iPhone is charging.
+Please keep it enabled. If you use Follower mode, it will only work if **Keep-alive** is **not** set to **Disabled**. See [Background updates](../connect/follower.md#background-updates).
+
+### Transmitter battery
+
+Each family of devices measures its battery in a different way, so there is a separate value for each one. The app shows you which one you are changing, such as **(G6)** or **(G7)**.
+
+| Device | Default value |
+| --- | --- |
+| Dexcom G6 and ONE | 270 (the voltage B value of the transmitter) |
+| Dexcom G7, ONE+ and Stelo | 215 (the voltage B value of the sensor) |
+| MiaoMiao and Bubble | 20% |
+
+For Dexcom, the app waits until the transmitter or sensor has been running for 6 hours before it uses this alarm.
+
+There is **no** battery alarm for Libre 2 Gen 2, Libre 3 or Medtrum.
 
 ### Sensor expiry reminders
 
-**Sensor Ending Soon** sends a reminder before the expected sensor expiry. Set **Hours before expiry** to a whole number from 1 to 48.
+These two reminders help you to avoid a surprise when your sensor finishes. Both of them are disabled when you install the app.
 
-**Expected Sensor Expiry** sends a reminder when the expected expiry time is reached.
+- **Sensor Ending Soon** warns you before the sensor is expected to finish. Set **Hours before expiry** to a whole number between 1 and 48.
+- **Expected Sensor Expiry** warns you when that time arrives.
 
-Both reminders are disabled by default. They work only when the current data source provides an expected sensor expiry. Assign an Alarm Type to each reminder and enable it when required. A sensor change, changed expiry time, or change to **Hours before expiry** updates the schedule. For example, extending **Maximum Sensor Days** for Anubis can schedule another reminder if the new reminder time is still ahead, even after the earlier reminder was sent.
-
-Dexcom G6 and G7-family devices use separate battery assessments. The alarm editor identifies the active setting as **Battery Low (G6)** or **Battery Low (G7)**. Changing one does not replace the saved threshold for the other family.
-
-When you go back after changing an alarm, xDrip4iOS asks whether to **Save** or **Discard Changes**. This prevents an accidental back gesture from losing the changes.
-
-**Large Snooze Screen** uses larger controls when an active alarm opens the snooze picker automatically. It is enabled by default. Disable it to use the standard-size picker. The normal Snooze screen opened from the Home toolbar is not changed. The same option is available under **Quick Show/Hide > Alerts and Speech**.
+They only work if xDrip4iOS knows when your sensor should finish. If you change your sensor, or you change **Maximum Sensor Days** for an Anubis transmitter, the app plans the reminders again for you.
 
 ### Not Looping
 
-The **Not Looping** alarm warns when a connected AID system has not reported a recent successful loop cycle. Set the number of minutes allowed since the last loop and assign an Alarm Type.
+This alarm is for people who use an AID system that sends its information to Nightscout. It warns you when the system has not completed a loop for the number of minutes that you choose.
 
-This alarm only works while Nightscout is enabled with a follow type that provides current device status. It does not warn when the Nightscout information itself is too old, because the app cannot then confirm the current state of the AID system. Use a **Missed Readings** alarm and the AID system's own safety alerts as well.
+You will need Nightscout to be enabled in xDrip4iOS and the **AID Type** set to your system. See [AID Type](../services/nightscout.md#aid-type).
 
-The **Not Looping** alarm is disabled by default.
+If the information in Nightscout is itself too old, **this alarm will not sound**, because xDrip4iOS can't know what your system is doing. Use **Missed Readings** and the alarms of your AID system as well.
+
+## Alarm Types
+
+Open **Settings > Alerts and Notifications > Alarms > Alarm Types** to change how your alarms sound and behave.
+
+![The default Alarm Type editor with sound, vibration, mute, and snooze controls](../img/screenshots/ios/alarm-type-default.png)
+
+| Option | What it does | Default |
+| --- | --- | --- |
+| **Enabled** | If you disable this, the alarms that use this type will **not** warn you | On |
+| **Name** | The name that you will see when you choose it for an alarm | |
+| **Vibrate** | The iPhone vibrates as well as playing the sound | On |
+| **Sound** | The normal iOS sound, one of the xDrip4iOS sounds, or no sound | iOS Sound |
+| **Override Mute** | Plays the sound even if your iPhone is in silent mode | **Off** |
+| **Repeat Sound** | Repeats the sound until you answer or snooze the alarm | Off |
+| **Allow Snooze Via Notification** | Lets you snooze from the notification without opening the app | On |
+| **Default Snooze Time** | The snooze time that is used by the notification and suggested in the app | 60 minutes |
+
+Select **Preview Alert** to hear your choices.
+
+You can't delete an Alarm Type if an alarm is still using it. Choose a different type for that alarm first.
+
+### Hear your alarms during the night
+
+This is very important. **Override Mute** is off by default. If your iPhone is in silent mode or a Focus such as Sleep is active, you might **not** hear your alarms.
+
+To make an alarm that will wake you up:
+
+1. Create a new Alarm Type, for example `Night`.
+2. Choose one of the xDrip4iOS sounds. Don't use the iOS sound.
+3. Enable **Override Mute**.
+4. Enable **Repeat Sound**.
+5. Choose this Alarm Type for your **Very Low** and **Low** alarms.
+
+**Repeat Sound** only works if **Override Mute** is enabled **and** you have chosen an xDrip4iOS sound.
+
+!!! warning
+    **Override Mute** and **Repeat Sound** do not work for **Missed Readings**, **Sensor Ending Soon** or **Expected Sensor Expiry**. These are planned in advance and are played by iOS, so they always follow the silent mode, Focus and volume of your iPhone. If you need to hear them, do not leave your iPhone in silent mode, and allow xDrip4iOS in the Focus that you use at night.
+
+### Test the volume
+
+At the bottom of **Alarms** you will find **Test Alarm Volume** with two tests:
+
+- **When Silent Mode is enabled** uses the volume of an Alarm Type that has **Override Mute** on.
+- **When Silent Mode is disabled** uses the volume of an Alarm Type that has **Override Mute** off. **Missed Readings** always uses this one.
+
+Please try both. The two volumes can be different, and you change them with the volume buttons whilst the test is playing.
+
+These tests only check the sound. They do not prove that an alarm will arrive when the app is in the background. To check that, leave your iPhone locked for a few hours and look at your notifications.
+
+## Large Snooze Screen
+
+When an alarm sounds and you open the app, the snooze screen uses very large buttons. If you prefer the normal size, disable **Large Snooze Screen**. See [Snooze](snooze.md#large-snooze-screen).
 
 ## Sensor health warnings
 
-xDrip4iOS can show a warning on **Home** when it detects prolonged sensor noise, an unchanged sensor signal, a temporary sensor issue, a sensor failure, or a transmitter failure. Select the warning to open the relevant Sensor or device screen. The warning can be dismissed after it has been reviewed.
+xDrip4iOS can detect when the signal of your sensor is behaving strangely. You will see a warning at the top of **Home** when it finds:
 
-**Sensor Health Warnings** under **Settings > Alerts and Notifications** controls optional iOS notifications for prolonged sensor noise, an unchanged signal, and temporary sensor issues. The warning on **Home** remains available when these notifications are disabled.
+- a lot of sensor noise for a long time
+- a signal that is flat and doesn't change
+- a temporary problem reported by the sensor
+- a sensor or transmitter that has failed.
 
-Sensor and transmitter failures use the separate **Sensor/Transmitter Failure** alarm. Configure its Alarm Type with the other alarms.
+Select the warning to see more information. When you have read it, you can close it.
+
+If you also want an iOS notification for the first three, enable **Sensor Health Warnings** in **Settings > Alerts and Notifications**. A failure uses the **Sensor/Transmitter Failure** alarm instead.
 
 ## Reading notifications
 
-Under **Settings > Alerts and Notifications > Notifications**, configure:
+Not everything has to be an alarm. xDrip4iOS can also show your normal readings on the lock screen or on the app icon. Open **Settings > Alerts and Notifications > Notifications**.
 
-- whether a glucose reading appears in notifications
-- the minimum notification interval
-- whether the Live Activity is enabled
-- Minimal, Normal, or Large Live Activity style
-- whether available IOB and COB are shown in supported Live Activity layouts
-- a preview of the selected Live Activity layout
-- CarPlay style and preview on iOS 26 or later
-- whether the app badge shows a reading
-- whether a badge value is multiplied by ten for mmol/L display compatibility.
+| Option | What it does |
+| --- | --- |
+| **Glucose Notifications** | Shows a notification with your glucose value |
+| **Notification Interval** | The minimum time between two of these notifications. It does **not** affect your alarms. |
+| **Live Activity** | Shows your glucose on the lock screen and in the Dynamic Island |
+| **App Badge** | Shows your glucose value on the app icon |
+| **App Badge x10** | For mmol/L users. An app icon can't show decimals, so 9.4 is shown as 94. |
 
-Live Activities are available in Master mode. In Follower mode, they are available only when **Keep-alive** is set to **Heartbeat** and a heartbeat device is connected.
+![Notifications settings with the Live Activity preview enabled](../img/screenshots/ios/notification-settings-live-activity.png)
 
-Disabling the Live Activity keeps the selected style. The same enable switch is available under **Quick Show/Hide** on Home.
+*The values in the preview are only examples. They are not your glucose.*
 
-When a Live Activity is enabled on iOS 26 or later, the **CarPlay** section provides **Chart** and **Basic** styles. **Chart** includes the recent glucose chart. **Basic** shows a larger glucose value without the chart. The selected style can also affect the Apple Watch Smart Stack because Apple uses the same compact Live Activity layout for both displays.
+There are three sizes of Live Activity: **Minimal**, **Normal** and **Large**. You can also choose to show IOB and COB if this information is available. IOB is the insulin that is still active in your body, and COB is the carbohydrates that you haven't absorbed yet.
+
+In Follower mode, Live Activities only work with a [heartbeat device](../connect/followerHeartbeat.md).
+
+If you have iOS 26 or later, you can also choose how the Live Activity looks in CarPlay. **Chart** shows a small chart. **Basic** shows a bigger glucose value without the chart. Apple uses the same design in the Smart Stack of the Apple Watch, so this will change too.
 
 ![The CarPlay chart style preview in Notifications settings](../img/screenshots/ios/notification-settings-carplay.png)
 
-*This preview also uses sample glucose, IOB, and COB values.*
+See [Widgets and Live Activities](../display/widgetsLiveActivities.md) for more information.
 
-Press and hold an eligible xDrip4iOS notification to open its expanded view. Glucose and relevant sensor alerts can show the current glucose, trend, delta, units, and a short chart. Other alerts use a text-only expanded view.
+!!! tip
+    Press and hold a glucose notification to see the value, the trend and a small chart without opening the app.
 
-The notification interval limits routine glucose notifications. It does not change the CGM reading interval or the schedule of configured alarms.
+## If an alarm doesn't sound
 
-## If an alarm is not heard
+Let's check the most common reasons, in this order:
 
-Check the alarm, Alarm Type, [iOS notification permission](../getting-started/permissions.md#notifications), iPhone volume, mute switch, Focus mode, connected audio devices, and reading age. See [Alarms and background operation](../troubleshoot/background.md).
+1. Is there a recent reading on **Home**? If **not**, fix the connection first. Without readings there are no glucose alarms.
+2. Is the alarm snoozed? Open [Snooze](snooze.md) and check.
+3. Is the alarm enabled, and is the value correct for this time of day?
+4. Is its **Alarm Type** enabled, and does it have a sound?
+5. Is your iPhone in silent mode, or is a Focus active? If **yes**, check **Override Mute**.
+6. Is the iPhone connected to headphones, a car or a speaker? The sound could be playing there.
+7. If you are a follower, is **Keep-alive** set to **Disabled**? If **yes**, change it.
 
-![iOS Notifications permission for xDrip4iO5, with Allow Notifications off](../img/screenshots/ios/ios-notifications-permission.png)
-
-This iOS permission is separate from the alarm and notification settings inside xDrip4iOS.
-
-!!! warning
-    xDrip4iOS cannot guarantee that an alarm will sound. iOS settings, a force-quit app, Bluetooth, internet access, and device power can delay or prevent alarms. Keep the safety methods recommended for your CGM system.
+If none of this helps, continue with [Alarms and background operation](../troubleshoot/background.md).

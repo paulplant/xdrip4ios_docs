@@ -1,43 +1,43 @@
 # Home Screen
 
-Use **Home Screen** settings to choose what appears on Home and how the main chart looks. Open **Settings > General > Home Screen**, change one control, then return to Home to check it. These controls change the display. They do not start or stop a sensor or delete treatments.
+Here you can choose what you want to see on **Home**. Open **Settings > General > Home Screen**.
 
 ![Home Screen settings for the main chart and therapy display](../img/screenshots/ios/home-screen-settings.png)
 
+These options only change what you see. They never stop your sensor, delete anything or change your alarms, so you can try them without any risk.
+
 ## Home Layout
 
-**Therapy Summary** shows or hides the pump panel and the therapy status area on Home. It is available when **Therapy** is enabled.
+| Option | What it does |
+| --- | --- |
+| **Therapy Summary** | Shows the pump and AID status on **Home**. You must enable **Therapy** first. |
+| **Mini-Chart** | Shows the small chart with the last 1 to 7 days |
+| **Statistics** | Shows time in range, average glucose and the other statistics |
+| **Sensor Lifetime** | **Elapsed** shows how long you have used the sensor. **Remaining** shows how long is left. The Apple Watch app will use the same option. |
 
-**Mini-Chart** shows or hides the longer history chart below the main chart. The range is selected directly from the mini-chart.
-
-**Statistics** shows or hides the compact statistics on Home.
-
-**Sensor Lifetime** selects **Elapsed** or **Remaining**. The same choice is used by the Apple Watch app. This changes the display only. It does not extend or stop the sensor.
+If you have a small iPhone, try hiding the **Mini-Chart** or the **Statistics**. The main chart will use the space.
 
 ## Chart
 
-**Time Range** selects a 3, 5, 8, 12, or 24-hour range. The same control is available under **Quick Show/Hide > Chart**. Pinching the chart changes the same saved range.
+| Option | What it does |
+| --- | --- |
+| **Time Range** | How many hours you see: 3, 5, 8, 12 or 24. The default is 5. You can also pinch the chart on **Home**. |
+| **Chart Rotation** | Shows the landscape chart when you turn the iPhone sideways |
+| **Original Values** | Shows your readings as they were before you applied [Glucose Adjustments](glucoseAdjustments.md) |
+| **Sensor Noise** | Adds shaded areas to the chart when the sensor signal was not stable |
 
-**Chart Rotation** allows the landscape chart when the iPhone is rotated.
-
-**Original Values** displays the original glucose values when [Glucose Adjustments](glucoseAdjustments.md) are active.
-
-**Sensor Noise** adds shaded noise bands when this information is available. The bands show how stable the sensor signal was. They do not show glucose accuracy.
-
-To review noise over a longer period, open [Sensor Noise History](sensor.md#sensor-noise). The Home switch only controls the chart bands.
+Sensor noise does not tell you if a reading is accurate. See [Sensor Noise](sensor.md#sensor-noise) for an explanation.
 
 ## Therapy
 
-**Therapy** is the main display switch for treatments, basal data, IOB, COB, pump information, and AID status on Home and the landscape chart. It does not delete treatments or stop IOB and COB calculations.
+| Option | What it does |
+| --- | --- |
+| **Therapy** | The main switch for treatments, basal, IOB, COB, pump and AID information. If this is off, none of them are shown on **Home**. |
+| **IOB/COB Curves** | Draws your insulin on board and carbs on board on the chart |
+| **Basal Position** | Shows the basal insulin of your pump at the **Top** or at the **Bottom** of the chart |
 
-**IOB/COB Curves** shows available insulin on board and carbohydrates on board curves. The values can come from a connected AID source or can be estimated from recorded treatments. This setting is available when **Therapy** is enabled.
-
-**Basal Position** selects **Top** or **Bottom** for temporary basal, scheduled basal, and automatic basal data. Basal injection markers stay with the other treatment markers.
-
-If local IOB or COB does not look as expected, review the [Treatment Settings](treatmentSettings.md) used for the estimate. These Home controls affect visibility, not the source calculation.
+IOB and COB can come from your AID system, or xDrip4iOS can estimate them from the treatments that you record. If the estimated values look wrong, check your [Treatments settings](treatmentSettings.md).
 
 ## Screen Lock
 
-Select **Screen Lock** to configure the Clock Mode clock and screen dimming. Follow [Screen Lock](screenLock.md) for how to enable it and what changes while it is active.
-
-See [Home](home.md) for chart gestures, landscape view, and the other Home sections.
+Select **Screen Lock** to choose if you want to see a clock and how dark the screen should be when you leave the app open. See [Screen Lock](screenLock.md).

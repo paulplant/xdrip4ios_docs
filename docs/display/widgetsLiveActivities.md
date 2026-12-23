@@ -1,81 +1,95 @@
 # Widgets and Live Activities
 
-xDrip4iOS can show glucose information in Home Screen widgets, Lock Screen widgets, StandBy, the Dynamic Island, and Live Activities where iOS supports them.
+You don't have to open xDrip4iOS every time that you want to see your glucose. In this page, we will go through the different ways to see it on the lock screen, the Home Screen of your iPhone and in the car.
+
+| | Widget | Live Activity |
+| --- | --- | --- |
+| Where you can see it | Home Screen, lock screen and StandBy | Lock screen, Dynamic Island, StandBy, CarPlay and the Smart Stack of the Watch |
+| How fast it is updated | iOS decides. It can be some minutes late. | With each new reading |
+| How long it lasts | Always | Up to about 8 hours, unless the app renews it |
+| Works for followers | Yes, if **Keep-alive** is enabled | Only with a **Heartbeat** |
+
+!!! warning
+    Both of them can show an old value if there is a problem. **Always check the time.** They are only a way of seeing your glucose and they don't replace your alarms.
 
 ## Add a widget
 
-1. Touch and hold an empty area of the iPhone Home Screen or Lock Screen.
-2. Select the widget add control.
-3. Search for xDrip4iOS.
-4. Select an available size or accessory style.
-5. Add the widget and place it where required.
+**On the Home Screen:**
 
-The project provides small, medium, and large system widgets plus circular and rectangular accessory widgets.
+1. Hold your finger on an empty place until the icons move.
+2. Select **Edit** and then **Add Widget**.
+3. Search for **xDrip4iOS**.
+4. Choose the size and select **Add Widget**.
+
+**On the lock screen:**
+
+1. Hold your finger on the lock screen and select **Customise**.
+2. Select **Lock Screen** and then the place for the widgets.
+3. Choose **xDrip4iOS**.
+
+If you are a follower and you see **Keep-alive Disabled** in the widget, the app isn't allowed to update it. Open **Settings > Data Source** and choose another option. See [Background updates](../connect/follower.md#background-updates).
 
 ## Live Activity
 
-To show glucose in a Live Activity:
+A Live Activity stays on your lock screen and changes with each new reading. If your iPhone has a Dynamic Island, you will also see it at the top of the screen.
 
-1. Open **Settings > Alerts and Notifications > Notifications** and enable **Live Activity**.
-2. Under **Style**, select Minimal, Normal, or Large.
-3. Check the layout preview, then return to Home and wait for a new reading.
-4. Check the reading time on the Lock Screen, Dynamic Island, or StandBy display supported by the device.
+1. Open **Settings > Alerts and Notifications > Notifications**.
+2. Enable **Live Activity**.
+3. Choose the **Style**: Minimal, Normal or Large.
+4. Go back to **Home** and wait for a new reading.
 
 ![Live Activity switch, style selection, and layout preview in Notifications settings](../img/screenshots/ios/notification-settings-live-activity.png)
 
-The preview shows the layout, not proof that iOS has started or refreshed a Live Activity.
+If you are a **Master**, it will work straight away. If you are a **Follower**, you need a [Heartbeat device](../connect/followerHeartbeat.md).
 
-Disabling the Live Activity keeps the selected style for the next time it is enabled. **Quick Show/Hide** on Home provides another Live Activity switch without changing the style.
+You can also turn it on and off from [Quick Show/Hide](../use/quickShowHide.md). With **IOB/COB**, you can include the active insulin and carbs in the Large style.
 
-When a Live Activity is enabled, the settings screen shows a preview of the selected layout. It uses the latest available information or example data when no current preview is available.
+### Why does it disappear?
 
-Live Activities are available in Master mode. In Follower mode, they require **Heartbeat** under **Settings > Data Source > Keep-alive** and a connected heartbeat device.
+Apple only lets a Live Activity run for about **8 hours**. After that, iOS stops it.
 
-!!! tip
-    If the Live Activity shows an old reading, compare its timestamp with **Home** first. Reopen xDrip4iOS if iOS has ended the activity. Changing the style does not create a new glucose reading.
+xDrip4iOS can start a new one, but only when you **open the app**. If you open it a few times per day, you will never notice this. It's a good idea to open it before you go to sleep.
 
-xDrip4iOS sends new readings to an active Live Activity when the app receives them, including during background updates. iOS controls when the update becomes visible and how long the Live Activity remains active. Reopen xDrip4iOS if iOS ends an activity or the displayed value becomes stale.
+If you rarely open the app, you can create an automation in Apple's **Shortcuts** app with the action **Restart Live Activity**. See [Siri, Shortcuts, and quick actions](shortcuts.md).
 
-Opening xDrip4iOS gives it a chance to renew a Live Activity that is nearing its limit. From 7.3.0, the current activity stays active and continues to get updates if iOS declines to start its replacement.
-
-Supported detailed Live Activity layouts can show a coloured sensor noise indicator when this information is available.
-
-Supported Live Activity layouts can also show the current Loop, CareLink pump, or CareLink SmartGuard state. The symbol and colour can indicate that the system is active, checking, suspended, disconnected, or has old data. xDrip4iOS only displays the state reported by the connected service.
-
-When IOB or COB is available, the Live Activity settings show **Show IOB/COB**. This controls the values in the Large Lock Screen layout and the CarPlay or Smart Stack **Chart** layout. These values can come from an AID source or can be estimated from recorded treatments.
+If it never appears, check that Live Activities are allowed in your iPhone Settings for xDrip4iOS.
 
 ## Sensor warm-up
 
-During sensor warm-up, supported Live Activity layouts show **Sensor warming up** and the expected completion time instead of a glucose value. This applies to the Lock Screen, Dynamic Island, CarPlay, and Apple Watch Smart Stack layouts.
+When you start a new sensor, the Live Activity shows **Sensor warming up** and the time when it will be ready.
 
-After Dexcom warm-up finishes, the Live Activity can show **Warm-up complete** and **Waiting for first reading…** until the first glucose value arrives. This short waiting period does not mean that another warm-up has started.
-
-The Shortcuts app also includes **Restart Live Activity**. You can use this action in a personal automation if you rarely open xDrip4iOS. The action requests a restart. It does not guarantee that iOS will keep the activity active.
+With a Dexcom, you can then see **Warm-up complete** and **Waiting for first reading…** for a few minutes. This is normal.
 
 ## CarPlay style
 
-On iOS 26 or later, a **CarPlay** section appears below the Live Activity settings when a Live Activity is enabled. Select **Style** and choose:
+If your iPhone has **iOS 26** or newer, you can see the Live Activity on the screen of your car. You don't need to install anything in the car.
 
-- **Chart** shows the current glucose, trend arrow, change, and recent glucose chart. It can also show current AID, IOB, and COB information when this is available. This is the default style.
-- **Basic** uses the available space for a larger glucose value, trend arrow, and change. It does not show a chart.
+Open **Settings > Alerts and Notifications > Notifications**. With the Live Activity enabled, you will see the **CarPlay** section with two options:
 
-The preview below the setting updates when the style is changed. It does not start a Live Activity or confirm that CarPlay is currently displaying one.
+- **Chart** shows the glucose, the trend and a small chart. This is the default.
+- **Basic** shows only the glucose and the trend, but much bigger.
 
 ![CarPlay style selection and preview in Notifications settings](../img/screenshots/ios/notification-settings-carplay.png)
 
-Apple uses this same compact Live Activity layout for CarPlay and the Apple Watch Smart Stack. Changing the CarPlay style can therefore change both displays.
+We would recommend **Basic** if you just want to have a quick look.
 
-CarPlay decides when and where a Live Activity is shown. The selected style changes its contents only.
+Apple uses the same design for the **Smart Stack** of the Apple Watch, so both of them will change.
+
+!!! warning
+    Keep your eyes on the road. If you don't feel well, stop the car in a safe place and check your glucose. You can also use [Speak Glucose](speakGlucose.md) to hear the values.
 
 ## StandBy
 
-StandBy uses the widget or Live Activity presentation selected by iOS. Advanced settings can allow high contrast or force large numbers. These options affect display only.
+When you charge your iPhone on its side, iOS can show the clock and your widgets in full screen. This is called **StandBy** and it's great for the bedside table.
 
-## Update timing
+There are two options for this in [Advanced Settings](../use/advancedSettings.md):
 
-Widgets and Live Activities do not create glucose readings. They display data received by the main app. Their update can lag behind the Home tab because iOS limits extension refreshes.
+- **StandBy Big Numbers** shows the glucose as large as possible.
+- **StandBy Night Mode** allows a version with high contrast for the night.
 
-In Follower mode, Home Screen widgets show **Keep-alive Disabled** when **Keep-alive** is **Disabled**. This warning replaces the glucose display so that an old value is not mistaken for a current reading. Open xDrip4iOS and select a background update method under **Settings > Data Source** to restore normal widget display.
+## If the value is old
 
-!!! warning
-    Check the timestamp. A widget can remain visible after the main app stops receiving data.
+1. Open xDrip4iOS and look at **Home**. If this value is also old, the problem isn't in the widget. See [No readings or disconnections](../troubleshoot/connectionProblems.md).
+2. If **Home** is recent, wait for the next reading.
+3. If a Live Activity doesn't change, turn it off and on again in **Quick Show/Hide**.
+4. If a widget never changes, remove it and add it again.

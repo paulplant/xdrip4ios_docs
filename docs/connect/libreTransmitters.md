@@ -1,51 +1,69 @@
 # Libre with MiaoMiao or Bubble
 
-MiaoMiao and Bubble-family devices read a compatible Libre sensor and relay its data to xDrip4iOS by Bluetooth.
+The MiaoMiao and the Bubble are small devices, called *transmitters*, that you attach on top of a Libre sensor. They scan the sensor for you and send the data to xDrip4iOS by Bluetooth.
+
+## Do I need one?
+
+| Your sensor | Do you need a transmitter? |
+| --- | --- |
+| Libre 1 | **Yes**, because this sensor doesn't have Bluetooth |
+| Libre 2 or Libre 2 Plus | **No**. You can [connect directly](libre2.md). |
+| Libre 3 or Libre 3 Plus | **No**. You can [connect directly](libre3.md). |
+
+!!! warning "Check the firmware before you buy"
+    Not every transmitter can read every sensor. It depends on the type and region of the sensor, and on the *firmware*, which is the software inside the transmitter. Ask the maker of the transmitter if it can read your exact sensor.
 
 ## Supported app choices
 
 - `MiaoMiao`
 - `Nano/Bubble/Bubble Mini`
 
-The attached transmitter does not make every Libre regional variant compatible. Compatibility depends on both the sensor and transmitter firmware.
-
 ## Connect
 
-1. Charge the transmitter and attach it to the active Libre sensor.
-2. In **Devices**, select **+ > CGM** and choose `MiaoMiao` or `Bubble/Mini/Nano`.
-3. On the device screen, select **Scan** and keep the iPhone close for more than one reading cycle if needed.
-4. Check the time of the first complete reading on **Home**.
+1. Start the sensor with the Libre app or a Libre reader, and check that it is working.
+2. Charge the transmitter completely.
+3. Attach it on top of the sensor. It must be flat and in the correct position.
+4. If you use another app with this transmitter, disable its Bluetooth permission in your iPhone Settings. Only one app can be connected.
+5. In xDrip4iOS, open **Devices > + > CGM** and select your transmitter.
+6. On the device screen, select **Scan**.
+7. Leave the iPhone next to you for 10 to 15 minutes.
+8. Check that there is a new reading on **Home**.
 
 ![MiaoMiao device screen before scanning](../img/screenshots/ios/miaomiao-scan.png)
 
-The device is **Not Scanning** until you select **Scan**. **Waiting...** means no Bluetooth reading has arrived yet. Bubble-family devices use the same scan control.
-
-The app can detect the attached sensor and its age. A transmitter can take more than one reading cycle to send all required sensor data.
-
-If the sensor session is already running, xDrip4iOS uses the session information supplied by the transmitter. It does not restart the physical sensor.
+If the sensor is already running, it will not be restarted.
 
 ## Device information
 
-Open the configured device in **Devices** to check the detected sensor type, sensor serial number, sensor status, transmitter battery, firmware, and hardware information. The available details depend on the transmitter and its firmware.
+Select the transmitter in **Devices** to see the type of sensor, its serial number and its status, together with the firmware and battery of the transmitter.
 
-The battery shown is the battery in the MiaoMiao or Bubble device. It is not the sensor battery. Charge the transmitter when its battery is low or when connections become unreliable.
+The **battery** is the one in the transmitter and not in the sensor. Set up a [Transmitter Battery Low](../use/alertsAndNotifications.md) alarm so that you don't forget to charge it. The default value is 20%.
 
-Select **Read Success** to review the percentage of expected readings received during the last 24 hours. Repeated gaps can indicate positioning, battery, distance, or transmitter firmware problems.
+When you charge it, you will not receive any readings, so do it when you are awake.
+
+## When you change the sensor
+
+Take the transmitter off the old sensor and attach it to the new one. You don't need to delete it from xDrip4iOS, because the app recognises the new sensor.
 
 ## Algorithm and Calibration Type
 
-In the **Devices** tab, select the configured MiaoMiao or Bubble device. Compatible devices show two settings:
+If your sensor allows it, you can choose how the glucose value is calculated:
 
-- **Algorithm Type** selects **Native Algorithm** or **xDrip Algorithm**.
-- **Calibration Type** selects **Standard** or **Multi-point** when the xDrip Algorithm is active.
+- **Native Algorithm** is automatic and you don't need to calibrate. Most people should use this.
+- **xDrip Algorithm** needs you to calibrate with a blood glucose meter. Read [When calibration is available](../use/sensor.md#when-calibration-is-available) first.
 
-These settings change how glucose values are calculated. They cannot repair a Bluetooth connection.
+With the **xDrip Algorithm**, you can also choose the **Calibration Type**. Leave it on **Standard**.
 
 !!! warning
-    Multi-point calibration is intended for experienced users. An incorrect calibration can produce unsafe values. Compare doubtful readings with an approved meter.
+    **Multi-point** calibration is only for advanced users. It can give dangerous results if it's not done correctly.
 
 ## If it does not connect
 
-Confirm that the transmitter is charged and firmly positioned over the sensor. Keep the iPhone close and wait for more than one reading cycle. Check that the selected app choice matches the transmitter family.
+- Is the transmitter charged? This is the most common reason.
+- Is it flat on top of the sensor? A small movement can be enough to stop it from reading the sensor.
+- Is another app connected to it?
+- Have you selected the correct type in xDrip4iOS?
 
-If the device connects but no sensor information appears, check that its firmware supports the attached Libre sensor. A transmitter can connect by Bluetooth even when it cannot read that sensor model.
+If it says that it is **connected** but there are no readings, the Bluetooth is working but the transmitter can't read the sensor. Check the position first and then check that its firmware is compatible with your sensor.
+
+If you see gaps in your readings, open [Read Success](../use/devices.md#percentage-of-readings-received).

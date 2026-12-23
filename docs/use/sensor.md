@@ -1,161 +1,172 @@
 # Sensor
 
-The **Sensor** screen shows the active sensor, available actions, and calibration information.
-
-Select the sensor button in the toolbar at the top of **Home**.
-
-When no transmitter is connected, the panel explains that a CGM transmitter is needed before sensor details and actions can appear.
+In this screen, you can see how long your sensor will last, start or stop it, and calibrate it. Select the sensor button at the top of **Home** to open it.
 
 ![Sensor panel when no CGM transmitter is connected](../img/screenshots/ios/sensor-no-transmitter.png)
 
-This is the empty state. After connecting a supported transmitter, the same panel can show sensor details, available actions, and calibration information.
+If you see this message, you don't have a sensor connected yet. See [Add a direct CGM device](../connect/cgm.md).
 
-## Sensor summary
+If you are a **follower**, you can't start, stop or calibrate the sensor from here. It must be done on the phone of the person who wears it.
 
-The summary can show the sensor family, start date, elapsed time, remaining time, expected lifetime, transmitter information, and expiry state. The exact fields depend on the configured device.
+## What can I do with my sensor?
 
-Dexcom G7-family sensors and the CGM used by the Medtrum Nano Pump do not show manual start or stop controls in xDrip4iOS. The available controls for Libre and Dexcom G6/ONE depend on the connected transmitter.
+| Sensor | Start and stop | Calibrate |
+| --- | --- | --- |
+| Dexcom G6 and ONE, in **Primary Mode** | Yes | Yes, but you don't need to if you use the code |
+| Dexcom G7, ONE+ and Stelo | No, it starts by itself | Only if the sensor allows it. Not recommended for a Stelo. |
+| Any Dexcom in **Coexistence Mode** | In the other app | See the page of your sensor |
+| Libre 2 | You start it with an NFC scan | Only with the **xDrip Algorithm** |
+| Libre 3 | You start it with an NFC scan | No |
+| MiaoMiao and Bubble | With the Libre app or reader | Only with the **xDrip Algorithm** |
+| Medtrum | In the Medtrum app | In the Medtrum app |
 
-When xDrip4iOS knows the expected expiry, optional **Sensor Ending Soon** and **Expected Sensor Expiry** reminders are available under **Settings > Alerts and Notifications > Alarms**. See [Alerts and Notifications](alertsAndNotifications.md#sensor-expiry-reminders).
+If you don't see a button, your sensor doesn't allow it.
 
 ## Start a sensor
 
-If **Start Sensor** is available:
+These steps are for a Dexcom G6 or ONE in **Primary Mode**. For the others, go to the page of [your sensor](../connect/cgm.md#device-specific-setup).
 
-1. Confirm that the physical sensor is inserted and the transmitter is ready.
+1. Put on the sensor and clip in the transmitter.
 2. Select **Start Sensor**.
-3. Enter the actual start time when requested.
-4. Enter or scan the printed sensor code when the transmitter requests one.
-5. Confirm the start.
+3. Enter the time when you put it on.
+4. Enter the four-digit code of the sensor or scan the label.
+5. Confirm.
+6. Wait for the warm-up, which takes 2 hours.
 
-Use only the code printed for the sensor. The transmitter can reject a wrong code or use it to calculate incorrect readings.
+!!! warning
+    Use the code from **this** sensor. If you use another one, the readings can be wrong.
 
-For a Dexcom G6 session, select **Use Without Code** when no sensor code is available. Check that **No code (0000)** is selected, then select **Continue**. If the transmitter has no active session, this starts a no-code session that requires calibrations after warm-up and periodically afterwards. xDrip4iOS shows a warning before this is confirmed.
+If the sensor is **already running**, don't start it again. Select **Use Without Code** and the app will find it. See [Connecting to a sensor session that is already running](../connect/dexcomG5G6One.md#connecting-to-a-sensor-session-that-is-already-running).
 
-If a Dexcom G6 sensor session is already running when the transmitter is added, select **Use Without Code**, then select **Continue** and confirm the warning. xDrip4iOS reads the existing session from the transmitter and does not start it again. See [Dexcom G6 and ONE](../connect/dexcomG5G6One.md#connecting-to-a-sensor-session-that-is-already-running).
-
-From 7.3.0, **Transmitter Expired** means xDrip4iOS has blocked a new session because the native G6-family transmitter has reached its expected end. Use a replacement transmitter. For Anubis, the alert suggests restarting the transmitter. See [Anubis G6 transmitters](../connect/dexcomG5G6One.md#anubis-g6-transmitters).
+If you see **Transmitter Expired**, the transmitter is too old to start a new sensor and you need another one.
 
 ### Scan a Dexcom G6 sensor label
 
-When starting a new Dexcom G6 sensor, the sensor code screen provides four choices:
+You have four options to enter the code:
 
-- Select **Scan with Camera** and place the Data Matrix on the sensor label inside the frame.
-- Select **Choose Photo** and choose a clear photo containing one sensor label.
-- Select **Manually Enter Code** and enter the four-digit code.
-- Select **Use Without Code** when no code is available or the session is already running.
+| Option | When to use it |
+| --- | --- |
+| **Scan with Camera** | You have the label in front of you. Point the camera at the small square code. |
+| **Choose Photo** | You took a photo of the label |
+| **Manually Enter Code** | You prefer to type the four numbers |
+| **Use Without Code** | You don't have the code, or the sensor is already running |
 
-A successful scan fills in the sensor code and shows the lot number and sensor serial number from the label. Check this information before selecting **Continue**. You can still enter the code manually if the label cannot be read.
+If you scan it, the app also saves the lot number and the serial number. You will need these if the sensor fails and you ask Dexcom for a new one.
 
-Scanning the label is optional. It is not needed when connecting to a G6 sensor session that is already running. Select **Use Without Code** for that process.
-
-### Stored Dexcom G6 sensor information
-
-When this information is available, **Sensor** can show:
-
-- **Scanned Label Code** when the sensor label was scanned
-- **Sensor Code** when the code was entered manually
-- **Lot Number** and **Sensor Serial Number** when they were read from a scanned label.
-
-A confirmed no-code session shows `0000 (No-code session)`. xDrip4iOS uses validated data from the transmitter to keep the displayed sensor information matched to the active session.
+If you start a new sensor without a code, you will have to calibrate it.
 
 ### Scan a Dexcom G7 applicator
 
-When adding a G7-family sensor in **Primary Mode**, select **Scan with Camera** or **Choose Photo**, or select **Manually Enter Code** and enter the four-digit pairing code.
-
-Scan the Data Matrix on the current applicator. A successful scan can show the sensor code, sensor serial number, manufacture date, and expiry date. Check the information before selecting **Continue**.
-
-The applicator scan is part of Primary Mode setup. It does not start a second session when the sensor is already running. Keep the current applicator until xDrip4iOS has connected successfully.
-
-The code screen is not shown in **Coexistence Mode** because the other app controls the sensor connection.
+You do this when you add the sensor in **Primary Mode**. See [Dexcom G7, ONE+ and Stelo](../connect/dexcomG7OnePlusStelo.md#connect-in-primary-mode).
 
 ## Stop a sensor
 
-Select **Stop Sensor** only when you intend to end the current sensor. Stopping a sensor is different from disconnecting or deleting its Bluetooth device.
+Only select **Stop Sensor** if you are going to take it off. **You can't undo this**, and with some sensors you will not be able to use it again.
 
-For Dexcom G7, ONE+, Stelo, and Medtrum Nano Pump, xDrip4iOS follows the session information it receives. In Dexcom Coexistence Mode and for Medtrum, start and stop the sensor in the app that controls the system.
+If you only want to disconnect it from the app, use the [Devices](devices.md) tab.
 
 ## When calibration is available
 
-The calibration control appears only when the connected CGM accepts a user calibration. xDrip4iOS checks that the entered meter value is within the accepted glucose range before saving. For sensors using single-point calibration, the app requests the initial meter reading when calibration is needed.
+Calibrating means that you tell the app the value from your blood glucose meter, so that it can correct the sensor.
 
-To calibrate:
+**Most people don't need to calibrate.** The Libre and Dexcom sensors are calibrated in the factory. You only have to do it if:
 
-1. Wash and dry your hands.
-2. Use an approved blood glucose meter.
-3. Wait until glucose is stable.
-4. Open **Sensor** and select **Calibrate**.
-5. Enter the meter value in the unit shown by the app.
-6. Review any large-difference warning before confirming.
+- you use the **xDrip Algorithm** with a Libre, or
+- you started a Dexcom G6 **without a code**, or
+- the values of your sensor are always different from your meter and your sensor allows it.
 
-After a valid meter value is entered, the calibration screen checks that value together with the recent trend and sensor noise. Before a valid value is entered, **Calibration Value** shows **Pending...**. The result indicates whether conditions are good, less suitable, or unsuitable for calibration.
+### When is a good moment?
 
-This is guidance only. Follow the calibration instructions for the sensor and wait when glucose is changing quickly. A separate warning appears if the entered meter value differs greatly from the current sensor reading.
+This is really important. **A bad calibration is worse than no calibration.**
 
-Open **Calibration Details** to see previous calibrations and their blood glucose value, raw sensor value, slope, and intercept.
+| Good moment | Bad moment |
+| --- | --- |
+| The arrow is flat and the glucose hasn't changed much in the last 20 minutes | Your glucose is rising or falling |
+| Before a meal | After a meal, or after you inject insulin or exercise |
+| Your glucose is in range | You are having a low |
+| The sensor has been on for more than one day | The first hours of a new sensor |
 
-When a Dexcom G6 transmitter requests two initial calibrations, the previous calibration value can be filled in for the second entry. Check it against the current meter reading before confirming it.
+### How to do it
 
-For a G7-family sensor, the screen can show whether a calibration is queued, sent, processing, completed, or rejected. Wait for the current calibration to finish before entering another one. If **Calibration not permitted** appears, the sensor is not accepting a calibration at that time.
+1. Wash your hands with water and dry them. A little sugar on your finger can change the result a lot.
+2. Check your glucose with a good meter. If the result surprises you, do it again.
+3. Open **Sensor** and select **Calibrate**.
+4. Enter the value straight away.
+5. Look at the advice from the app. It checks if your glucose is stable and tells you if it's a good moment.
+6. Confirm.
 
-After a Dexcom warm-up finishes, Home and the Live Activity can show **Waiting for first reading…** until the transmitter sends the first glucose value. This is normally a short transition and does not mean that the sensor has restarted its warm-up.
+If the app says that the difference with the sensor is very big, **don't ignore it**. Wash your hands and repeat the test, or wait for a better moment.
 
-!!! warning
-    Do not calibrate from another CGM value. Do not calibrate during rapid change unless the sensor manufacturer's procedure explicitly requires it. A poor calibration can affect later readings.
+Never use the value of another sensor to calibrate.
+
+### If you use the xDrip Algorithm
+
+- The app will ask you for the first calibration. You will not see any values until you do it.
+- After that, calibrate once or twice per day at a good moment. More is not better.
+- If you make a mistake, open **Calibration Details** to see all of your calibrations.
+
+### If you use a Dexcom
+
+- A G6 without a code asks for **two** calibrations at the start. The app fills in the first value again for the second one, so check that it is correct.
+- With a G7 or ONE+, the app shows if the calibration has been accepted. If you see **Calibration not permitted**, the sensor doesn't allow it now.
 
 ## Algorithm and Calibration Type
 
-Some devices show **Algorithm Type** and **Calibration Type** after you select the device in **Devices**.
+You will find these options in [Devices](devices.md) if your sensor has them.
 
-- **Native Algorithm** uses the value calculated for the sensor or transmitter.
-- **xDrip Algorithm** calculates readings in xDrip4iOS and requires calibration.
-- **Standard** uses the normal xDrip calibration method.
-- **Multi-point** uses several previous calibrations and is intended for experienced users.
-
-The available choices depend on the connected transmitter. A **Calibrate** button does not mean that calibration is required.
+- **Native Algorithm** uses the value from the sensor. It is the best option for most people.
+- **xDrip Algorithm** calculates the value in the app and you must calibrate it.
+- **Standard** is the normal type of calibration.
+- **Multi-point** is only for advanced users. It can give dangerous results if it's not done correctly.
 
 ## Sensor Noise
 
-Use **Sensor Noise** to see how smoothly readings from an active direct sensor have changed. It can help you spot periods of unusually variable readings, but it does not measure glucose accuracy.
-
-1. Open **Sensor** on Home. When enough readings are available, the **Sensor Noise** section shows the last 30 minutes, 4 hours, and 12 hours.
-2. Select **Sensor Noise** to open **Noise History**.
-3. Choose an available range, such as 1, 3, or 7 days, or the complete sensor session. The available ranges depend on sensor age.
+A good sensor makes a smooth line on the chart. If the line jumps up and down all the time, we call it **noise**.
 
 ![Noise History with current 30-minute, 4-hour, and 12-hour measurements and a 7-day chart](../img/screenshots/ios/noise-history-populated.jpg)
 
-*This Dexcom G6 example shows **Elevated** overall noise. The short-term values differ because each one summarizes a different time window. Your readings and status will vary.*
+| Status | What it means |
+| --- | --- |
+| **Collecting data** | There aren't enough readings yet |
+| **Low** | The sensor is working well |
+| **Elevated** | There is some noise. Keep an eye on it. |
+| **Very High** | The values could be wrong. Check with your meter. |
+| **Extreme** | Don't trust the values. You might have to change the sensor. |
 
-The status can be **Collecting data**, **Low**, **Elevated**, **Very High**, or **Extreme**. History opens at the widest useful range. Lower noise means readings changed more smoothly. **Collecting data** means there is not yet enough information for a status.
+You can see it for the last 30 minutes, 4 hours and 12 hours. If only the first one is high, it could be something temporary. If all of them are high, the sensor isn't working well.
 
-**Sensor Sensitivity** changes how early the app classifies the signal as noisy:
+Select it to open **Noise History** and see all of the days of your sensor.
 
-- **Sensitive** warns earlier.
-- **Normal** uses the standard limits.
-- **Permissive** allows more variation before warning.
+### Why is my sensor noisy?
 
-Changing sensitivity changes when the app classifies readings as noisy. It does not change stored glucose or noise values. If a reading is doubtful or does not match symptoms, check it with an approved blood glucose meter.
+- It is the first day. This is common and it normally gets better.
+- You are lying on it. The pressure stops the fluid from moving and you can see a **false low**. It goes away when you move.
+- It is in the last days of its life.
+- It is loose or you have hit it.
+- You are dehydrated.
+
+A low noise doesn't mean that the glucose is correct. A sensor can make a very smooth line and still be wrong.
+
+With **Sensor Sensitivity**, you can choose if the app tells you earlier (**Sensitive**) or later (**Permissive**). It doesn't change your readings.
 
 ## Sensor health warnings
 
-xDrip4iOS can show a warning on **Home** when it detects:
-
-- very high sensor noise over a prolonged period
-- readings that remain unchanged for 30 minutes
-- a temporary sensor issue reported by a supported transmitter
-- a sensor failure
-- a transmitter failure.
-
-Select the warning to open the relevant Sensor or device screen. The warning can be dismissed after it has been reviewed.
+xDrip4iOS will show a warning on **Home** if it thinks that something is wrong with the sensor.
 
 ![Home showing a Very High Sensor Noise warning](../img/screenshots/ios/sensor-health-warning-noise-test.png)
 
-*This simulator screenshot uses the built-in test menu to show the warning layout. It has no connected sensor and shows no live noise measurements. In normal use, the warning appears when real sensor data meets the noise warning conditions.*
+| Warning | What to do |
+| --- | --- |
+| There has been a lot of noise for a long time | Check with your meter. If it doesn't get better, change the sensor. |
+| The value hasn't changed for 30 minutes | Check with your meter. It's not normal for a sensor to always give the same value. |
+| Temporary sensor issue | Wait. It normally comes back by itself. Don't take off the sensor. |
+| The sensor has failed | Change it. Ask the maker for a new one. |
+| The transmitter has failed | Change the transmitter. |
 
-Optional iOS notifications for prolonged noise, an unchanged signal, and temporary sensor issues are controlled by **Sensor Health Warnings** under **Settings > Alerts and Notifications**. Sensor and transmitter failures use the **Sensor/Transmitter Failure** alarm configured with the other alarms.
-
-These warnings do not confirm that a glucose value is accurate or inaccurate. Check a doubtful reading with an approved blood glucose meter and follow the instructions for the sensor.
+You can also receive a notification. See [Sensor Health Warnings](alertsAndNotifications.md#sensor-health-warnings).
 
 ## Sensor lifetime on Home
 
-The sensor line near the bottom of **Home** can show elapsed time or estimated time remaining. Open **Settings > General > Home Screen > Sensor Lifetime** and select **Elapsed** or **Remaining**. The same choice is used by the Apple Watch app. This option changes the display only. It does not extend or stop the sensor.
+On **Home**, you can see how long the sensor has been on, or how long it has left. Choose **Elapsed** or **Remaining** in **Settings > General > Home Screen > Sensor Lifetime**.
+
+If you want a reminder before it ends, see [Sensor expiry reminders](alertsAndNotifications.md#sensor-expiry-reminders).

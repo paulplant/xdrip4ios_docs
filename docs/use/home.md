@@ -1,119 +1,134 @@
 # Home
 
-The Home tab shows the current glucose reading, charts, statistics, sensor information, and connection information.
-
-Start with the reading time, not just the large number. If it is older than expected, check the data source or device status before interpreting the chart.
+**Home** is the screen that you will use most. It shows your glucose, how it is changing and whether everything is connected correctly.
 
 ![Home before a CGM data source is connected](../img/screenshots/ios/home-no-cgm.png)
 
-*An empty chart and the no-source warning mean that no CGM or follower source is configured yet.*
+*This is what you will see before you connect a sensor or follow somebody. If this is your case, start with [First-time setup](../getting-started/firstSetup.md).*
 
-## Current glucose
+## Is the glucose value recent?
 
-The large value is the latest glucose reading shown by xDrip4iOS. The surrounding information can include:
+The large number is your latest glucose value. Before you look at the number, **look at how many minutes old it is**.
 
-- the trend direction
-- the change from a recent reading
-- the reading age
-- glucose-range colour
-- pump information from CareLink or Nightscout when it is available
-- open-source AID information when compatible Nightscout data is available
-- connection information and, in Follower mode, the selected background update method.
+- A new reading normally arrives every 5 minutes. Some sensors send one every minute.
+- If there is no new reading for **more than 11 minutes**, the number turns grey, it is crossed out and the trend arrow disappears.
 
-Always check the reading age. A plausible value can still be unsafe to use when it is old.
+!!! warning
+    Never use a grey, crossed out value to decide on insulin or treatment. It only tells you where your glucose **was**. Check it with a blood glucose meter.
+
+Beside the value you will see:
+
+- the **trend arrow**, which shows if your glucose is rising or falling, and how quickly
+- the **change** since the previous reading. For example, `+5` means that it has gone up by 5.
+
+The colour of the number depends on your [Glucose Ranges](glucoseRanges.md).
 
 ## Main chart
 
-The main chart shows recent readings and can also show treatments, calibrations, original readings, glucose-range lines, sensor noise, basal data, IOB, and COB when enabled.
+Each dot on the chart is a glucose reading. You can choose to see 3, 5, 8, 12 or 24 hours at the same time.
 
-To review an earlier period and return to now:
+| To do this... | Do this... |
+| --- | --- |
+| See earlier readings | Drag the chart to the right |
+| Return to now | Double-tap the chart |
+| See fewer hours with more detail | Spread two fingers on the chart |
+| See more hours | Pinch the chart |
 
-- Drag horizontally to view earlier data.
-- Double-tap the chart to return to the current time.
-- Spread two fingers on the chart to zoom in to a shorter period.
-- Pinch the chart inward to zoom out to a longer period.
-- Select **Time Range** under [Quick Show/Hide](quickShowHide.md) > Chart to choose the range directly.
-- When the chart is moved into the past, the large value changes to the latest reading visible at the chart's end time. The value is shown as historical, not current.
+When you drag the chart back in time, the large number **also** changes to show the value at that time. If you think that the value looks wrong, double-tap the chart to return to now.
 
-The main chart periods are 3, 5, 8, 12, and 24 hours. A short message shows the selected period after a successful pinch.
+Depending on your settings, the chart can also show your treatments, basal insulin, IOB, COB, calibrations and sensor noise. IOB means *insulin on board*, which is the insulin that is still working. COB means *carbs on board*, which are the carbs that you have not absorbed yet. You can choose what you want to see in [Home Screen](homeScreen.md).
 
-!!! tip
-    If the large glucose value looks older than the latest reading, check whether you moved the chart into the past. Double-tap the main chart to return to now.
+## Mini chart
 
-[Clock Mode](screenLock.md) returns the chart to the current time and temporarily selects a range for its layout. It does not replace the saved chart period.
+The small chart below shows the last 1, 2, 3 or 7 days. Double-tap it to change the number of days.
 
-The mini chart provides a 1, 2, 3, or 7-day overview. Drag the highlighted time window to move the main chart through stored history. Double-tap the mini chart to cycle through the available periods.
+The highlighted part is what you can see in the main chart. Drag it to move quickly to another day.
 
-Open [Settings > General > Home Screen](homeScreen.md) and enable **IOB/COB Curves** to add available IOB and COB curves. The values can come from a connected AID source or can be estimated from recorded treatments. **Basal Position** selects whether pump basal data appears at the top or bottom of the chart. Basal injection markers remain with the treatment markers.
+## Show or hide therapy information
 
-The **Therapy** switch controls all therapy content on Home and the landscape chart. This includes treatment markers, basal data, IOB and COB curves, pump information, and AID status. **Therapy Summary** separately controls the pump panel and therapy status area on Home.
+**Therapy** is one switch that shows or hides everything related to insulin and carbs: treatments, basal, IOB, COB, pump and AID information. An AID system is an app or pump that adjusts insulin automatically.
 
 ![Home with Therapy enabled, showing therapy details alongside glucose](../img/screenshots/ios/home-therapy-enabled.jpg)
 
-*With Therapy enabled, available treatment and insulin or carbohydrate context appears with the glucose chart.*
+*With **Therapy** enabled.*
 
 ![Home with Therapy disabled, showing glucose without therapy details](../img/screenshots/ios/home-therapy-disabled.jpg)
 
-*With Therapy disabled, the glucose reading, glucose history, and statistics remain visible while therapy details are hidden.*
+*With **Therapy** disabled.*
+
+You can change it in [Quick Show/Hide](quickShowHide.md) or in **Settings > General > Home Screen**. This only changes what you see. Your treatments are **not** deleted.
 
 !!! note "Example data"
-    These screenshots show one user's readings and therapy history. The values are examples, not glucose targets or dosing guidance.
-
-To change this setting, open **Settings > General > Home Screen** or use **Quick Show/Hide**. Turning Therapy off changes what the charts display. It does not delete treatment records or stop the underlying calculations. Some details only appear when the connected data source provides them and the related display options are enabled.
+    These values belong to one user. They are not a recommendation for your glucose or your treatment.
 
 ## Statistics
 
-When enabled, the statistics area shows low, in-range, and high percentages, average glucose, GMI, coefficient of variation, and a time-in-range chart. Use the period menu below the chart to view today, 1 day, 7 days, 30 days, or 90 days.
+Below the charts, you can see how much time you were low, in range and high, together with:
 
-Statistics require enough valid readings. They are informational and depend on the glucose ranges configured in **Settings**.
+- your average glucose
+- **GMI**, which is an estimate of your HbA1c calculated from your sensor readings
+- **CV**, which shows how much your glucose goes up and down. A lower number means that it is more stable.
 
-Open [Statistics](statistics.md) for more detailed statistics, longer periods, trend charts, daily summaries, and PDF report generation.
+Use the menu to choose today, 1 day, 7 days, 30 days or 90 days. If you have only just started to use the app, the longer periods will only contain the days that you have.
+
+Open [Statistics](statistics.md) if you want more detail or a PDF report for your doctor.
 
 ## Landscape chart
 
-Rotate the iPhone to landscape when rotation is enabled to compare one day of glucose readings with an Ambulatory Glucose Profile from recent history. **Show AGP chart data** selects 3, 7, 30, 60, or 90 previous days. Select **None** to hide the comparison profile.
+Turn your iPhone sideways to see one complete day. If nothing happens, enable **Chart Rotation** in [Quick Show/Hide](quickShowHide.md) and check that the rotation lock of your iPhone is off.
 
-The header shows the selected date, average glucose, and the range summary. Swipe left or right, or select the arrows at the sides, to change the day. Double-tap the middle of the chart or the date to return to today. Double-tap the range summary to switch between Time in Range and Time in Tight Range.
+- Swipe left or right, or use the arrows, to change the day.
+- Double-tap the date to return to today.
+- Double-tap the range summary to change between **Time in Range** and **Time in Tight Range**. The first one is 70 to 180 mg/dL (3.9 to 10.0 mmol/L) and the second one is 70 to 140 mg/dL (3.9 to 7.8 mmol/L).
 
-When **Therapy** is enabled, the landscape screen can show treatment markers and available IOB and COB data. These values can come from compatible Nightscout AID history or can be estimated locally from recorded treatments. Temporary basal data appears when it is available. A marker shows the current time when today is selected.
+You can also compare the day with your usual pattern. This is called an AGP (Ambulatory Glucose Profile) and it shows what your glucose normally does at each time of the day. Use **Show AGP chart data** to choose if it uses the last 3, 7, 30, 60 or 90 days, or select **None** to hide it.
 
-## iPad layout
+## Sensor and connection
 
-On iPad, Home uses the additional screen space for a dashboard layout in both orientations. The current glucose and compact statistics can appear together above the main chart. Portrait also shows an Ambulatory Glucose Profile below the chart when enough history is available.
+Near the bottom of **Home** you will find:
 
-In landscape, select the expand button on the main chart to open a larger Ambulatory Glucose Profile view. It compares a selected day with recent history and shows Time in Range, average glucose, and coefficient of variation. Narrow app windows and larger accessibility text use a compact layout. See [iPad use](ipad.md).
+- a **progress line** that shows how much of the sensor life has been used. You can choose **Elapsed** or **Remaining** in **Settings > General > Home Screen > Sensor Lifetime**.
+- the **data source**, which is your transmitter or the service that you are following. It also tells you if there is a problem with the connection.
+- a coloured **sensor noise** indicator, if your sensor gives us this information.
 
-## Sensor and data source information
+Double-tap the data source to go directly to its settings.
 
-The progress line near the bottom of the **Home** screen shows the estimated position in the active sensor lifetime when this information is available. Open **Settings > General > Home Screen > Sensor Lifetime** and select **Elapsed** or **Remaining**.
+Sensor noise tells you if the signal is jumping around. It does **not** tell you if the value is accurate. If a value doesn't match how you feel, check it with a blood glucose meter.
 
-The section below the progress line shows the connected transmitter or follower source and indicates whether the connection has a problem. When sensor noise information is available, a coloured noise indicator beside the data source shows its current status. Double-tap this section to open the related device or **Data Source** settings.
+If xDrip4iOS detects a problem with your sensor, you will see a warning at the top of the screen. Select it to see more information. See [Sensor health warnings](alertsAndNotifications.md#sensor-health-warnings).
 
-A warning can appear near the top of **Home** when xDrip4iOS detects prolonged sensor noise, an unchanged sensor signal, a temporary sensor issue, a sensor failure, or a transmitter failure. Select the warning to open the relevant Sensor or device screen. Select the close button after the warning has been reviewed.
+## Pump and AID information
 
-Sensor noise describes how much readings vary. It does not measure glucose accuracy. Check a doubtful reading with an approved blood glucose meter and follow the instructions for the sensor.
+If you use CareLink, or your AID system sends its information to Nightscout, you will also see your pump and loop status here. Select it to open all of the details.
+
+- When you move the chart into the past, this information changes to match that time and looks faded.
+- CareLink sends IOB but it does not send COB. xDrip4iOS can estimate your COB if you record your carbs. See [Treatments settings](treatmentSettings.md).
+
+xDrip4iOS only **shows** this information. It does **not** control your pump and it never delivers insulin.
 
 ## Home toolbar
 
-The Home toolbar provides access to:
+The buttons at the top of **Home** open these screens:
 
-- [Snooze](snooze.md)
-- [Glucose Readings](glucoseReadings.md)
-- [Sensor](sensor.md)
-- [Glucose Adjustments](glucoseAdjustments.md)
-- [Quick Show/Hide](quickShowHide.md)
-- [Screen Lock](screenLock.md).
+| Button | What you can do |
+| --- | --- |
+| [Snooze](snooze.md) | Silence your alarms for a while |
+| [Glucose Readings](glucoseReadings.md) | See or delete individual readings |
+| [Sensor](sensor.md) | Start, stop or calibrate your sensor |
+| [Glucose Adjustments](glucoseAdjustments.md) | Correct or smooth your readings |
+| [Quick Show/Hide](quickShowHide.md) | Change what you see on **Home** |
+| [Screen Lock](screenLock.md) | Keep the screen on |
 
-Some controls appear only when the current source and settings support them.
+You might not see all of them. For example, a follower can't start or calibrate a sensor.
 
-When pump information is received from CareLink, select the pump section to open pump details. The CareLink screen can show delivery, active insulin, basal rate, sensor time remaining, pump status, battery, reservoir, communication, and reported pump limits when that information is available. The sensor and battery symbols change colour when attention may be needed.
+If you use [Glucose Adjustments](glucoseAdjustments.md), press and hold its button to see your original readings. Release it to go back.
 
-When compatible AID information is received from Nightscout, the pump and Looping sections show the status for the time currently displayed on the chart. If the chart is moved into the past, these sections also change to historical information and use a faded appearance. Select the Looping section to open the full AID status screen.
+## iPad
 
-The current Loop, CareLink pump, or CareLink SmartGuard state can also appear on supported widgets, Live Activities, and in the Apple Watch app. The symbol can show that the system is active, checking, suspended, disconnected, or has old data. xDrip4iOS displays the reported state. It does not control insulin delivery.
+The iPad uses the extra space to show more information at the same time. See [iPad use](ipad.md).
 
-CareLink can provide IOB without reporting a pump. In that case, Home shows the IOB and its freshness without showing pump delivery information.
+## If something is missing
 
-CareLink does not provide a changing COB value. xDrip4iOS can still estimate COB locally from recorded carbohydrate treatments when this is enabled by the selected treatment source. See [Treatment settings](treatmentSettings.md).
-
-When Glucose Adjustments are active, press and hold the Glucose Adjustments button to show the original readings temporarily. Release the button to return to the adjusted readings.
+- **No value, or an old one:** go to [No readings or disconnections](../troubleshoot/connectionProblems.md).
+- **No treatments, IOB or COB:** check that **Therapy** is enabled in [Quick Show/Hide](quickShowHide.md).
+- **No sensor information:** some services do not send it to followers.

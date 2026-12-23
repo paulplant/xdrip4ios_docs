@@ -1,42 +1,67 @@
 # Alarms and background operation
 
-Use this page when the Home tab updates but alarms, Follower downloads, widgets, or other background features do not.
+Use this page if xDrip4iOS works correctly when it is open, but your alarms don't sound or your readings stop when you lock the iPhone.
 
-## iOS checks
+## Is the reading itself recent?
 
-1. Enable xDrip4iOS under **Settings > Notifications**.
-2. Do not force-quit xDrip4iOS.
-3. Check Low Power Mode.
-4. Check Focus mode, mute switch, volume, and the current audio route.
-5. Open xDrip4iOS and confirm that the source reading itself is current.
+Firstly, open xDrip4iOS and look at **Home**.
 
-If Home is also stale, solve the reading connection first. Background and alarm settings cannot make an old source reading current. See [No readings or disconnections](connectionProblems.md).
+If the reading is **not** recent even when the app is open, this is not a background problem. Go to [No readings or disconnections](connectionProblems.md) and fix that first.
 
-## Alarm checks
+If it **is** recent, then let's continue.
 
-Confirm that the alarm is enabled for the current time, its threshold was crossed, and its Alarm Type has a valid sound. Use both volume tests under **Settings > Alerts and Notifications > Alarms**.
+## Check your iPhone
 
-!!! tip
-    A successful sound preview checks audio playback now. It does not prove that iOS will deliver a later background notification. Check notification permission and test under the conditions where the alarm matters to you.
+1. In your iPhone **Settings**, check that **Notifications** are allowed for xDrip4iOS.
+2. Check that the iPhone is not in silent mode.
+3. Check that no Focus, such as Sleep or Do Not Disturb, is active. If you need one, allow xDrip4iOS in it.
+4. Check the volume.
+5. Check that the sound isn't playing through headphones, a speaker or your car.
+6. Turn off Low Power Mode and try again.
 
-## Follower background updates
+## Never force-close the app
 
-The Normal and Aggressive **Keep-alive** options under **Settings > Data Source** try to keep follower updates running in the background. Start with Normal and use Aggressive only when Normal is not reliable enough. See [Follower background updates](../connect/follower.md#background-updates) for the available choices.
+Many people close their apps by swiping them away because they think that it saves battery. **Do not do this with xDrip4iOS.** If you do, it can't receive readings or check your alarms until you open it again.
+
+You also need to open xDrip4iOS once after you restart your iPhone and enter your passcode.
+
+## Check the alarm
+
+1. Open [Snooze](../use/snooze.md) and check that the alarm is not snoozed.
+2. Open **Settings > Alerts and Notifications > Alarms** and check that the alarm is enabled and that the value is correct for this time of day.
+3. Check that its **Alarm Type** is enabled and has a sound.
+4. Use both of the tests in **Test Alarm Volume**.
+
+If you hear one test but not the other, **Override Mute** or your iPhone volume is the reason. See [Hear your alarms during the night](../use/alertsAndNotifications.md#hear-your-alarms-during-the-night).
+
+!!! note
+    A test only proves that the sound works now. It does not prove that an alarm will arrive when the app is in the background.
+
+## If you are a follower
+
+A follower has no Bluetooth sensor to wake the app, so iOS puts it to sleep much more easily. This is controlled by **Settings > Data Source > Keep-alive**.
 
 ![Keep-alive options in Follower mode](../img/screenshots/ios/follower-keep-alive-options.png)
 
-The example shows **Normal** selected. Your service and selection can differ.
+- If it is set to **Disabled**, you will **not** receive any glucose alarms. Change it.
+- If it is set to **Normal** and the readings still stop, try **Aggressive**.
+- If **Aggressive** doesn't work well enough, try **Continuous**. It uses the most battery.
+- If you use **Heartbeat**, check that the device is connected and close to your iPhone.
 
-Continuous plays silent audio continuously while the app is in the background. It has the highest battery use and should only be used in extreme cases when Normal and Aggressive do not work well enough. It cannot guarantee that iOS will keep the app active.
+A phone call or another app that plays sound can interrupt this. xDrip4iOS will try to start again on its own, but check the time of the last reading if you are not sure.
 
-Heartbeat requires a connected heartbeat device. iOS decides when background work can run, regardless of the selected option.
+See [Background updates](../connect/follower.md#background-updates) for an explanation of each option.
 
-xDrip4iOS can restart follower keep-alive audio after an interruption in Normal, Aggressive, or Continuous mode. After an interruption, check the latest reading time on **Home**.
+## Widgets, Apple Watch and Live Activities
 
-## Widgets, Watch, and Live Activity
+These are updated separately from the app, and iOS decides when. This means that they can be a few minutes behind.
 
-Widgets, Apple Watch, and Live Activities update separately from the main app and can show an older value. Open xDrip4iOS first. If the main reading is current, open or re-add the affected item. Compare its reading time with **Home**.
+Always compare the **time** of the reading with **Home**. If **Home** is correct but the widget isn't, wait a few minutes. If it still doesn't change, remove it and add it again.
 
-When Direct to Watch is configured and collecting, Apple Watch can receive readings directly from a compatible CGM. Open **Direct to Watch** on Apple Watch and check its status before troubleshooting the normal iPhone-to-Watch update path. See [Direct to Watch](../display/directToWatch.md).
+If you see **Keep-alive Disabled** in a widget or on your Watch, you are a follower and the app can't update in the background. Change **Keep-alive** as we explain above.
 
-In Follower mode, widgets and xDrip4iOS Watch complications show a warning when **Keep-alive** is **Disabled**. This prevents an old glucose value from looking current. Select Normal, Aggressive, Continuous, or Heartbeat under **Settings > Data Source > Keep-alive** if background display is required.
+If you use [Direct to Watch](../display/directToWatch.md), your Watch receives the readings directly from the sensor. In this case, check the status on the Watch and not on the iPhone.
+
+## Still not working?
+
+Record what happens in the [Activity Log](activityLog.md) and then read [How to ask for help](reportingIssues.md).

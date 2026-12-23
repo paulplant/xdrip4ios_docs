@@ -1,12 +1,24 @@
 # How to ask for help
 
-Use this guide to explain your setup and the problem when asking for help.
+We are happy to help you. You don't need to be a technical expert and you don't need to know what has caused the problem. But we do need some information from you, so in this page we will go through what to tell us.
 
-We are happy to help. You do not need to be a technical expert, and you do not need to know what caused the problem.
+## Where to ask
+
+- **For help with the app**, use the official public group **xDrip4iOS** on [Facebook](https://www.facebook.com/groups/853994615056838). Other users often have the same setup as you, so you will normally find an answer there.
+- **For a bug that you have checked carefully**, create an issue in our [GitHub project](https://github.com/JohanDegraeve/xdripswift/issues). Please don't use it for general questions.
+
+Please do **not** send e-mails or private messages to the developers to ask for personal help. If you ask in the group, the answer also helps the next person.
+
+!!! danger
+    Nobody in the group can give you medical advice. If you feel ill or you don't know how to treat your glucose, contact your diabetes team or the emergency services.
+
+**Before you ask**, please check the [Troubleshooting index](index.md). It has the answer to most of the common problems.
+
+## Why do we ask for so much information?
 
 xDrip4iOS is a community project. The people helping are volunteers giving their own time. They cannot see your phone or know how you have set up the app unless you explain it.
 
-“It doesn't work” tells us that something is wrong, but not enough to work out why. Without some basic details, we may only be able to ask more questions. A few clear sentences at the start help everyone get to a useful answer sooner.
+“It doesn't work” tells us that something is wrong, but not why. We would have to ask you a lot of questions first. If you write a few clear sentences at the start, you will get your answer much sooner.
 
 ## Start with your CGM or system
 

@@ -1,39 +1,45 @@
 # Install xDrip4iOS
 
-xDrip4iOS is not distributed through the public Apple App Store. Install it from a trusted TestFlight invitation or build and sign it yourself.
+xDrip4iOS is **not** in the App Store and there is **no open public TestFlight**. TestFlight is the Apple app that is used to install apps that are not in the App Store.
 
-Choose the route you can maintain. If you already have an invitation from a publisher you trust, use **TestFlight**. If you need your own build, choose a browser or Mac build based on the Apple account and equipment available to you. After installation, all routes continue with the same [first-time setup](../getting-started/firstSetup.md).
+This means that you have three options.
 
-![Data Source settings with Master and Follower choices](../img/screenshots/ios/master-follower-choice.png)
+| | TestFlight invitation | Browser build | Build with a Mac |
+| --- | --- | --- | --- |
+| What it is | Somebody that you trust builds the app and invites you | GitHub builds the app for you, from your web browser | You build the app yourself with Xcode |
+| Needs a Mac | No | No | **Yes** |
+| Needs a paid Apple Developer account | No | **Yes** | Recommended |
+| Cost | Free | The Apple account, about 100 EUR or USD per year | The same, or free with important limits |
+| Difficulty | Easy | Medium. There are many steps, but you only do them once. | Medium |
+| How long the app works | 90 days for each build | 90 days, but it is built again automatically every month | 1 year, or **7 days** with a free account |
 
-*After installation, choose whether xDrip4iOS will connect to a CGM or receive readings from an online follower.*
+## Which one should I choose?
 
-## TestFlight invitation
+- Do you know somebody who has offered to invite you? Use [TestFlight](testflight.md).
+- Do you have a Mac and like to do things yourself? [Build it from source](build.md).
+- If **not**, use the [browser build](browserBuild.md). If you already build Loop, Trio or iAPS in this way, you have already done most of the work.
 
-A TestFlight build is signed and managed by the person or team that publishes it. Invitations, available places, build expiry, and update timing are controlled by that publisher.
-
-Continue with [TestFlight](testflight.md) if you already have an invitation.
-
-## Browser build with Fastlane
-
-A browser build uses GitHub Actions and Fastlane to build xDrip4iOS and upload it to your own App Store Connect account. It requires a paid Apple Developer Program membership but does not require a Mac.
-
-Continue with [Browser build with Fastlane](browserBuild.md).
-
-## Build from source
-
-Building requires a Mac, a compatible Xcode version, an Apple ID, and the ability to configure unique signing identifiers. A free Apple developer account can install the app for a limited signing period. A paid Apple Developer Program membership provides longer-lived signing and TestFlight capabilities.
-
-Continue with [Build from source](build.md).
-
-## Personal TestFlight
-
-A paid Apple Developer Program member can archive a personally configured build and invite selected testers through App Store Connect. The publisher becomes responsible for signing, updates, and access to that build.
-
-Continue with [Personal TestFlight](personalTestFlight.md).
-
-!!! tip
-    Keep the same trusted publisher and app identifier when updating. Installing a differently signed or differently identified app may create a separate copy instead of updating your current data.
+If you have a paid Apple Developer account, you can also help other people by inviting them to your own [Personal TestFlight](personalTestFlight.md).
 
 !!! warning
-    Only install xDrip4iOS from a publisher you trust. A custom build can change behaviour, data sharing, and available follower sources.
+    Only accept an invitation from somebody that you **trust**. They can change how the app works, and you depend on them for every update. Nobody should ask you to pay for xDrip4iOS.
+
+## Which devices can I use?
+
+- An iPhone or iPad with **iOS 16.2** or newer.
+- For the Watch app, an Apple Watch **Series 4** or newer with **watchOS 10** or newer.
+
+## Can I change from one option to another?
+
+Yes, but be careful. An app that is built by a different person, or with a different identifier, is installed as a **separate app**. It will be empty and it will not know about your sensor.
+
+1. Create a [backup](../use/dataManagement.md) in your current app.
+2. Install the new one.
+3. Restore the backup and connect your sensor.
+4. Only delete the old app when everything works in the new one.
+
+Never leave both apps connected to the same sensor, because they will take the connection from each other.
+
+## After you install it
+
+Continue with [Start here](../getting-started/index.md).

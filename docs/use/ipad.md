@@ -1,58 +1,50 @@
 # iPad use
 
-xDrip4iOS adapts its main screens to the available iPad window size. The same tabs, data sources, alerts, treatments, statistics, and settings remain available.
+xDrip4iOS works on the iPad and uses the bigger screen to show more information at the same time. The settings, alarms and statistics are the same as on the iPhone.
 
-## Navigation
+## Can I connect a sensor to an iPad?
 
-On iPadOS 18 or later, the main tabs can appear across the top or in a sidebar. Select Home, Treatments, Statistics, Devices, or Settings in the same way as on iPhone.
+It depends on your sensor. An iPad does not have NFC, which is what you need to scan a Libre 2 or a Libre 3. **You can't set up a Libre sensor directly on an iPad.**
 
-Settings uses a sidebar and detail area. Select a settings category in the sidebar to open it. Devices also uses the wider screen to keep navigation and device information clear.
+You also can't pair an Apple Watch with an iPad. The Watch app needs an iPhone.
 
-## Home dashboard
+For most people, the best option is to use the iPad in [Follower mode](../connect/follower.md). The iPhone stays connected to the sensor and the iPad shows the readings, for example in the kitchen or in the living room.
 
-Home uses a dashboard layout in both portrait and landscape. Depending on the window width, the current glucose and compact statistics appear together or one above the other.
+## Move around the app
 
-The main chart uses the remaining space. Portrait also shows an Ambulatory Glucose Profile below the chart when enough history is available.
+The tabs are shown at the top of the screen or in a sidebar, depending on your version of iPadOS. **Settings** and **Devices** show the list on one side and the details on the other.
 
-To compare one day with recent history:
+## Home
 
-1. Open **Home** and rotate the iPad to landscape.
+In portrait, you will see your current glucose, the main chart and the statistics. If you have enough history, you will also see an AGP below them. An AGP (Ambulatory Glucose Profile) shows what your glucose normally does at each time of the day.
+
+In landscape, you can compare one day with your usual pattern:
+
+1. Open **Home** and turn the iPad to landscape.
 2. Select the expand button on the main chart.
-3. Choose the comparison period and move between days to review the selected day against recent history.
+3. Choose the number of days for the comparison and move to the day that you want to check.
 
-The expanded Ambulatory Glucose Profile also shows Time in Range, average glucose, and coefficient of variation.
+You will also see the time in range, the average glucose and how much your glucose goes up and down.
 
-When **Therapy** is enabled, available therapy charts appear beside the expanded AGP. They can include temporary basal, IOB, and COB history. The exact charts depend on the data available from the configured source.
+If **Therapy** is enabled, your basal, IOB and COB are shown beside the AGP.
 
 ![Expanded AGP with Therapy enabled, including basal, IOB, and COB charts](../img/screenshots/ios/ipad-agp-therapy-enabled.jpg)
 
-*Therapy enabled: the glucose profile remains on the left while the available therapy history appears on the right.*
+*With **Therapy** enabled.*
 
 ![Expanded AGP with Therapy disabled](../img/screenshots/ios/ipad-agp-therapy-disabled.jpg)
 
-*Therapy disabled: the AGP and its summary remain, without the therapy charts.*
+*With **Therapy** disabled.*
 
 !!! note "Example data"
-    These screenshots show one user's readings and therapy history. The values are examples, not glucose targets or dosing guidance.
+    These values belong to one user. They are not a recommendation for your glucose or your treatment.
 
-To show or hide these additional charts, change **Therapy** in **Settings > General > Home Screen** or use **Quick Show/Hide**. Turning it off only hides therapy information. It does not remove stored treatment or pump data, and it does not change the glucose history used by the AGP.
+You can change this in [Quick Show/Hide](quickShowHide.md). It only hides the information. Nothing is deleted.
 
-[Clock Mode](screenLock.md) places the glucose reading and optional clock above the chart. They are stacked in portrait and placed beside each other in landscape. On iPad, Clock Mode uses a temporary five-hour chart range in landscape and a three-hour range in portrait. It hides treatment markers and returns to the saved chart range when Clock Mode ends.
+## Use it as a glucose display
 
-## Treatments, Statistics, and reports
+An iPad on a stand is a very good glucose display. Tap the lock button on **Home** to start **Clock Mode**, and keep the iPad connected to its charger. See [Screen Lock](screenLock.md).
 
-On wider windows, Treatments places its date and filter controls beside the treatment list. Statistics can show related cards and charts beside each other. Report options and the PDF preview open in a larger window.
+## If the screen looks cramped
 
-The calculations, report contents, and available actions do not change because of the layout.
-
-## Smaller iPad windows
-
-When xDrip4iOS is used in a narrow window, it changes to a compact layout. Larger accessibility text can also use the compact layout so that information remains readable.
-
-The iPad interface supports portrait and landscape. The iPhone rotation setting does not limit iPad orientation.
-
-!!! tip
-
-    If the iPad is in landscape but Home still looks cramped, check whether it is in a narrow app window. xDrip4iOS switches to a compact layout when there is not enough width.
-
-Some functions depend on device hardware or another Apple device. For example, an Apple Watch pairs with an iPhone, and direct Libre setup requires NFC.
+If you use xDrip4iOS next to another app, or with a very large text size, the app changes to a smaller layout like the one on the iPhone. Make the window wider to return to the normal iPad layout.

@@ -1,73 +1,74 @@
 # Using xDrip4iOS with CamAPS
 
-xDrip4iOS can work alongside CamAPS when CamAPS uses a supported Dexcom sensor. It cannot receive readings directly from a Libre 2 or Libre 3 sensor that is being used by CamAPS.
+Many people ask us if they can use xDrip4iOS and CamAPS on the same iPhone. **It depends on your sensor.**
 
-- **Dexcom G6:** xDrip4iOS can receive the same readings in **Coexistence Mode**. Add **Dexcom G6/ONE**.
-- **Dexcom G7:** xDrip4iOS can receive the same readings in **Coexistence Mode**. Add **Dexcom G7/ONE+/Stelo**.
-- **Libre 2, Libre 2 Plus, Libre 3, or Libre 3 Plus:** xDrip4iOS cannot receive readings directly while CamAPS uses the sensor connection.
+| Your sensor | Can you use both apps? |
+| --- | --- |
+| Dexcom G6 | **Yes**, in **Coexistence Mode** |
+| Dexcom G7 | **Yes**, in **Coexistence Mode** |
+| Libre 2, Libre 2 Plus, Libre 3 or Libre 3 Plus | **No** |
 
-CamAPS support for each sensor can depend on the country and the version of CamAPS. The connection rules above apply when the named sensor is supported by your CamAPS system. Check the [CamAPS compatibility information](https://camdiab.com/faq) for current availability.
+Not every sensor works with CamAPS in every country. Check the [CamAPS website](https://camdiab.com/faq) to see which ones are available for you.
 
-## Why the sensor makes a difference
+!!! danger "CamAPS always comes first"
+    CamAPS uses the sensor to control your insulin. **Never** change its settings, remove its Bluetooth permission or disconnect its sensor to make xDrip4iOS work.
 
-CamAPS and xDrip4iOS do not send readings to each other.
+## Why does the sensor make a difference?
 
-With a supported Dexcom sensor, CamAPS connects to the sensor and keeps that connection working. xDrip4iOS can listen for the readings from the same connection. CamAPS must continue running in the background and receiving current readings.
+CamAPS and xDrip4iOS do not talk to each other. Both of them need to receive the readings from the sensor.
 
-With Libre 2 and Libre 3 sensors, the Bluetooth connection used by CamAPS cannot also provide direct readings to xDrip4iOS. There is no setting in xDrip4iOS that can change this.
+- A **Dexcom** sensor lets a second app listen to the same readings. CamAPS controls the sensor and xDrip4iOS just listens.
+- A **Libre** sensor only talks to one app. If xDrip4iOS had the connection, CamAPS would lose it.
 
-This difference is caused by the way each sensor connects to the iPhone. It is not a fault in xDrip4iOS or CamAPS.
+This is how the sensors are made. It is not a fault in either of the apps and there is no setting that can change it.
 
 ## CamAPS with Dexcom G6
 
-1. Confirm that CamAPS is connected to the Dexcom G6 transmitter and has a current reading.
-2. In xDrip4iOS, select **Master** under **Settings > Data Source**.
-3. In **Devices**, add a `Dexcom G6/ONE` CGM.
-4. Select **Coexistence Mode**.
-5. Enter the transmitter ID and connect.
-6. Keep CamAPS running in the background.
+1. Open CamAPS and check that it has a recent reading.
+2. In xDrip4iOS, select **Master** in **Settings > Data Source**.
+3. Open **Devices > + > CGM** and select **Dexcom G6/ONE**.
+4. Select **Coexistence Mode**. This is very important.
+5. Enter the transmitter ID.
+6. Select **Scan** and wait for up to 10 minutes.
+7. Check that there is a new reading on **Home**.
 
 ![Dexcom G6 connection mode choices](../img/screenshots/ios/dexcom-g6-connection-mode.png)
 
-*Select **Coexistence Mode** because CamAPS controls the transmitter connection.*
-
-CamAPS remains responsible for the Dexcom connection. Start, stop, and manage the sensor in CamAPS. **Bluetooth Channel** is not used by xDrip4iOS while **Coexistence Mode** is selected.
-
-!!! important
-    Keep CamAPS running in the background after the initial setup. If CamAPS stops receiving readings, xDrip4iOS will also stop receiving them.
-
-See [Dexcom G6 and ONE](dexcomG5G6One.md) for the complete connection guide.
+More information in [Dexcom G6 and ONE](dexcomG5G6One.md).
 
 ## CamAPS with Dexcom G7
 
-1. Start and pair the sensor in CamAPS.
-2. Confirm that CamAPS has a current reading.
-3. In xDrip4iOS, select **Master** under **Settings > Data Source**.
-4. In **Devices**, add a `Dexcom G7/ONE+/Stelo` CGM.
-5. Select **Coexistence Mode**.
-6. Leave the Bluetooth name empty and continue to the device screen.
-7. Select **Scan** and keep CamAPS running in the background.
-
-CamAPS controls the sensor connection. xDrip4iOS reads from that active connection. **Bluetooth Channel** is not shown because CamAPS controls which channel is used.
-
-Do not select **Primary Mode** for this setup. Primary Mode makes xDrip4iOS control the sensor connection and cannot be used while CamAPS controls the same connection.
+1. Start the sensor in CamAPS and wait until it has a recent reading.
+2. In xDrip4iOS, select **Master** in **Settings > Data Source**.
+3. Open **Devices > + > CGM** and select **Dexcom G7/ONE+/Stelo**.
+4. Select **Coexistence Mode**.
+5. Leave the Bluetooth name empty.
+6. Select **Scan** and wait for up to 10 minutes.
+7. Check that there is a new reading on **Home**.
 
 ![xDrip4iOS explanation of Dexcom Coexistence Mode](../img/screenshots/ios/dexcom-connection-coexistence.png)
 
-*This xDrip4iOS screen explains how Coexistence Mode shares the Dexcom connection. It does not replace setup or sensor controls in CamAPS.*
+More information in [Dexcom G7, ONE+ and Stelo](dexcomG7OnePlusStelo.md).
 
-See [Dexcom G7, ONE+, and Stelo](dexcomG7OnePlusStelo.md) for the complete connection guide.
+!!! warning
+    **Do not** select **Primary Mode**. xDrip4iOS would try to control the sensor and CamAPS could lose its readings.
+
+## What to remember when you use both
+
+- Always start, stop and calibrate the sensor in **CamAPS**.
+- Leave CamAPS running in the background. If you swipe it away, both apps stop receiving readings.
+- Leave the alarms of CamAPS enabled. If the two apps wake you up for the same thing, disable the one in xDrip4iOS.
 
 ## CamAPS with Libre 2 or Libre 3
 
-There is no supported way for xDrip4iOS to receive direct readings from the same Libre 2, Libre 2 Plus, Libre 3, or Libre 3 Plus sensor while CamAPS is using it.
+xDrip4iOS can't connect to a Libre sensor that CamAPS is using.
 
-Do not disable Bluetooth permission for CamAPS or try to move the sensor connection to xDrip4iOS. CamAPS needs its glucose connection for the features provided by the CamAPS system.
+There is no CamAPS option in Follower mode either. If your readings are already being sent by CamAPS to a service that xDrip4iOS can follow, you could use [Follower mode](follower.md) with that service. Check with CamAPS which services are available for your system.
 
-xDrip4iOS does not currently provide a CamAPS follower source. Libre 3 is available as a direct CGM, but it cannot use the same active sensor connection as CamAPS.
+## If the readings stop in xDrip4iOS
 
-## If Dexcom readings stop in xDrip4iOS
+1. Look at **CamAPS** first. Does it have a recent reading?
+2. If **not**, fix the problem in CamAPS. xDrip4iOS will continue by itself after that.
+3. If **yes**, open **Devices** in xDrip4iOS and check that you are using **Coexistence Mode**.
 
-Check CamAPS first. It must be open in the background and show a current reading. If CamAPS is not receiving readings, restore its sensor connection before changing anything in xDrip4iOS.
-
-For Dexcom G6 and G7, confirm that **Coexistence Mode** is selected and that the correct device is shown in **Devices**. Do not delete the device because of a short gap.
+Please don't delete the sensor from xDrip4iOS because of a short gap.

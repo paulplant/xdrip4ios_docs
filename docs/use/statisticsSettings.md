@@ -1,19 +1,38 @@
 # Statistics
 
-Use **Statistics** settings to choose the estimates and compact summary shown on Home. Open **Settings > General > Statistics**, make a selection, then check the Home panel or Statistics tab for the result.
+Here you can choose how your statistics are calculated and what you see on **Home**. You will find these options in **Settings > General > Statistics**.
 
 ![Statistics settings with the Home summary enabled](../img/screenshots/ios/statistics-settings.png)
 
-**Statistics** shows or hides the Home statistics panel.
+| Option | What it does |
+| --- | --- |
+| **Statistics** | Shows or hides the statistics on **Home** |
+| **Time In Range** | The range that is used on **Home** |
+| **Glucose Estimate** | Choose between **GMI** and **Estimated HbA1c** |
+| **GMI in mmols/mol** or **HbA1c in mmols/mol** | Shows the value in mmol/mol instead of a percentage |
 
-**Time In Range** selects the range calculation used by the Home panel. The detailed Statistics tab and PDF reports use standard clinical ranges.
+## GMI or Estimated HbA1c?
 
-**Glucose Estimate** selects **GMI** or **Estimated HbA1c** for Home and the Statistics tab. Both values are estimates calculated from stored CGM glucose. Neither is a laboratory HbA1c result.
+Both of them use your average glucose to estimate the result of the **HbA1c** blood test that your doctor asks for.
 
-**GMI in mmols/mol** or **HbA1c in mmols/mol** shows the selected estimate in `mmol/mol` instead of a percentage. The row title changes with the selected estimate.
+- **GMI** is the newer calculation. It was created for sensors and it is the one that most diabetes teams use now.
+- **Estimated HbA1c** is the older one. Choose it if you want to compare with old reports.
 
-Clinical PDF reports always use GMI. Changing **Glucose Estimate** to Estimated HbA1c does not change the report calculation. The GMI unit choice still applies when a report is generated.
+With the same readings, the two will give you different numbers. This is normal.
 
-Use the Home period menu to choose today, 1 day, 7 days, 30 days, or 90 days. If the estimate or percentage seems incomplete, check whether glucose readings are stored for the whole selected period. Changing the period or estimate does not alter stored readings.
+!!! note
+    Neither of them is a real blood test. The result from the laboratory can be different, because it also depends on your blood cells. If the difference is always big, tell your doctor.
 
-Open the **Statistics** tab for detailed CGM statistics, trend charts, daily summaries, and PDF report generation. See [Statistics](statistics.md).
+The **PDF report** always uses GMI, because this is what your doctor will expect.
+
+## Percentage or mmol/mol?
+
+It depends on your country. For example, 7.0% is the same as 53 mmol/mol. Use the same one as your doctor.
+
+## Time In Range
+
+This only changes the statistics on **Home**. You can use the standard range (70 to 180 mg/dL), the tight range (70 to 140 mg/dL) or your own [Glucose Ranges](glucoseRanges.md).
+
+The **Statistics** tab and the PDF report always use the standard ranges. This is why you might see two different percentages.
+
+See [Statistics](statistics.md) for more information.

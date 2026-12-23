@@ -1,61 +1,57 @@
 # Speak Glucose
 
-xDrip4iOS can speak current glucose information through the iPhone audio system.
+xDrip4iOS can say your glucose out loud. This is really useful when you are driving, cooking or running with headphones, or if you find it difficult to see the screen.
 
-![Speak Glucose before it is enabled](../img/screenshots/ios/speak-glucose-settings-off.png)
+!!! important
+    This does **not** replace your alarms. It only tells you the value from time to time.
 
-The language, speech details, and interval controls appear after you turn on **Enable**. The screenshot shows the initial screen before these choices are available.
-
-To set up speech:
+## Set it up
 
 1. Open **Settings > Sharing and Services > Speak Glucose**.
-2. Turn on **Enable** to show the speech options.
-3. Choose the language, introduction, trend, delta, and interval.
-4. Select **Preview Speak Glucose** to hear an example and check the iPhone's volume and audio route.
-5. If you want speech only during set hours, enable **Schedule** and choose the start and end times.
-6. Leave **Enable** on, then check that a new reading is spoken during an active schedule period.
-
-The settings control:
-
-- **Speak Glucose**, which is the main on or off switch
-- the speech language
-- **Speak Introduction**, which includes the opening words before the glucose value
-- whether trend is spoken
-- whether delta is spoken
-- the speech interval
-- an optional daily schedule.
-
-The interval controls how often a reading is spoken. It does not change how often xDrip4iOS receives or stores readings.
+2. Turn on **Enable**.
+3. Choose the **Language**.
+4. Choose what you want to hear.
+5. Select **Preview Speak Glucose** to listen to an example.
+6. Wait for a new reading and check that you hear it.
 
 ![Speak Glucose controls after the main switch is enabled](../img/screenshots/ios/speak-glucose-settings-on.png)
 
-This simulator example shows where the speech controls appear. The selected values are not recommendations.
+| Option | What it does |
+| --- | --- |
+| **Speak Introduction** | Says a few words first, so that you know that it is your glucose |
+| **Speak Trend** | Says if it is stable, rising or falling |
+| **Speak Delta** | Says how much it has changed |
+| **Speak Interval** | The minimum time between two messages. If you hear it too often, increase it. |
 
-Select **Preview Speak Glucose** to hear one example using the current language and speech choices. The preview does not enable automatic spoken readings or change the interval.
+If you choose an interval of 15 minutes, you will not hear every reading. Your alarms and charts are not affected.
 
-!!! tip
-    If the preview works but no later reading is spoken, check the main switch, daily schedule, speech interval, whether a new reading arrived, and the current audio route before changing the language.
+If the last reading is more than 11 minutes old, nothing is said.
+
+![Speak Glucose before it is enabled](../img/screenshots/ios/speak-glucose-settings-off.png)
 
 ## Daily schedule
 
-Enable **Schedule** to speak readings only between **Enable at** and **Disable at**. The schedule repeats every day using the iPhone's local time. It can cross midnight.
+If you only want to hear it at certain hours, enable **Schedule** and choose **Enable at** and **Disable at**. For example, from 09:00 to 22:00, so that it doesn't speak at night.
 
-The status shows **Active** when speech is currently allowed. **Inactive** means that **Speak Glucose** is on but the current time is outside the schedule. It does not indicate an error.
+- **Active** means that you will hear the readings now.
+- **Inactive** means that you are outside of these hours. This is not an error.
+- **Disabled** means that **Speak Glucose** is turned off.
 
 ![An enabled daily schedule showing Inactive outside its 09:00 to 22:00 hours](../img/screenshots/ios/speak-glucose-schedule-inactive.png)
 
-The time range in this simulator example is only to show how the status changes. Choose hours that fit your own routine.
-
-The schedule does not turn on **Speak Glucose**. Turning off the main switch disables the schedule controls but keeps their saved times. The schedule status then reads **Disabled**.
-
 ## Quick controls
 
-Use **Quick Show/Hide** to enable or disable **Speak Glucose** without returning to Settings. You can also press and hold the xDrip4iOS Home Screen icon and select **Speak readings** or **Stop speaking readings**.
+You don't have to open the settings each time. You can turn it on and off:
 
-The Shortcuts app provides **Enable Speak Readings** and **Disable Speak Readings** actions. They change only the main switch and keep the schedule and other speech settings. They affect subsequent readings and do not immediately speak the current value. See [Siri, Shortcuts, and quick actions](shortcuts.md).
+- from [Quick Show/Hide](../use/quickShowHide.md) on **Home**
+- by holding your finger on the xDrip4iOS icon and selecting **Speak readings**
+- with a shortcut or an automation. For example, you can turn it on when your iPhone connects to your car. See [Siri, Shortcuts, and quick actions](shortcuts.md).
 
-The selected speech language is independent of the documentation language. Test pronunciation and units after changing the glucose unit or language.
+## If you don't hear anything
 
-Speech uses the current audio route. It can play through headphones, a vehicle, a speaker, or another connected device. Consider privacy before enabling it in public or shared environments.
+1. Does the **preview** work? If **not**, check the volume and where the sound is going. If your iPhone is connected to headphones or to the car, you will only hear it there.
+2. Is there a recent reading on **Home**?
+3. Does the schedule say **Active**?
+4. Have you waited for longer than the **Speak Interval**?
 
-If nothing is heard, confirm that **Home** has a current reading, check that the schedule status is **Active**, check the selected interval, and review the current iPhone audio route and volume.
+Remember that other people can also hear it.

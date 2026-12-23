@@ -1,54 +1,75 @@
 # Dexcom Share
 
-Dexcom Share upload sends readings received by xDrip4iOS to a Dexcom Share account.
+xDrip4iOS can send your readings to **Dexcom Share**. People who follow you with the **Dexcom Follow** app will then see them in the normal way.
 
-This is an upload service. It is different from [Dexcom Share follower](../connect/dexcomShareFollower.md), which downloads readings from an account.
+This page is about **sending** your readings. If you want to **receive** the readings of another person, go to [Dexcom Share follower](../connect/dexcomShareFollower.md).
 
-## Before you enable it
+## Do I need this?
 
-Confirm that xDrip4iOS has a current glucose reading. You need the Dexcom Share account name, password, and receiver or upload serial number accepted by the account.
+| Your situation | Do you need it? |
+| --- | --- |
+| You use a Dexcom in **Coexistence Mode** together with the Dexcom app | **No**. The Dexcom app already does it. |
+| You use a Dexcom in **Primary Mode** and your family uses Dexcom Follow | **Yes** |
+| You use a Libre or another sensor | It is possible, but [Nightscout](nightscout.md) or [Calendar Share](calendarShare.md) is normally easier |
 
-Select the US service only for an account hosted in the United States. Accounts outside the United States use the other service.
+!!! important "Never send the same readings twice"
+    If the Dexcom app is already sending your readings, don't enable this.
+
+## What you need
+
+- A **Dexcom account**, with its username and password.
+- At least one follower. If you don't have any, use the Dexcom app to invite somebody. It can even be yourself. Without this, Dexcom doesn't enable Share for your account.
+- The **serial number of a Dexcom receiver** that is registered in your account.
+
+### What is the receiver serial number?
+
+Dexcom only accepts readings from a device that it knows. xDrip4iOS uses the serial number of a Dexcom receiver for this. The receiver doesn't have to be switched on or connected to your sensor.
+
+You will find it on the back of the receiver. It is **not** the transmitter ID and it is **not** the pairing code of the sensor.
+
+If you don't have a receiver, you can't use this feature. Use [Nightscout](nightscout.md) or [Calendar Share](calendarShare.md) instead.
 
 ## Configure upload
 
+1. Open **Settings > Sharing and Services > Dexcom Share**.
+2. Enable **Dexcom Share Upload**.
+3. In **Account**, enter your username and password.
+4. In **Connection**, choose the region. Select the United States only if your account was created there. If you are anywhere else, don't select it.
+5. Enter the receiver serial number.
+6. Select **Test Connection**.
+7. Wait for the next reading and check that **Last successful upload** has changed.
+8. Ask one of your followers if they can see it.
+
 ![Dexcom Share upload is off before setup, with no account details entered](../img/screenshots/ios/dexcom-share-disabled.png)
 
-Open **Settings > Sharing and Services > Dexcom Share**. Enable **Dexcom Share Upload**, then complete these sections:
-
-- **Account** contains the account name and password.
-- **Connection** contains the server region, receiver serial number, current status, and **Test Connection**.
-- **Activity** shows the last successful connection, the last successful upload, and any current account or upload error.
-- **Options** contains the optional upload schedule.
-
-The serial number is not the six-character Dexcom G6 transmitter ID and it is not a G7 pairing code. Enter the receiver or upload serial number required by the Dexcom Share account.
-
-Select **Test Connection** after entering the account details. This confirms that xDrip4iOS can sign in. The receiver serial number is checked when a reading is uploaded.
-
-After enabling upload, wait for a new reading. Confirm that **Last successful upload** changes and that the reading appears in Dexcom Share with the correct time.
+!!! note
+    **Test Connection** only checks your username and password. The serial number is checked when the first reading is sent, so don't stop at step 6.
 
 ## Upload schedule
 
-Enable **Use Upload Schedule** when readings should be uploaded only during selected times. Open **Schedule** and define the active periods.
+If you only want to share at certain times, turn on **Enable Schedule** and choose the hours. For example, a teenager might want to share only during the night.
 
-Outside the schedule, xDrip4iOS continues to receive and store readings locally but does not upload them to Dexcom Share.
+Outside of these hours, xDrip4iOS still works normally on your iPhone, but **your followers will not see anything and they will not receive any alarms**. Please tell them.
+
+## What isn't uploaded
+
+- Your data is not sent to **Dexcom Clarity**. Only the Dexcom app can do this. You can create your own [PDF report](../use/statistics.md) instead.
+- In version 7.4.0, the readings of a **Libre 2 from outside Europe** are not sent. See [Gen 2 differences](../connect/libre2.md#gen-2-differences).
 
 ## Upload from Apple Watch
 
-From 7.3.0, Apple Watch can also upload the readings it collects through Direct to Watch. Configure and test Dexcom Share on the iPhone first. Apple Watch uses the same upload schedule. See [Direct to Watch cloud upload](../display/directToWatch.md#upload-watch-readings-to-cloud-services).
-
-## Follower conflict
-
-Dexcom Share upload is disabled when xDrip4iOS uses Dexcom Share as its follower source. Downloading from and uploading to the same Share path is not supported.
+If you use Direct to Watch, your Apple Watch can also send the readings when you don't have your iPhone with you. Set it up on the iPhone first. See [Direct to Watch](../display/directToWatch.md#upload-watch-readings-to-cloud-services).
 
 ## If readings do not appear
 
-Check the status in **Connection** and the messages in **Activity**. **Not checked** means that the account has not yet been tested. **Paused by schedule** means that the current time is outside the upload schedule.
+| What you see | What to do |
+| --- | --- |
+| The login fails | Check the username, the password and the region. |
+| The receiver is not assigned to your account | Register the receiver in your account with the official Dexcom app. |
+| **Paused by schedule** | You are outside of the hours that you selected. |
+| The login is correct, but **Last successful upload** doesn't change | Check the serial number and that **Home** has a new reading. |
+| Your followers can't see anything | Check in the Dexcom app that they are still your followers. |
 
-If the screen asks for configuration, enter the account name, password, and receiver serial number. If it says that the receiver is not assigned to the account, register that receiver through the official Dexcom app.
+## Follower conflict
 
-Confirm that xDrip4iOS has received a new reading during an active upload period. **Last successful connection** can be current even when **Last successful upload** has not changed, so check both values.
-
-An account can accept a login but reject an unsupported serial number or product. Confirm the account and product requirements in the official Dexcom system.
-
-Credentials are stored for app use. Do not include them in a trace file description or screenshot.
+If you use Dexcom Share as your **follower** source, you can't upload to it at the same time. xDrip4iOS will switch it off.

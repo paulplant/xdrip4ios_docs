@@ -1,58 +1,64 @@
 # Choose a data source
 
-The data source determines where xDrip4iOS obtains glucose readings.
+The data source tells xDrip4iOS where it should get the glucose readings from. There are only two options, **Master** and **Follower**, and you can find them in **Settings > Data Source**.
 
 ![Master and Follower choices in Settings](../img/screenshots/ios/master-follower-choice.png)
 
-Choose the mode that matches where this iPhone gets its readings. The screenshot shows **Master** selected. Select **Follower** when readings come from another app or online service.
+## Which one do I need?
 
-## Use Master mode when
+Ask yourself this question: **will this iPhone connect to the sensor by Bluetooth?**
 
-- this device should connect directly to a supported Dexcom, Libre, or Medtrum device
-- you want xDrip4iOS to receive readings without first downloading them from a cloud service.
+- If **yes**, choose **Master**.
+- If **not**, choose **Follower**.
 
-Only one CGM device can be active. Display devices and heartbeat devices are separate groups in the **Devices** tab.
+| | Master | Follower |
+| --- | --- | --- |
+| Who uses it | Normally the person who wears the sensor | A parent, partner or care-giver, or a second device |
+| Where the readings come from | The sensor, by Bluetooth | A service on the internet |
+| Needs internet | No, except to set up some Libre sensors and to share readings | **Yes, always** |
+| Must be close to the sensor | Yes, a few metres | No, it can be in another country |
+| Can start or calibrate a sensor | Yes, if the sensor allows it | No |
+| Extra battery use | Low | Higher, because the app must be kept awake |
 
-## Use Follower mode when
+## Some examples
 
-- the readings already exist in Nightscout
-- another app uploads readings to LibreLinkUp or Dexcom Share
-- another person shares readings through Calendar Share
-- the user has a Medtrum EasyView account
-- readings are available through a CareLink account
-- this device is used by a parent, partner, or caregiver.
+- **"I wear a Dexcom G7 and I want better alarms."** Choose **Master**.
+- **"My daughter wears a Libre 2 and I want to see her values at work."** Her iPhone is the **Master** and yours is the **Follower**. Her readings must be sent to a service, such as Nightscout.
+- **"I wear a Dexcom G6 and I also want to see my values on my iPad."** Your iPhone is the **Master** and your iPad is the **Follower**.
+- **"I use a Medtronic pump with CareLink."** Choose **Follower** and then CareLink, even though it is your own sensor.
+- **"I use CamAPS with a Libre 3."** xDrip4iOS can't connect to that sensor at the same time. See [Using xDrip4iOS with CamAPS](../connect/camAPS.md).
 
-Follower mode needs internet access. Select a **Keep-alive** option to help xDrip4iOS check for new readings in the background. iOS background limits can delay downloads when the app is not open. Review [Permissions and background operation](permissions.md).
+## Use Master mode
 
-## Configure Follower mode
+After you choose **Master**, add your sensor in the **Devices** tab. See [Add a direct CGM device](../connect/cgm.md).
 
-Under **Settings > Data Source**, select **Follower**. Select the required service from **Data Source**, then select **Status** to open its settings.
+You can only have **one** sensor connected at a time.
+
+## Use Follower mode
 
 ![Follower mode settings with Nightscout selected](../img/screenshots/ios/follower-mode-settings.png)
 
-*The simulator has Follower selected, Nightscout chosen as the source, and Status set to Not Configured. Your service and status will differ.*
+*In this example, Nightscout has been selected but it has not been set up yet.*
+
+After you choose **Follower**:
+
+1. Select **Data Source** and choose the service.
+2. Select **Status** and enter the account or site details.
+3. Leave **Pump & Treatments** set to **Automatic**, unless you don't want to see that information.
+4. Choose the correct **Keep-alive** option.
 
 ![Follower services available in Data Source settings](../img/screenshots/ios/follower-service-choices.png)
 
-The simulator shows **Nightscout** selected but not configured. Choose the service that already receives the sensor user's readings, then use **Status** to enter its account or site details.
+**Keep-alive** decides if you will receive readings and alarms when your iPhone is locked, so please read [Background updates](../connect/follower.md#background-updates).
 
-The main screen also contains **Pump & Treatments**. Leave this set to **Automatic** unless you need to prevent online pump and treatment imports or select a different configured service.
+## Change from one to the other
 
-**Status** opens the settings for the selected follower source. Use that screen to enter the account, site, or calendar details and to check the latest connection activity. A connected status confirms that xDrip4iOS can reach the source. Always check the glucose timestamp as well because a working source can still contain an old reading.
+You can change at any time, but be careful with a phone that is connected to a sensor.
 
-## Background updates in Follower mode
+If you change from **Master** to **Follower**, xDrip4iOS will stop the sensor in the app and disconnect it. Your history is not deleted. Your sensor device stays in the **Devices** tab, so you can connect it again if you go back to **Master**.
 
-**Keep-alive** controls how xDrip4iOS tries to check the follower source while the app is in the background.
+If you follow Dexcom Share, uploading to Dexcom Share is switched off, because otherwise the app would be sending the same readings back to where they came from.
 
-- Start with **Normal**.
-- Try **Aggressive** if Normal is not reliable enough.
-- Use **Continuous** only in extreme cases when both Normal and Aggressive do not work well enough. It plays silent audio continuously and has the highest battery use.
-- Use **Heartbeat** only with a separately configured Bluetooth heartbeat device.
+## Don't use both for the same sensor
 
-iOS controls background operation, so no option can guarantee that every reading or alarm arrives at an exact time. See [Follower mode](../connect/follower.md#background-updates) for the full explanation.
-
-## Direct and cloud paths are different
-
-A supported sensor can sometimes use either a direct connection or a Follower service. For example, xDrip4iOS can connect directly to a compatible Libre 3 sensor or download readings from LibreLinkUp. These are separate setups. Do not configure both for the same sensor in xDrip4iOS.
-
-If you use CamAPS, the sensor determines whether xDrip4iOS can receive readings at the same time. Supported Dexcom sensors can work with both apps. Libre 2 and Libre 3 sensors cannot provide direct readings to xDrip4iOS while CamAPS is using them. See [Using xDrip4iOS with CamAPS](../connect/camAPS.md).
+Some sensors can be used in both ways. For example, a Libre 3 can connect directly or be followed through LibreLinkUp. Choose **one**. If xDrip4iOS connects directly to a Libre 3, the Libre app no longer receives the readings, so LibreLinkUp will have nothing to show.

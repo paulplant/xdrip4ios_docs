@@ -1,46 +1,85 @@
 # Snooze
 
-Select the Snooze button in the toolbar at the top of **Home** to silence eligible alarms for a selected duration.
+In this page, we will go through how to silence your alarms for a while, and what will still happen when they are silenced.
 
-The screen lists each enabled alarm and shows whether it is currently snoozed.
+Snoozing an alarm means that xDrip4iOS will not raise it again until the time you choose has passed. It does not fix whatever caused the alarm. If you snooze a **Low** alarm, you are still low.
 
-*Snooze is a temporary delay only. Check the glucose value and reading age before using it.*
+!!! warning
+    Before you snooze anything, check the glucose value **and** how old it is. If the value on **Home** is grey and crossed out, it is more than 11 minutes old and you should not trust it.
 
 ## Snooze one alarm
 
-Enable the switch beside an alarm. In **Select Snooze Time**, choose a duration and select **OK**. The row then shows when that snooze will end.
+Let's imagine that you have treated a low and you don't need to hear the alarm again for the next 30 minutes.
+
+1. Select the Snooze button in the toolbar at the top of **Home**. You will see all the alarms that you have enabled.
+2. Find the alarm and switch it on. This means that you are switching on the *snooze*, not the alarm.
+3. In **Select Snooze Time**, choose how long you want it to be silent.
+4. Select **OK**.
 
 ![Select a snooze duration for one alarm](../img/screenshots/ios/snooze-duration-picker.png)
 
-The available durations are 10, 15, 30, or 45 minutes, 1, 2, 4, 6, 8, 10, or 12 hours, and 1, 2, or 7 days.
+The alarm will now show the time when the snooze will finish. After that, it will work as normal again. You don't need to do anything else.
 
-Select **Cancel** to close the picker without snoozing the alarm. The alarm remains active until you choose a duration and select **OK**.
+If you change your mind, just open the same screen and switch the snooze off.
 
-Disable the switch to cancel the snooze before it expires. Snoozing one alarm does not silence the other enabled alarms.
+You can choose from 10 minutes up to 1 week. We would recommend that you use the shortest time that makes sense. It is very easy to forget about an alarm that you snoozed two days ago.
 
-## Snooze all alarms
+## Alarms that are snoozed together
 
-Enable **Snooze All Alarms**, choose the required time, and confirm it. The screen shows the remaining time while all eligible alarms are snoozed.
+This is important, so please read it carefully.
 
-If you select **Cancel** in the duration picker, Snooze All stays off.
+xDrip4iOS checks **Very Low** and **Low** together, and it always checks the most serious one first. It does the same with **Very High** and **High**. This means that:
 
-Disable **Snooze All Alarms** to allow the alarms to sound again. If an urgent alarm needs attention, the Snooze screen shows this clearly instead of treating it as a normal inactive alarm.
+| If you snooze... | This is also silenced | This will still sound |
+| --- | --- | --- |
+| **Very Low** | **Low** | |
+| **Low** | | **Very Low** |
+| **Very High** | **High** | |
+| **High** | | **Very High** |
 
-The Snooze toolbar icon on **Home** changes while alarms are snoozed. Open the screen again at any time to check or cancel the current snooze.
+If you want to keep a safety net, snooze only **Low** and leave **Very Low** active. If you snooze **Very Low**, you will not be warned about **any** low value until the snooze finishes, unless **Fast Drop** is enabled and your glucose is falling quickly enough to raise it.
+
+All of the other alarms are snoozed one by one.
+
+## Snooze All
+
+**Snooze All** silences all of the alarms on this screen at the same time. This can be useful if you are in the cinema or in an exam and somebody else is watching your values.
+
+1. Open the Snooze screen and enable **Snooze All**.
+2. Choose how long you need. It will suggest 6 hours, so change this if you need less.
+3. Select **OK**.
+
+The screen will show **All alarms are snoozed!** and the time remaining. Switch **Snooze All** off when you want your alarms back.
+
+!!! warning
+    **Snooze All** also silences **Missed Readings**. If your readings stop whilst **Snooze All** is active, you might not be told about it, even after the snooze has finished. When you switch your alarms back on, always check that **Home** is showing a new reading.
+
+## Alarms that cannot be snoozed
+
+These are not shown on the Snooze screen and **Snooze All** does not silence them:
+
+- **Sensor/Transmitter Failure**
+- **Sensor Ending Soon**
+- **Expected Sensor Expiry**
+
+**Sensor Ending Soon** and **Expected Sensor Expiry** are disabled when you first install the app. You can change this in **Settings > Alerts and Notifications > Alarms**.
 
 ## Snooze from a notification
 
-An Alarm Type can allow snoozing directly from its iOS notification. Its **Default Snooze Time** controls the period used by that action. Configure this under **Settings > Alerts and Notifications > Alarms > Alarm Types**.
+You can also snooze an alarm directly from its notification, without opening the app. Press and hold the notification and select **Snooze**.
+
+You will not be asked for how long. It will use the **Default Snooze Time** of that Alarm Type, which is 60 minutes unless you have changed it.
+
+If you don't see the **Snooze** option, open **Settings > Alerts and Notifications > Alarms > Alarm Types**, select the Alarm Type and check that **Allow Snooze Via Notification** is enabled.
 
 ## Large Snooze Screen
 
-**Large Snooze Screen** is enabled by default. When an active alarm opens the snooze picker automatically, it uses larger controls that are easier to select quickly. Use **Cancel** or **Snooze** to close it.
+When an alarm sounds and you open the app, you will see a snooze screen with very large buttons. They are easier to select quickly, for example in the middle of the night.
 
-Disable this option to use the standard-size picker for active alarms. The normal Snooze screen opened from the Home toolbar always keeps its usual layout.
+If you prefer the normal size, disable **Large Snooze Screen** in **Settings > Alerts and Notifications > Alarms**. This only changes the size. Your alarms will work in exactly the same way.
 
-Change the option under **Settings > Alerts and Notifications > Alarms** or **Quick Show/Hide > Alerts and Speech**.
+## If an alarm doesn't sound
 
-Snooze does not correct the condition that caused an alarm. It does not restore a missing CGM or follower connection.
+Firstly, open the Snooze screen and check that the alarm is not snoozed.
 
-!!! warning
-    Check the current glucose value and reading time before snoozing an alarm. Continue to use the safety methods recommended for the CGM system.
+If it is **not** snoozed, then let's check the alarm itself in [Alerts and Notifications](alertsAndNotifications.md).

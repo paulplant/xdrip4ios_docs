@@ -1,110 +1,80 @@
 # Statistics
 
-The **Statistics** tab turns stored glucose readings into a longer-term overview. Use it to look for repeated patterns, compare different periods, and prepare a PDF report to review with a healthcare professional.
-
-Statistics are based on readings stored on this device. Missing readings, deleted history, a recent installation, or an interrupted follower connection can make the results less complete.
+The **Statistics** tab helps you to see how your glucose has been during the last days, weeks or months. You can also create a PDF report for your doctor.
 
 ![Statistics tab when there is not enough stored CGM history](../img/screenshots/ios/statistics-no-data.png)
 
-*If this message appears after setup, first allow readings to collect. It is not an error in the Statistics tab.*
-
-On wider iPad windows, related statistics and trend charts can appear beside each other. The selected period, calculations, and report contents are the same as on iPhone.
+If you have just installed the app, you will see this message. Wait for some days, or [import your history from Nightscout](../services/nightscout.md#import-nightscout-history).
 
 ## Choose a period
 
-Select the period at the top of the screen. The available choices are 7, 30, 60, 90, 180, and 365 days.
+At the top of the screen, you can choose 7, 30, 60, 90, 180 or 365 days. If you can't select one of them, there aren't enough readings for it yet.
 
-Use the **Summary** and **Trends** selector below the period to change views. On iPhone, you can also swipe horizontally between them.
+By default, xDrip4iOS only keeps the last **90 days**. If you want to see more, change it in [Data Retention](dataManagement.md#data-retention).
 
-To investigate a pattern, choose a period with enough stored readings, review **Summary**, then open **Trends** to see whether the pattern repeats at a similar time of day. Use the report only after checking that its period and data capture match the question you want to discuss.
-
-A period is only available when enough readings are stored for a useful result. This prevents a small amount of data from being presented as a complete view of the selected period.
-
-The Statistics tab and PDF reports use standard clinical ranges:
-
-- Time in Range is 70 to 180 mg/dL, or 3.9 to 10.0 mmol/L
-- Time in Tight Range is 70 to 140 mg/dL, or 3.9 to 7.8 mmol/L.
-
-These ranges can be different from the personal glucose ranges configured for the **Home** screen and alerts.
+Then swipe to change between **Summary** and **Trends**.
 
 ## Summary
 
-**Summary** gives a quick view of glucose results for the selected period. The Statistics tab and PDF reports use standard clinical ranges. These can differ from your personal Home-screen ranges.
+| Value | What it means | The usual goal for most adults |
+| --- | --- | --- |
+| **Time in Range** | How much time you spent between 70 and 180 mg/dL (3.9 to 10.0 mmol/L) | More than 70% |
+| Time below range | How much time you were below 70 mg/dL (3.9 mmol/L) | Less than 4% |
+| **Time in Tight Range** | How much time you spent between 70 and 140 mg/dL (3.9 to 7.8 mmol/L) | There isn't one for everybody |
+| **Average** | Your average glucose | Depends on your GMI goal |
+| **GMI** or **Estimated HbA1c** | An estimate of your HbA1c blood test | Less than 7% (53 mmol/mol) |
+| **CV** | How much your glucose goes up and down | 36% or less |
+| **Data Capture** | How many of the readings we have | More than 70% |
 
-- **Time in Range** shows the percentage of readings below, within, and above the standard range.
-- **Time in Tight Range** uses the narrower upper limit of 140 mg/dL or 7.8 mmol/L.
-- **Average** shows the average of the stored readings.
-- **GMI** or **Estimated HbA1c** estimates a value from the average CGM glucose. Select the estimate under **Settings > General > Statistics > Glucose Estimate**. Neither value is a laboratory HbA1c result.
-- **CV** shows how much glucose values vary. A lower value normally means that glucose has been more stable.
-- **Data Capture** shows how much of the expected CGM history is available. The calculation expects one reading every five minutes.
+!!! important
+    These goals are only the general ones. They can be different for children, older people and during pregnancy. **Your diabetes team decides which ones are right for you.** Please don't worry about one bad day.
 
-The target markers beside CV and Data Capture provide a simple reference. They do not replace personal targets agreed with a healthcare professional.
+Look at **Data Capture** first. If it is low, there are many gaps and the other values might not be real.
 
-!!! info
-    **Data Capture** helps you judge how complete the period is. A low value means that missing readings may distort the apparent pattern even when the calculated percentages look precise.
+The percentages can be different from the ones on **Home**, because here we always use the standard ranges. See [Statistics settings](statisticsSettings.md).
 
 ## Trends
 
-**Trends** helps show when patterns repeat and how results have changed during the selected period.
+### Ambulatory Glucose Profile
 
-The **Ambulatory Glucose Profile** combines readings from many days into one 24-hour chart. The middle line shows the usual glucose value at each time of day. The shaded areas show how widely readings varied. This can make repeated overnight, morning, afternoon, or evening patterns easier to see.
+This is also called **AGP**. It puts all of your days on top of each other, as if they were only one. This is the best way to find out **when** you normally have problems.
 
-The trend charts show changes in the selected glucose estimate and CV over time. The estimate chart uses the selected unit and identifies the interval represented by each point. It uses daily points for 7 days, 3-day points for 30 days, and weekly points for longer periods.
+- The **line in the middle** is your usual glucose at that time of the day.
+- The **shaded areas** show how different the days were. If they are wide, that time of the day is hard to predict.
 
-When compatible Nightscout or CareLink treatment history is available, the trends can also show changes in average total daily insulin and average carbohydrates. CareLink total daily insulin includes recorded boluses and automatic basal deliveries.
+For example, if the line goes up every day at 5 in the morning, or if the lower part of the shaded area is below 70 in the afternoon, you have found something to talk about with your doctor.
 
-The **Daily Pattern** shows the percentage in the selected clinical range for each day. The average for the selected period appears beside the section title. The dashed line marks the 70% clinical target.
+### The other charts
 
-Statistics describe stored history. They do not predict the next glucose value.
+- **Glucose estimate** and **CV** show if you are getting better or worse over time.
+- **Daily Pattern** shows the time in range for each day. The dashed line is at 70%.
+- If you use Nightscout or CareLink, you can also see your average insulin and carbs per day.
 
 ## Create a PDF report
 
-Select **Generate Report** at the top of **Statistics**.
+This is great for your next appointment.
 
-The report provides a clear, portable summary of the selected period. It is useful when preparing for an appointment, discussing recurring glucose patterns, or keeping a copy of results from a defined period. It is designed for review and sharing. It is not a live glucose display and should not be used to make an immediate treatment decision.
+1. Select **Generate Report** at the top of **Statistics**.
+2. Choose the period. **90 days** is the best one for a normal appointment. If you have changed something recently, choose a shorter one.
+3. If you want to, enter the name and the ID of the patient.
+4. Choose the paper size and the language. It can be different from the language of your iPhone.
+5. If you are going to send it by e-mail, enter a password.
+6. Select **Generate Report**.
+7. Check it and use the share button to print it or send it.
 
-The app recommends a 90-day report for a broad review. Choose a shorter period when the purpose is to review a recent change or a specific period. Longer periods are also available when enough readings are stored.
+The report is available in English, Spanish, French, Dutch, German, Italian and Portuguese.
 
-Choose:
+### What does it contain?
 
-- **Patient Name** and **Patient ID**, if required
-- **Report Period**
-- **Paper Size**
-- **Language**
-- **Password to Open**, if the PDF needs protection.
+- Time in Range, average, GMI, CV and Data Capture
+- your Ambulatory Glucose Profile
+- a chart for each day
+- how your GMI and CV have changed
+- your average insulin and carbs, if they are available
+- the sensors that you have used
+- the last three days of your AID system or pump, if you use Nightscout or CareLink.
 
-The available period and fields depend on stored data and app version.
-
-Select **Generate Report** to create the PDF. The report uses the GMI unit selected when generation starts. Review the preview, then use the share button to save, print, or send it.
-
-PDF reports always use GMI. Selecting Estimated HbA1c for the Home and Statistics displays does not change the report calculation.
-
-Patient name, patient ID, report period, paper size, and language are stored locally for the next report. The PDF password is only used for the report being generated and is not stored.
-
-The report can be created in English, Spanish, French, Dutch, German, Italian, or Portuguese. Select A4 or US Letter paper size.
-
-## What the report contains
-
-The PDF includes:
-
-- patient name and patient ID, if entered
-- the selected date range and glucose unit
-- Time in Range and Time in Tight Range
-- average glucose, GMI, CV, and Data Capture
-- an Ambulatory Glucose Profile
-- daily glucose charts and daily Time in Range
-- longer-term GMI and CV trends
-- average insulin and carbohydrate trends when treatment information is available
-- the CGM source, stored reading dates, sensors used, average sensor duration, and calibration count
-- Looping, SmartGuard, and pump information when compatible Nightscout or CareLink history is available.
-
-When compatible information is available, the report uses the most recent three days for the **OS-AID/Looping Data** section. The section is added automatically when the selected source has enough stored history.
-
-With Nightscout AID history, this section can include the AID system, pump, Looping Success, scheduled basal profile, glucose, temporary basal changes, insulin on board, and carbohydrates on board.
-
-With CareLink history, it can include CareLink or MiniMed SmartGuard, the pump, available SmartGuard activity, average total daily insulin, glucose, insulin on board, delivered insulin, and entered meal markers. CareLink does not provide a changing COB value or a scheduled basal profile. The report therefore omits the COB curve, Scheduled Basal Profile, and Temp Basal Delta for CareLink.
-
-The source and report quality information helps the reader understand whether the report covers the intended period and which data was available. A report with gaps can still be useful, but those gaps should be considered when reviewing the results.
+Some of the information depends on your system. For example, CareLink doesn't provide a curve for the carbs on board or the programmed basal profile.
 
 !!! note
-    A report can contain personal health information. Add a password when sending it through a service or to a person who should not receive an unprotected copy.
+    The report has personal health information. It is created on your iPhone and it isn't sent to anybody unless you share it.

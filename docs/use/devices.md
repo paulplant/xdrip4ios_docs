@@ -1,109 +1,120 @@
 # Devices
 
-The Devices tab manages CGM, Follower Heartbeat, and M5Stack devices.
-
-## Device categories
-
-- **CGM** devices provide direct glucose data in Master mode.
-- **Follower Heartbeat** devices can help Follower mode check for readings in the background. They do not provide glucose.
-- **M5Stack** devices receive glucose display data from xDrip4iOS.
-
-The screen groups saved devices by category and shows their type, connection state, and ID or name.
+In the **Devices** tab, you can add and check everything that connects to your iPhone, such as your sensor.
 
 ![Devices tab before a Bluetooth device is added](../img/screenshots/ios/devices-empty.png)
 
-*The empty list is normal before the first device is configured. Select the plus button to begin.*
+If you are a **follower**, you don't need to add anything here. It's normal that the list is empty.
+
+## Device categories
+
+| Category | What it is for |
+| --- | --- |
+| **CGM** | Your sensor or transmitter. This is where your readings come from. See [Add a direct CGM device](../connect/cgm.md). |
+| **Follower Heartbeat** | Helps to keep the app awake when you are a follower. See [Follower Heartbeat devices](../connect/followerHeartbeat.md). |
+| **M5Stack** | A small screen that shows your glucose. See [M5Stack and M5StickC](../connect/devices.md). |
+| **NovoPen** | Imports your insulin doses. See [NovoPen](../connect/novoPen.md). |
+| **Glucose Meters** | Imports your blood glucose and ketones. See [CareSens Dual](../connect/careSensDual.md). |
 
 ## Add a device
 
-Select the add button, select a category, and then select the device family. xDrip4iOS then shows the setup fields and actions for that device.
-
-The **CGM** category lists the direct CGM families supported by xDrip4iOS. Before scanning for Libre 2, Dexcom, or Medtrum Nano Pump, the app shows the connection requirement for that system. Read and complete it before selecting **Scan**.
+1. Select the **+** button.
+2. Choose the category and then your device.
+3. Follow the instructions on the screen.
 
 ![Add Device categories in xDrip4iOS](../img/screenshots/ios/device-type-chooser.png)
 
-*Choose CGM for a direct glucose sensor. The CGM list is separate from M5Stack and Follower Heartbeat devices.*
+You can only have **one** CGM connected at a time. If you want to add another one, disconnect the first one.
 
-**Add CGM** groups compatible choices by device family and shows more detail in each row. The add menu also offers [NovoPen](../connect/novoPen.md) and [Glucose Meters](../connect/careSensDual.md) on supported devices. Use **Hide inactive devices** to filter the device list.
+If you have a long list of old devices, select **Hide inactive devices**.
 
 ## Device information
 
-Select a device in the **Devices** tab. The controls depend on the device. A CGM page can include:
+Select a device to see its details. The ones that you see depend on the device, but these are the most useful:
 
-- name or alias
-- transmitter ID
-- battery information
-- sensor details
-- Dexcom connection mode and Bluetooth channel
-- Direct to Watch settings for supported Dexcom devices and compatible Libre sensors
-- Bluetooth signal strength
-- the percentage of expected readings received
-- Libre calibration options
-- a delete control.
+- the connection and how long it has been waiting
+- the battery
+- the signal
+- how many readings have arrived
+- the start and end of the sensor.
 
-An unavailable control can indicate that the device is connected, that another CGM is active, that an NFC scan is required, or that the selected family does not support the function.
+You can also give it an **Alias**, which is just a name that is easier to remember.
 
-Compatible heartbeat and display devices can show a battery level. The row is hidden when the device does not provide a supported value.
-
-## Signal Strength
-
-Use **Signal Strength** when a device disconnects or readings arrive late. It shows the Bluetooth signal received by the iPhone, not the accuracy of the glucose reading.
-
-1. Open **Devices** and select the device.
-2. Select **Signal Strength**.
-3. Move the iPhone or device, then compare the value. A less negative dBm value indicates a stronger signal.
-
-Devices that stay connected show a live chart for the last two minutes. It updates about once per second while this screen is open and the device is connected. Dexcom devices connect only briefly for each reading, so their screen shows the most recent measurement and its age instead of a continuous chart.
-
-![Signal Strength for a DexcomSC device, showing a recent reading of -72 dBm](../img/screenshots/ios/signal-strength-dexcom.jpg)
-
-*This DexcomSC example shows a single recent measurement and how long ago it arrived. Other continuously connected devices can show a live chart instead.*
-
-Try changing distance, body position, or a case to see whether reception improves. An old measurement is not a live signal. Signal strength can help explain a connection problem, but a strong signal does not prove that a glucose value is accurate.
-
-## Battery History
-
-Use **Battery History** to see how a supported device's reported battery value has changed. It is a record of values received from the device, not a prediction of remaining life.
-
-1. Open **Devices** and select the device.
-2. For Dexcom G6 and G7-family devices, select **Voltage B**. For a compatible heartbeat, MiaoMiao, Bubble, or M5Stack device, select its battery value when the row shows an arrow.
-3. Choose an available time range to inspect the trend. The range can include 3, 7, or 12 days and the recorded device lifetime.
-
-![Battery History for an Anubis G6, with the 12-day range selected](../img/screenshots/ios/battery-history-populated.jpg)
-
-*This example shows the reported voltage history for one Anubis G6. The selected range and voltage are device-specific. They are not a remaining-life estimate.*
-
-The chart shows values received from the device. A gap means that no battery value was recorded during that period. It does not prove that the device was off or its battery was empty.
-
-For a newly added device, **No battery history** can remain until the next battery reading arrives. The battery symbol shows the current status. Use the chart to review changes over time.
-
-When a saved device is inactive, the chart ends at its last genuine reading. The inactive status and red date labels distinguish stored history from a live value. Do not interpret the last value as the current battery level.
+If you can't change an option, the device is probably connected. Disconnect it first.
 
 ## Connection status and wait time
 
-The device list and device information page distinguish these states:
+| Status | What it means | What to do |
+| --- | --- | --- |
+| **Not Scanning** | The app isn't looking for it | Select **Scan** or **Connect** |
+| **Scanning** | The app is looking for it | Keep the iPhone close and wait |
+| **Connecting** | It has been added, but it has never connected | Wait for up to 15 minutes |
+| **Connected** | It is connected now | Nothing |
+| **Waiting...** in green | It is waiting for the next reading | Nothing, this is normal for a Dexcom |
+| **Reconnecting** | The connection was lost | Move closer to the device and wait |
 
-- **Not Scanning** means that the device is not active.
-- **Scanning** means that xDrip4iOS is searching for a new device.
-- **Connecting** means that the device is active but has not yet completed its first connection.
-- **Connected** means that Bluetooth is connected at that moment.
-- **Waiting...** is the normal green state for a Dexcom device between readings after it has connected successfully.
-- **Reconnecting** means that a continuously connected device has unexpectedly disconnected and xDrip4iOS is trying to restore it.
+The clock shows how long it has been like this. With a Dexcom, it should start again every 5 minutes.
 
-**Scanning**, **Connecting**, **Waiting...**, and **Reconnecting** show a clock and the elapsed time. For a Dexcom device, the **Waiting...** timer normally restarts after each brief connection. Check the glucose reading time if the wait becomes longer than the normal reading interval.
-
-The connection timer was proposed by Dana Lewis and adapted for xDrip4iOS.
+We would like to thank Dana Lewis for the idea of this clock.
 
 ## Percentage of readings received
 
-Use **Read Success** to find when a compatible CGM missed expected readings during the last 24 hours.
+**Read Success** tells you how many of the expected readings have arrived in the last 24 hours. It is the best way to find out if you have a connection problem.
 
-1. Open **Devices** and select the CGM.
-2. Select **Read Success**.
-3. Compare the received and expected counts, then look at the hourly chart to see whether gaps are occasional or repeated.
+1. Select your CGM and then **Read Success**.
+2. Look at the percentage and at the chart for each hour.
 
-The expected count uses the normal reading interval observed for that transmitter. A low percentage identifies missing readings, but it does not explain their cause or assess the accuracy of readings that did arrive. Check the device's connection status and [Signal Strength](#signal-strength) when investigating a connection problem.
+| What you see | What it could mean |
+| --- | --- |
+| Nearly 100% | Everything is perfect |
+| A few hours are bad | Where was your iPhone at that time? Maybe you left it in another room. |
+| The nights are bad | You could be sleeping on the sensor, or the iPhone is on the other side of your body |
+| All of the hours are a little bad | Check the signal, the battery and if another app is connected to the sensor |
+
+It tells you if the readings have **arrived**. It doesn't tell you if they are correct.
+
+## Signal Strength
+
+This shows how well your iPhone can hear the device. Use it to find the best place for your iPhone, for example next to the bed.
+
+1. Select your device and then **Signal Strength**.
+2. Move the iPhone and see how the value changes.
+
+The value is in **dBm** and it is always negative. The closer it is to zero, the better.
+
+| Value | Signal |
+| --- | --- |
+| -50 to -70 | Good |
+| -70 to -85 | Normal |
+| -85 to -100 | Weak. You could have gaps. |
+
+These values are only a guide, because they are different for each device.
+
+A Libre, for example, stays connected and you can see the signal live. A Dexcom only connects every 5 minutes, so you will only see the last value.
+
+![Signal Strength for a Dexcom device, showing a recent reading of -72 dBm](../img/screenshots/ios/signal-strength-dexcom.jpg)
+
+A good signal doesn't mean that the glucose is correct. It only means that the connection is good.
+
+## Battery History
+
+Here you can see how the battery of your device has changed over time.
+
+1. Select your device.
+2. For a Dexcom, select **Voltage B**. For the others, select the battery.
+3. Choose the number of days.
+
+![Battery History for an Anubis G6, with the 12-day range selected](../img/screenshots/ios/battery-history-populated.jpg)
+
+If the line goes down slowly, this is normal. If it starts to go down quickly, have a new transmitter ready.
+
+A gap in the line just means that there wasn't any value at that time. It doesn't mean that the battery was empty. If you have just added the device, wait for some hours to see the first values.
+
+If the device is not active any more, you will see its history up to the last reading.
 
 ## Delete a device
 
-Deleting removes the device from xDrip4iOS. It does not stop the physical sensor or delete data from an online service.
+Select the device and then the delete button. This does **not** stop your sensor and it does **not** delete your readings.
+
+!!! warning
+    Please don't delete your device because of a short gap. If you do, you will need the transmitter ID, the pairing code or the Receiver ID to add it again.

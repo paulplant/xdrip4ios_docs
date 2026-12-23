@@ -1,79 +1,56 @@
 # Activity Log
 
-The Activity Log explains recent xDrip4iOS activity in a form that is easier to read and safer to share than a developer trace file.
+The Activity Log is like a diary of the app. It tells you what has happened in the last **24 hours** in normal words, so that you can understand it without being a developer.
 
-Open **Settings**, scroll to **Troubleshooting**, then select **Activity Log**.
-
-The newest information appears first. Entries are grouped by day and the screen updates when new useful information is recorded.
-
-Use the field at the top of the screen to search the visible entries. Enter a word or phrase and press **Search**. Clear the field to show the complete list again.
+Open **Settings > Troubleshooting > Activity Log**. The newest information is at the top.
 
 ![Activity Log filtered to show app starts](../img/screenshots/ios/activity-log-filtered.png)
 
-The question-mark button opens this guide. The copy and share buttons remain in the top toolbar while the list is filtered.
+## What can I find there?
 
-## What the log can explain
+- when the app was started or closed
+- when your sensor connected and disconnected
+- each reading that arrived
+- the alarms that sounded, and if they were snoozed
+- problems with an account or with a service such as Nightscout, and when they were solved
+- changes to your settings
+- calibrations and new sensors.
 
-The Activity Log can include:
+It doesn't show everything. For example, it doesn't repeat things that are working well. If there is nothing for some time, it doesn't always mean that the app was stopped.
 
-- app starts and closures
-- Bluetooth scanning, connection, disconnection, pairing, and recovery
-- the displayed Bluetooth name for some user-initiated device actions
-- direct CGM setup, NFC scan results, and Dexcom G6 sensor label scan results
-- Follower sign-in, download, failure, retry, and recovery
-- accepted glucose readings and calibrations
-- sensor sessions, submitted sensor codes, sensor noise, sensor health conditions, and transmitter read success
-- alerts that were raised, scheduled, snoozed, dismissed, disabled, or blocked by notification permission
-- Nightscout, Apple Health, Apple Watch, Live Activity, Calendar, and OS-AID updates
-- changes to data source, keep-alive, therapy source, Dexcom connection mode, Dexcom Bluetooth channel, Live Activity, and glucose processing settings
-- completed backup, restore, cleanup, and deletion actions
-- changes to glucose readings and treatments.
+If you see `orig` next to a reading, it is the original value before [Glucose Adjustments](../use/glucoseAdjustments.md).
 
-The log records useful milestones and outcomes. It filters routine polling, normal between-reading Bluetooth connections, repeated healthy results, and repeated copies of the same problem. A recovery entry appears when a previously failing connection or service works again.
+## How to use it
 
-New glucose entries show the value stored by xDrip4iOS after Glucose Adjustments and Smoothing. When that visible value differs from the original reading, the original appears in brackets as `orig`. This makes it easier to confirm why xDrip4iOS and the original data source show different values.
+Let's imagine that you didn't receive an alarm at 3 in the morning:
 
-This filtering means the Activity Log is not a list of every background action. A missing routine entry does not mean that the app was inactive.
+1. Open the Activity Log.
+2. Look for the entries around 03:00.
+3. Were there any readings? If **not**, the app had no data. Look for a disconnection just before.
+4. If there were readings, did the alarm start? If it says that it was **snoozed**, you have found the reason.
 
-## Understand the time shown
+Use the search field to find a word, for example the name of your sensor. Clear it to see everything again.
 
-The time at the start of a row is when xDrip4iOS recorded that activity.
+!!! important
+    Open it on the **same day**. After 24 hours, the information is deleted.
 
-Some rows also contain the time assigned to a glucose reading or treatment. These times can differ when xDrip4iOS downloads older information, restores a missing reading, or when you edit historical data.
-
-## How long information is kept
-
-xDrip4iOS keeps up to the previous 24 hours of Activity Log information. Older entries are removed automatically. If an unusually large amount of activity is recorded, the oldest entries can be removed sooner.
-
-Open the Activity Log soon after a problem occurs. Note the local time of the problem before changing the data source, account, Bluetooth device, or other relevant settings.
+The time on the left is when the app wrote the entry. A reading can have an older time if it was recovered after a gap.
 
 ## Copy or share the log
 
-Use the copy button in the top toolbar to place the complete report on the clipboard. The checkmark confirms that it was copied.
+Use the buttons at the top to copy it or send it to the person who is helping you. The app never sends it by itself.
 
-Use the Share button to send or save the same report. xDrip4iOS does not send the Activity Log automatically.
-
-Searching changes only the list shown on the screen. The copied or shared report always contains the complete Activity Log, including entries hidden by the current search. It also adds context that is useful when interpreting the history:
-
-- app version
-- iPhone or iPad class and iOS version
-- Master or Follower mode and the selected data source
-- background keep-alive mode when applicable
-- selected Dexcom Bluetooth channel when a Dexcom G6 or ONE transmitter is configured
-- glucose units and glucose-processing settings
-- the enabled state of supported sharing and display integrations.
-
-This extra context appears only in the copied or shared report. It is not repeated at the top of the Activity Log screen.
+Even if you have searched for something, the **complete** log is copied. It also includes your version, your type of iPhone, your sensor and the main settings. This is exactly what we need to help you.
 
 !!! warning
-    The Activity Log avoids passwords, access tokens, account names, service URLs, Bluetooth addresses, transmitter IDs, free-form notes, treatment amounts, and raw server responses. It can still contain the displayed Bluetooth name, glucose values, timestamps, treatment categories, device types, and other health-related context. Review the report before posting it publicly.
+    The log doesn't include your passwords, account names or the address of your Nightscout site. But it **does** have your glucose values and the times, so have a look at it before you post it in a public place.
 
 ## Activity Log and Issue Report are different
 
-The Activity Log is a short recent history intended to help you understand app behaviour and share useful context in a support conversation.
+| | Activity Log | Issue Report |
+| --- | --- | --- |
+| Who is it for? | You and the people who help you | Only the developers |
+| Private information | Your glucose and the times | Much more |
+| When to send it | When you ask for help | Only if a developer asks you |
 
-An **Issue Report** can attach detailed developer trace files. Those files can contain identifiers, service responses, and more private technical information. Use an Issue Report only when an xDrip4iOS developer asks for one.
-
-Opening, copying, or sharing the Activity Log does not attach the developer trace files.
-
-See [How to ask for help](reportingIssues.md) for the other information to include in a useful support request.
+See [How to ask for help](reportingIssues.md).
