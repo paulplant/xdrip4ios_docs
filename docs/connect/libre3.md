@@ -9,7 +9,7 @@ Please read the page until the end **before** you scan the sensor. There are thr
 
     FreeStyle Libre, Libre, and related names and marks are trademarks of Abbott. They are used here only to identify compatible sensors.
 
-    This feature is experimental. It is not a medical device and has not been approved or cleared by a regulator. Do not use it for treatment or dosing decisions. Confirm readings with approved equipment when necessary and follow the official instructions for your sensor. Do not contact Abbott for support with xDrip4iOS.
+    This feature is not a medical device and has not been approved or cleared by a regulator. Do not use it for treatment or dosing decisions. Confirm readings with approved equipment when necessary and follow the official instructions for your sensor. Do not contact Abbott for support with xDrip4iOS.
 
 ## What changes when you do this?
 
@@ -78,7 +78,7 @@ The sensor will not be restarted. You keep the same end date and there is no new
 
 ## Import from original app
 
-This option is experimental. xDrip4iOS uses your Libre account to work out the Receiver ID.
+xDrip4iOS uses your Libre account to work out the Receiver ID.
 
 1. Select **Import from original app**.
 2. In **App used**, select the app that started the sensor, **FreeStyle Libre 3** or **Libre by Abbott**. Be careful, because it will not work if you choose the wrong one.

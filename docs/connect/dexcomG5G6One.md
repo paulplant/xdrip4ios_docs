@@ -126,7 +126,7 @@ If you have a reason to do it, open the transmitter in **Devices** and find **Bl
 
 - `Slot 2: Mobile App (Default)` is the normal one for a phone.
 - `Slot 1: Receiver or Pump` leaves the phone slot free for another app. **Do not** use it if you have a Dexcom receiver or a pump that needs the readings, because you could block it.
-- `Slot 3: Anubis Extra` only appears with an Anubis transmitter. It is experimental on the iPhone. If you use Direct to Watch, leave this slot for the Watch.
+- `Slot 3: Anubis Extra` only appears with an Anubis transmitter. If you use Direct to Watch, leave this slot for the Watch.
 
 The change is used the next time that the transmitter connects. If your readings stop, go back to `Slot 2: Mobile App (Default)`.
 

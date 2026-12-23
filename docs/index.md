@@ -42,7 +42,7 @@ The region where you bought your sensor is important, so please check this **bef
 | [Dexcom G7, ONE+ and Stelo](connect/dexcomG7OnePlusStelo.md) | **Yes** | Yes, with Dexcom Share if the Dexcom app offers sharing |
 | [Libre 2 and Libre 2 Plus](connect/libre2.md) from Europe | **Yes** | Yes, with LibreLinkUp |
 | [Libre 2 and Libre 2 Plus](connect/libre2.md) from the United States, Canada, Australia and Latin America | **Yes**, but with [some limits](connect/libre2.md#gen-2-differences) | Yes, with LibreLinkUp |
-| [Libre 3 and Libre 3 Plus](connect/libre3.md) | **Yes**, experimental | Yes, with LibreLinkUp |
+| [Libre 3 and Libre 3 Plus](connect/libre3.md) | **Yes** | Yes, with LibreLinkUp |
 | [Libre with a MiaoMiao or Bubble transmitter](connect/libreTransmitters.md) | **Yes**, depending on the sensor and the transmitter firmware | No |
 | [Medtrum TouchCare Nano](connect/medtrum.md) | **Yes**, through the Nano Pump and the EasyPatch app | Yes, with Medtrum EasyView |
 | Medtronic with CareLink | No | Yes, with [CareLink](connect/careLink.md) |
